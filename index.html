@@ -84,6 +84,13 @@ section{padding:88px 0}
 .soonai .ph{position:static;transform:none;width:230px}
 @media(max-width:960px){.soonai{grid-template-columns:1fr;padding:36px;text-align:left}.soonai .ph{display:none}.masc{width:120px;height:120px}}
 @media(prefers-reduced-motion:reduce){.masc,.masc .mface{animation:none}html{scroll-behavior:auto}}
+/* histoire */
+.story{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;max-width:920px;margin:0 auto}
+.story .ico{width:150px;height:150px;border-radius:50%;background:var(--laibg);display:grid;place-items:center}
+.story .ico svg{width:84px;height:84px;color:var(--lai)}
+.story p{color:var(--mute);font-size:18px;margin:14px 0 0}
+.story .sig{color:var(--ink);font-weight:650;font-style:italic;margin-top:18px}
+@media(max-width:760px){.story{grid-template-columns:1fr;gap:20px}.story .ico{width:100px;height:100px}.story .ico svg{width:56px;height:56px}}
 /* étapes */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;counter-reset:s}
 .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
@@ -103,7 +110,7 @@ footer a{color:var(--mute)}
 <body>
 <header id="hd"><div class="w nav">
   <a class="brand" href="#"><img src="img/icon-192.png" alt=""><span>Home<span class="soon">Soon</span></span></a>
-  <nav class="links"><a href="#fonctions">Ce que fait HomeSoon</a><a href="#soonai">SoonAi</a><a href="#comment">Comment ça marche</a></nav>
+  <nav class="links"><a href="#histoire">Notre histoire</a><a href="#fonctions">Ce que fait HomeSoon</a><a href="#soonai">SoonAi</a><a href="#comment">Comment ça marche</a></nav>
   <a class="btn" href="https://evripro.github.io/app-travaux-maison/">Ouvrir HomeSoon</a>
 </div></header>
 
@@ -127,6 +134,17 @@ footer a{color:var(--mute)}
   <div><div class="q">«</div><b>Ça va me coûter combien ?</b><span>Des prix indicatifs dès le départ, puis tes vrais devis. Tu vois toujours ce qui reste à payer.</span></div>
   <div><div class="q">«</div><b>On aura fini quand ?</b><span>Une date honnête, calculée sur vos heures réelles, les livraisons et l'argent disponible.</span></div>
 </div></div>
+
+<section id="histoire" style="padding-bottom:0"><div class="w"><div class="story rv">
+  <div class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 32 12l22 18"/><path d="M16 26v26h32V26"/><path d="M32 46s-9-5.6-9-11.2a4.8 4.8 0 0 1 9-2.4 4.8 4.8 0 0 1 9 2.4C41 40.4 32 46 32 46z"/></svg></div>
+  <div>
+    <span class="kick">Notre histoire</span>
+    <h2>Fait par un jeune couple, pour son propre chantier.</h2>
+    <p>Nous avons construit notre maison nous-mêmes. Entre le boulot, les soirées et les week-ends sur le chantier, on passait notre temps à se demander quoi faire ensuite, si on avait commandé le carrelage et combien il restait vraiment à payer.</p>
+    <p>Les applications qu'on a essayées étaient faites pour des pros, ou demandaient de tout remplir à la main. Alors on a créé celle dont on avait besoin : simple, qui fait les calculs à notre place, et qui nous dit chaque semaine par quoi commencer.</p>
+    <p class="sig">On l'utilise tous les jours. Aujourd'hui, on la partage avec toi.</p>
+  </div>
+</div></div></section>
 
 <section id="fonctions"><div class="w">
   <span class="kick">Ce que fait HomeSoon</span>
