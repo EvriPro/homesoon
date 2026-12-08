@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HomeSoon — tes travaux, enfin clairs</title>
-<meta name="description" content="HomeSoon t'aide à mener tes travaux de rénovation : quoi faire, dans quel ordre, avec quel budget, et quand ce sera fini. Le planning se recalcule tout seul.">
+<meta name="description" content="HomeSoon t'aide à mener tes travaux de rénovation : quoi faire, dans quel ordre, avec quel budget, et quand ce sera fini. Le planning se recalcule tout seul, et le carnet Ma maison garde la mémoire de tout ce qui a été fait.">
 <meta property="og:title" content="HomeSoon — tes travaux, enfin clairs">
 <meta property="og:description" content="Quoi faire, dans quel ordre, avec quel budget, et quand ce sera fini.">
 <meta property="og:image" content="img/logo.webp">
@@ -36,9 +36,9 @@ header.sc{border-bottom-color:var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em}
 .brand img{width:34px;height:34px;border-radius:8px}
 .nav .btn{padding:10px 18px;font-size:15px}
-.links{display:flex;gap:26px;font-size:15px;color:var(--mute)}
+.links{display:flex;gap:22px;font-size:15px;color:var(--mute);white-space:nowrap}
 .links a{text-decoration:none}.links a:hover{color:var(--ink)}
-@media(max-width:760px){.links{display:none}}
+@media(max-width:1080px){.links{display:none}}
 @media(max-width:420px){.nav .btn{padding:8px 14px;font-size:14px}.brand{font-size:20px}}
 /* accroche */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 24px 72px}
@@ -82,6 +82,10 @@ section{padding:88px 0}
 .bulle{background:var(--dark);color:#eee;border-radius:18px 18px 18px 4px;padding:18px 22px;font-size:16px;max-width:32em;margin-top:20px}
 .bulle b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--vert);margin-bottom:4px}
 .soonai .ph{position:static;transform:none;width:230px}
+.ailist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;max-width:34em}
+.ailist li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--mute);font-size:16px}
+.ailist b{color:var(--ink);display:block}
+#maison{scroll-margin-top:90px}
 @media(max-width:960px){.soonai{grid-template-columns:1fr;padding:36px;text-align:left}.soonai .ph{display:none}.masc{width:120px;height:120px}}
 @media(prefers-reduced-motion:reduce){.masc,.masc .mface{animation:none}html{scroll-behavior:auto}}
 /* histoire */
@@ -110,7 +114,7 @@ footer a{color:var(--mute)}
 <body>
 <header id="hd"><div class="w nav">
   <a class="brand" href="#"><img src="img/icon-192.png" alt=""><span>Home<span class="soon">Soon</span></span></a>
-  <nav class="links"><a href="#histoire">Notre histoire</a><a href="#fonctions">Ce que fait HomeSoon</a><a href="#soonai">SoonAi</a><a href="#comment">Comment ça marche</a><a href="HomeSoon-guide-utilisation.pdf" target="_blank" rel="noopener">Guide (PDF)</a></nav>
+  <nav class="links"><a href="#histoire">Notre histoire</a><a href="#fonctions">Ce que fait HomeSoon</a><a href="#maison">Ma maison</a><a href="#soonai">SoonAi</a><a href="#comment">Comment ça marche</a><a href="HomeSoon-guide-utilisation.pdf" target="_blank" rel="noopener">Guide (PDF)</a></nav>
   <a class="btn" href="https://evripro.github.io/App-travaux-Maison/">Ouvrir HomeSoon</a>
 </div></header>
 
@@ -159,6 +163,8 @@ footer a{color:var(--mute)}
         <li><b>Une seule chose à faire</b>, avec la méthode et le piège classique à éviter.</li>
         <li><b>« C'est fait », « Pas maintenant », « C'est bloqué »</b> : un clic, et la suite se réorganise.</li>
         <li><b>La date de fin</b> et pourquoi elle bouge, en clair.</li>
+        <li><b>Ton programme chaque matin</b> à 7 h 30, en notification sur ton téléphone, pour chacun de tes Homies.</li>
+        <li><b>Une photo par tâche</b> pour garder une trace du travail, avant et après.</li>
       </ul>
     </div>
   </div>
@@ -171,6 +177,7 @@ footer a{color:var(--mute)}
         <li><b>Choisis le type de pièce</b> (cuisine, salle de bain…), coche les travaux : la liste se crée.</li>
         <li><b>Durées pensées pour un débutant</b>, et « Moi / Un artisan » pour chaque étape.</li>
         <li><b>Les fournitures</b> sont liées aux tâches : rien ne bloque faute d'avoir commandé.</li>
+        <li><b>Une barre d'avancement par pièce</b> : tu vois tout de suite où vous en êtes.</li>
       </ul>
     </div>
   </div>
@@ -180,9 +187,26 @@ footer a{color:var(--mute)}
     <div>
       <h3>Un budget qui ne ment pas</h3>
       <ul>
-        <li><b>Budget probable</b> avec une marge pour les imprévus.</li>
+        <li><b>Budget probable, déjà payé, reste à payer</b> : les trois chiffres qui comptent, en un coup d'œil.</li>
+        <li><b>Une marge pour les imprévus</b>, comprise dans le budget probable.</li>
         <li><b>Ce que tu vas dépenser dans les 30 prochains jours</b>, achat par achat.</li>
         <li><b>L'argent disponible compte</b> : HomeSoon décale les commandes si les fonds ne sont pas là.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feat rv" id="maison">
+    <div class="fx"><div class="ph"><img src="img/tel-maison.webp" alt="Le carnet Ma maison : la salle de bain avec ses photos avant et après, les travaux faits, les matériaux, l'artisan et les garanties" width="585" height="1266"></div></div>
+    <div>
+      <span class="kick">Nouveau</span>
+      <h3>Ma maison : le carnet de ta maison</h3>
+      <p style="color:var(--mute);margin:10px 0 0">Les chantiers se terminent, la mémoire reste. Chaque tâche cochée et chaque achat reçu arrivent tout seuls dans le carnet, pièce par pièce.</p>
+      <ul>
+        <li><b>Photos avant / après</b> de chaque pièce.</li>
+        <li><b>Les travaux faits</b>, avec le mois et qui s'en est chargé.</li>
+        <li><b>Les matériaux</b> : magasin, prix, référence. Fini de chercher la teinte exacte de la peinture.</li>
+        <li><b>Tes artisans</b>, leur téléphone et leur devis, à un toucher.</li>
+        <li><b>Les garanties</b> rangées par date de fin, avec une alerte quand l'une d'elles approche.</li>
       </ul>
     </div>
   </div>
@@ -200,9 +224,13 @@ footer a{color:var(--mute)}
     <span class="kick">Ton assistant</span>
     <h2>SoonAi te prend par la main.</h2>
     <p class="intro" style="font-size:17px">Un doute ? Touche le petit <b>ⓘ</b> à côté d'un titre, ou pose ta question à SoonAi. Il peut aussi ajouter une tâche, noter une fourniture ou déplacer tes heures pour toi — tu valides d'un clic, et tu peux toujours annuler.</p>
-    <div class="bulle"><b>SoonAi</b>Je te propose d'ajouter « Poncer les murs » dans la Chambre, 3 h, après l'enduit. Tu valides ?</div>
+    <ul class="ailist">
+      <li><b>📷 Montre-lui en photo.</b> Une fissure, une tache d'humidité, un raccord douteux : SoonAi te dit ce qu'il voit, propose les tâches à ajouter et te conseille un pro quand c'est sérieux.</li>
+      <li><b>📋 Le bilan de la semaine</b> en un toucher : ce qui est fait, ce qui a glissé, et tes trois priorités pour la suite.</li>
+    </ul>
+    <div class="bulle"><b>SoonAi</b>Je vois une fissure fine qui traverse tout le mur. Avant de reboucher, fais-la regarder par un pro. Je t'ajoute « Faire vérifier la fissure » dans le Salon ?</div>
   </div>
-  <div class="ph"><img src="img/tel-soonai.webp" alt="SoonAi explique une notion dans une bulle" width="585" height="1266"></div>
+  <div class="ph"><img src="img/tel-soonai-photo.webp" alt="SoonAi analyse la photo d'une fissure et propose d'ajouter une tâche" width="585" height="1266"></div>
 </div></div></section>
 
 <section id="comment" style="padding-top:0"><div class="w">
@@ -211,7 +239,7 @@ footer a{color:var(--mute)}
   <div class="steps">
     <div class="step rv"><h3>Crée ton chantier</h3><p>Un nom, tes Homies et leurs heures. Le guide t'accompagne pas à pas.</p></div>
     <div class="step rv"><h3>Ajoute tes pièces</h3><p>Choisis le type, coche les travaux : tâches, durées et prix indicatifs arrivent tout seuls.</p></div>
-    <div class="step rv"><h3>Avance, HomeSoon suit</h3><p>Coche ce qui est fait. Le planning, le budget et la date de fin se mettent à jour.</p></div>
+    <div class="step rv"><h3>Avance, HomeSoon suit</h3><p>Coche ce qui est fait. Le planning, le budget et la date de fin se mettent à jour, et le carnet Ma maison se remplit.</p></div>
   </div>
   <p class="rv" style="margin-top:28px"><a class="btn ghost" href="HomeSoon-guide-utilisation.pdf" target="_blank" rel="noopener">📄 Lire le guide d’utilisation complet (PDF)</a></p>
 </div></section>
