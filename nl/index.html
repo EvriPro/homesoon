@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HomeSoon — je verbouwing, eindelijk duidelijk</title>
+<meta name="description" content="HomeSoon helpt je bij je renovatie: wat je moet doen, in welke volgorde, met welk budget en wanneer het klaar is. De planning herberekent zichzelf, en het logboek Mijn huis bewaart alles wat er gedaan is.">
+<meta property="og:title" content="HomeSoon — je verbouwing, eindelijk duidelijk">
+<meta property="og:description" content="Wat je moet doen, in welke volgorde, met welk budget en wanneer het klaar is.">
+<meta property="og:image" content="../img/logo.webp">
+<link rel="canonical" href="https://evripro.github.io/homesoon/nl/">
+<link rel="alternate" hreflang="fr" href="https://evripro.github.io/homesoon/">
+<link rel="alternate" hreflang="en" href="https://evripro.github.io/homesoon/en/">
+<link rel="alternate" hreflang="nl" href="https://evripro.github.io/homesoon/nl/">
+<link rel="alternate" hreflang="x-default" href="https://evripro.github.io/homesoon/">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<style>
+:root{color-scheme:light;
+  --bg:#f6f4f0;--card:#fff;--ink:#1f1f1f;--mute:#5a5a5a;--line:#e6e1d8;
+  --lai:#8a6a3c;--lai2:#6f5430;--lai3:#a98144;--laibg:#f6efe3;--dark:#23262d;--vert:#4ade80}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);font-weight:750}
+h3{font-size:21px;font-weight:700}
+.soon{color:var(--lai)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:12px;font-weight:650;text-decoration:none;background:var(--lai);color:#fff;transition:background .15s,transform .15s}
+.btn:hover{background:var(--lai2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{background:#fff}
+/* en-tête */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+header.sc{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:8px}
+.nav .btn{padding:10px 18px;font-size:15px}
+.links{display:flex;gap:18px;font-size:15px;color:var(--mute);white-space:nowrap}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.nav .btn{white-space:nowrap}
+@media(max-width:1180px){.links{display:none}}
+.right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;gap:2px;font-size:14px;font-weight:650}
+.lang a{padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--mute)}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--line)}
+@media(max-width:480px){.nav .btn{display:none}}
+@media(max-width:420px){.nav .btn{padding:8px 14px;font-size:14px}.brand{font-size:20px}}
+/* accroche */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 24px 72px}
+.hero p.lead{font-size:20px;color:var(--mute);margin:22px 0 30px;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.tiny{font-size:14px;color:var(--mute);margin-top:14px}
+.phones{position:relative;height:600px}
+.ph{position:absolute;width:270px;border-radius:36px;background:#111;padding:9px;box-shadow:0 30px 60px -20px rgba(60,40,10,.35)}
+.ph img{border-radius:28px;width:100%;height:auto}
+.ph.a{right:150px;top:0;transform:rotate(-4deg)}
+.ph.b{right:0;top:60px;transform:rotate(4deg)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.phones{height:520px;max-width:440px;margin:0 auto;width:100%}.ph{width:230px}.ph.a{left:0;right:auto}.ph.b{right:0}}
+@media(max-width:480px){.phones{height:440px}.ph{width:min(190px,48vw)}.hero>div{min-width:0}}
+/* bandeau douleur */
+.pain{background:var(--dark);color:#eee;border-radius:24px;padding:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.pain b{display:block;color:#fff;font-size:19px;margin-bottom:6px}
+.pain span{color:#b9bcc3;font-size:16px}
+.pain .q{font-size:30px;line-height:1;margin-bottom:12px;color:var(--lai3)}
+@media(max-width:760px){.pain{grid-template-columns:1fr;padding:32px}}
+section{padding:88px 0}
+.kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lai);margin-bottom:12px}
+.intro{max-width:40em;color:var(--mute);font-size:19px;margin:16px 0 0}
+/* fonctions */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:72px}
+.feat:nth-of-type(even) .fx{order:2}
+.feat .ph{position:static;transform:none;margin:0 auto}
+.feat ul{padding:0;margin:18px 0 0;list-style:none}
+.feat li{padding:8px 0 8px 32px;position:relative;color:var(--mute)}
+.feat li::before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border-radius:50%;background:var(--laibg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%238a6a3c' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.feat li b{color:var(--ink);font-weight:650}
+@media(max-width:860px){.feat{grid-template-columns:1fr;gap:32px;margin-top:56px}.feat:nth-of-type(even) .fx{order:0}}
+.wide{margin-top:40px}
+.wide img{border-radius:16px;box-shadow:0 24px 60px -28px rgba(60,40,10,.4)}
+/* SoonAi */
+.soonai{background:var(--laibg);border-radius:28px;padding:56px;display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:center}
+.masc{width:170px;height:170px;animation:flot 4s ease-in-out infinite}
+@keyframes flot{50%{transform:translateY(-8px)}}
+.masc .mface{animation:blink 5s infinite;transform-origin:60px 88px}
+@keyframes blink{0%,95%,100%{transform:none}97%{transform:scaleY(.15)}}
+.masc .ms{stroke:var(--vert);stroke-width:4.5;stroke-linecap:round;fill:none}
+.bulle{background:var(--dark);color:#eee;border-radius:18px 18px 18px 4px;padding:18px 22px;font-size:16px;max-width:32em;margin-top:20px}
+.bulle b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--vert);margin-bottom:4px}
+.soonai .ph{position:static;transform:none;width:230px}
+.ailist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;max-width:34em}
+.ailist li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--mute);font-size:16px}
+.ailist b{color:var(--ink);display:block}
+#maison{scroll-margin-top:90px}
+@media(max-width:960px){.soonai{grid-template-columns:1fr;padding:36px;text-align:left}.soonai .ph{display:none}.masc{width:120px;height:120px}}
+@media(prefers-reduced-motion:reduce){.masc,.masc .mface{animation:none}html{scroll-behavior:auto}}
+/* histoire */
+.story{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;max-width:920px;margin:0 auto}
+.story .ico{width:150px;height:150px;border-radius:50%;background:var(--laibg);display:grid;place-items:center}
+.story .ico svg{width:84px;height:84px;color:var(--lai)}
+.story p{color:var(--mute);font-size:18px;margin:14px 0 0}
+.story .sig{color:var(--ink);font-weight:650;font-style:italic;margin-top:18px}
+@media(max-width:760px){.story{grid-template-columns:1fr;gap:20px}.story .ico{width:100px;height:100px}.story .ico svg{width:56px;height:56px}}
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lai);color:#fff;font-weight:750;margin-bottom:16px}
+.step p{color:var(--mute);margin:8px 0 0}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+/* fin */
+.final{text-align:center;padding:96px 24px}
+.final p{color:var(--mute);font-size:19px;margin:16px auto 30px;max-width:30em}
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--mute)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--mute)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="w nav">
+  <a class="brand" href="#"><img src="../img/icon-192.png" alt=""><span>Home<span class="soon">Soon</span></span></a>
+  <nav class="links"><a href="#histoire">Ons verhaal</a><a href="#fonctions">Wat HomeSoon doet</a><a href="#maison">Mijn huis</a><a href="#soonai">SoonAi</a><a href="#comment">Hoe het werkt</a></nav>
+  <div class="right">
+    <nav class="lang" aria-label="Taal"><a href="../" lang="fr" hreflang="fr">FR</a><a href="../en/" lang="en" hreflang="en">EN</a><a href="./" lang="nl" hreflang="nl" aria-current="true">NL</a></nav>
+    <a class="btn" href="https://evripro.github.io/App-travaux-Maison/">Open HomeSoon</a>
+  </div>
+</div></header>
+
+<main>
+<div class="w hero">
+  <div>
+    <span class="kick">Renoveren, zonder kopzorgen</span>
+    <h1>Je verbouwing,<br><span class="soon">eindelijk duidelijk.</span></h1>
+    <p class="lead">HomeSoon vertelt je wat je deze week moet doen, in welke volgorde, wat het gaat kosten en wanneer het klaar is. En als het leven tussenkomt, past de planning zich vanzelf aan.</p>
+    <div class="cta"><a class="btn" href="https://evripro.github.io/App-travaux-Maison/">Start mijn project</a><a class="btn ghost" href="#fonctions">Bekijk hoe</a></div>
+    <p class="tiny">Op je telefoon en je computer · niets te installeren · de app is voorlopig in het Frans</p>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="ph a"><img src="../img/tel-semaine.webp" alt="" width="585" height="1266"></div>
+    <div class="ph b"><img src="../img/tel-pieces.webp" alt="" width="585" height="1266"></div>
+  </div>
+</div>
+
+<div class="w"><div class="pain rv">
+  <div><div class="q">“</div><b>Waar begin ik?</b><span>HomeSoon zet alles per kamer in de juiste volgorde: je schildert niet voordat er geplamuurd is.</span></div>
+  <div><div class="q">“</div><b>Hoeveel gaat het me kosten?</b><span>Richtprijzen vanaf het begin, daarna je echte offertes. Je ziet altijd wat er nog te betalen valt.</span></div>
+  <div><div class="q">“</div><b>Wanneer zijn we klaar?</b><span>Een eerlijke datum, berekend op jullie echte uren, de leveringen en het geld dat beschikbaar is.</span></div>
+</div></div>
+
+<section id="histoire" style="padding-bottom:0"><div class="w"><div class="story rv">
+  <div class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 32 12l22 18"/><path d="M16 26v26h32V26"/><path d="M32 46s-9-5.6-9-11.2a4.8 4.8 0 0 1 9-2.4 4.8 4.8 0 0 1 9 2.4C41 40.4 32 46 32 46z"/></svg></div>
+  <div>
+    <span class="kick">Ons verhaal</span>
+    <h2>Gemaakt door een jong koppel, voor hun eigen bouw.</h2>
+    <p>We hebben ons huis zelf gebouwd. Tussen het werk, de avonden en de weekends op de werf vroegen we ons voortdurend af wat we nu moesten doen, of we de tegels al besteld hadden en hoeveel we echt nog moesten betalen.</p>
+    <p>De apps die we probeerden waren gemaakt voor professionals, of je moest alles met de hand invullen. Dus maakten we de app die we zelf nodig hadden: eenvoudig, die het rekenwerk voor ons doet en ons elke week zegt waarmee we moeten beginnen.</p>
+    <p class="sig">We gebruiken hem elke dag. Vandaag delen we hem met jou.</p>
+  </div>
+</div></div></section>
+
+<section id="fonctions"><div class="w">
+  <span class="kick">Wat HomeSoon doet</span>
+  <h2>Je hele verbouwing, op één plek.</h2>
+  <p class="intro">Geen ingewikkelde software: jij beschrijft je kamers, HomeSoon doet het rekenwerk.</p>
+
+  <div class="feat rv">
+    <div class="fx"><div class="ph"><img src="../img/tel-semaine.webp" alt="Het scherm Mijn week van HomeSoon: de volgende stap en de einddatum van de werken" width="585" height="1266"></div></div>
+    <div>
+      <h3>Je volgende stap, zonder nadenken</h3>
+      <ul>
+        <li><b>Eén ding om te doen</b>, met de werkwijze en de klassieke valkuil om te vermijden.</li>
+        <li><b>“Klaar”, “Nu niet”, “Geblokkeerd”</b>: één klik, en de rest herschikt zich.</li>
+        <li><b>De einddatum</b>, en waarom die verschuift, in duidelijke taal.</li>
+        <li><b>Elke ochtend je programma</b> om 7.30 uur, als melding op je telefoon, voor elk van je Homies.</li>
+        <li><b>Een foto per taak</b> om het werk vast te leggen, voor en na.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feat rv">
+    <div class="fx"><div class="ph"><img src="../img/tel-pieces.webp" alt="Het scherm Kamers: elke kamer met haar taken en haar datum" width="585" height="1266"></div></div>
+    <div>
+      <h3>Je kamers, met een kant-en-klare takenlijst</h3>
+      <ul>
+        <li><b>Kies het type kamer</b> (keuken, badkamer…), vink de werken aan: de lijst maakt zichzelf.</li>
+        <li><b>Duurtijden bedacht voor beginners</b>, en “Ikzelf / Een vakman” voor elke stap.</li>
+        <li><b>Materialen</b> zijn gekoppeld aan de taken: niets loopt vast omdat er iets niet besteld is.</li>
+        <li><b>Een voortgangsbalk per kamer</b>: je ziet meteen hoe ver jullie staan.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feat rv">
+    <div class="fx"><div class="ph"><img src="../img/tel-budget.webp" alt="Het scherm Budget: verwacht budget, al betaald, nog te betalen" width="585" height="1266"></div></div>
+    <div>
+      <h3>Een budget dat niet liegt</h3>
+      <ul>
+        <li><b>Verwacht budget, al betaald, nog te betalen</b>: de drie cijfers die tellen, in één oogopslag.</li>
+        <li><b>Een marge voor onvoorziene kosten</b>, inbegrepen in het verwachte budget.</li>
+        <li><b>Wat je de komende 30 dagen gaat uitgeven</b>, aankoop per aankoop.</li>
+        <li><b>Het beschikbare geld telt mee</b>: HomeSoon schuift bestellingen op als het geld er nog niet is.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feat rv" id="maison">
+    <div class="fx"><div class="ph"><img src="../img/tel-maison.webp" alt="Het logboek Mijn huis: de badkamer met foto's voor en na, de uitgevoerde werken, de materialen, de vakman en de garanties" width="585" height="1266"></div></div>
+    <div>
+      <span class="kick">Nieuw</span>
+      <h3>Mijn huis: het logboek van je huis</h3>
+      <p style="color:var(--mute);margin:10px 0 0">Werven raken af, de herinnering blijft. Elke afgevinkte taak en elke ontvangen aankoop komt vanzelf in het logboek terecht, kamer per kamer.</p>
+      <ul>
+        <li><b>Foto's voor / na</b> van elke kamer.</li>
+        <li><b>De uitgevoerde werken</b>, met de maand en wie het gedaan heeft.</li>
+        <li><b>De materialen</b>: winkel, prijs, referentie. Nooit meer zoeken naar die ene verfkleur.</li>
+        <li><b>Je vakmensen</b>, hun telefoonnummer en hun offerte, met één tik.</li>
+        <li><b>De garanties</b> gerangschikt op einddatum, met een melding wanneer er een afloopt.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rv" style="margin-top:88px">
+    <h3>Een planning die zichzelf herberekent</h3>
+    <p class="intro" style="font-size:17px">Geef aan hoeveel uren elk van je Homies kan werken tijdens de week en in het weekend. HomeSoon verdeelt het werk over al je projecten, houdt rekening met leveringen en afwezigheden, en plant opnieuw zodra er iets verandert.</p>
+    <div class="wide"><img src="../img/pc-planning.webp" alt="De planning van HomeSoon op de computer: de taken van elke persoon, dag per dag" width="1347" height="831"></div>
+  </div>
+</div></section>
+
+<section id="soonai" style="padding-top:0"><div class="w"><div class="soonai rv">
+  <svg class="masc" viewBox="0 0 120 120" aria-hidden="true"><path d="M91 36l9-20" stroke="#5b5f66" stroke-width="3.5" stroke-linecap="round"/><circle cx="101" cy="13" r="4.5" fill="#f59e0b"/><path d="M20 61C20 31 41 15 60 15s40 16 40 46z" fill="#a98144"/><path d="M55 15.4q5-.8 10 0V58H55z" fill="#c9a063"/><path d="M33 56q-2-18 9-30" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="10" y="56" width="100" height="12" rx="6" fill="#7d5f30"/><rect x="25" y="68" width="70" height="40" rx="15" fill="#23262d" stroke="#7d5f30" stroke-width="3"/><g class="mface"><path class="ms" d="M39 90q7-10 14 0M67 90q7-10 14 0M53 97q7 5 14 0"/></g></svg>
+  <div>
+    <span class="kick">Je assistent</span>
+    <h2>SoonAi neemt je bij de hand.</h2>
+    <p class="intro" style="font-size:17px">Twijfel je? Tik op het kleine <b>ⓘ</b> naast een titel, of stel je vraag aan SoonAi. Hij kan ook een taak toevoegen, materiaal noteren of je uren voor je verschuiven. Jij bevestigt met één klik, en je kunt altijd annuleren.</p>
+    <ul class="ailist">
+      <li><b>📷 Toon het hem op een foto.</b> Een barst, een vochtvlek, een twijfelachtige aansluiting: SoonAi zegt wat hij ziet, stelt taken voor om toe te voegen en raadt je een vakman aan als het ernstig is.</li>
+      <li><b>📋 Het weekoverzicht</b> met één tik: wat klaar is, wat is uitgelopen, en je drie prioriteiten voor wat volgt.</li>
+    </ul>
+    <div class="bulle"><b>SoonAi</b>Ik zie een fijne barst die over de hele muur loopt. Laat ze eerst door een vakman bekijken voor je ze dichtmaakt. Zal ik “Barst laten nakijken” toevoegen aan de Woonkamer?</div>
+  </div>
+  <div class="ph"><img src="../img/tel-soonai-photo.webp" alt="SoonAi analyseert de foto van een barst en stelt voor een taak toe te voegen" width="585" height="1266"></div>
+</div></div></section>
+
+<section id="comment" style="padding-top:0"><div class="w">
+  <span class="kick">Hoe het werkt</span>
+  <h2>Klaar in vijf minuten.</h2>
+  <div class="steps">
+    <div class="step rv"><h3>Maak je project aan</h3><p>Een naam, je Homies en hun uren. De gids begeleidt je stap voor stap.</p></div>
+    <div class="step rv"><h3>Voeg je kamers toe</h3><p>Kies het type, vink de werken aan: taken, duurtijden en richtprijzen verschijnen vanzelf.</p></div>
+    <div class="step rv"><h3>Jij werkt, HomeSoon volgt</h3><p>Vink af wat klaar is. De planning, het budget en de einddatum worden bijgewerkt, en het logboek Mijn huis vult zich.</p></div>
+  </div>
+  <p class="rv" style="margin-top:28px"><a class="btn ghost" href="../HomeSoon-guide-utilisation.pdf" target="_blank" rel="noopener">📄 Lees de volledige handleiding (pdf, in het Frans)</a></p>
+</div></section>
+
+<div class="w final rv">
+  <h2>Je huis, <span class="soon">binnenkort.</span></h2>
+  <p>Start je eerste project en zie meteen wanneer het klaar zal zijn.</p>
+  <a class="btn" href="https://evripro.github.io/App-travaux-Maison/">Open HomeSoon</a>
+</div>
+</main>
+
+<footer><div class="w">
+  <span>© 2026 HomeSoon</span>
+  <span><a href="../HomeSoon-guide-utilisation.pdf" target="_blank" rel="noopener">Handleiding (pdf, Frans)</a> · <a href="legal.html">Juridische info en privacy</a></span>
+</div></footer>
+
+<script>
+const hd=document.getElementById('hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>8),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
