@@ -9,3 +9,9 @@ Site statique servi par GitHub Pages depuis la branche `main`. Les captures (`im
 - Néerlandais : `nl/index.html`, `nl/legal.html`
 
 Les trois versions partagent `img/` et le guide PDF (en français). Quand un texte change en français, mettre aussi à jour `en/` et `nl/`. Le sélecteur FR · EN · NL est dans l’en-tête de chaque page.
+
+## Guide d’utilisation (PDF)
+- Sources : `guide/fr.md`, `guide/en.md`, `guide/nl.md` (Markdown), mise en page `guide/guide.css`, captures `guide/img/` (données d’exemple).
+- Construire les 3 PDF : `python3 guide/build.py` (pandoc + Playwright ; `PW_CHROME=/chemin/vers/chromium` si besoin).
+- Résultat : `HomeSoon-guide-utilisation.pdf` (FR), `HomeSoon-user-guide.pdf` (EN), `HomeSoon-handleiding.pdf` (NL).
+- Quand une fonction change dans l’app, mettre à jour les trois `.md`, puis reconstruire.
