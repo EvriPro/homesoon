@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Infos légales et confidentialité — HomeSoon</title>
 <meta name="robots" content="noindex">
+<link rel="alternate" hreflang="fr" href="https://evripro.github.io/homesoon/legal.html">
+<link rel="alternate" hreflang="en" href="https://evripro.github.io/homesoon/en/legal.html">
+<link rel="alternate" hreflang="nl" href="https://evripro.github.io/homesoon/nl/legal.html">
 <link rel="icon" href="img/icon-192.png">
 <style>
 :root{--bg:#f6f4f0;--ink:#1f1f1f;--mute:#5a5a5a;--line:#e6e1d8;--lai:#8a6a3c}
@@ -14,6 +17,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-ap
 header{height:68px;display:flex;align-items:center}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;color:inherit;letter-spacing:-.02em}
 .brand img{width:34px;height:34px;border-radius:8px}.soon{color:var(--lai)}
+header{justify-content:space-between}
+.lang{display:flex;gap:2px;font-size:14px;font-weight:650}
+.lang a{padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--mute)}
+.lang a[aria-current]{color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--line)}
 main{background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px;margin:12px 0 40px}
 h1{font-size:34px;letter-spacing:-.02em;line-height:1.15;margin:0 0 6px}
 h2{font-size:22px;margin:40px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
@@ -29,7 +36,7 @@ footer{padding:0 0 40px;font-size:14px;color:var(--mute)}footer a{color:var(--mu
 </head>
 <body>
 <div class="w">
-<header><a class="brand" href="./"><img src="img/icon-192.png" alt="">Home<span class="soon">Soon</span></a></header>
+<header><a class="brand" href="./"><img src="img/icon-192.png" alt=""><span>Home<span class="soon">Soon</span></span></a><nav class="lang" aria-label="Langue"><a href="legal.html" lang="fr" aria-current="true">FR</a><a href="en/legal.html" lang="en">EN</a><a href="nl/legal.html" lang="nl">NL</a></nav></header>
 <main>
 <h1>Infos légales et confidentialité</h1>
 <p class="maj">Dernière mise à jour : 8 décembre 2026</p>
