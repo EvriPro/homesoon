@@ -114,6 +114,8 @@ section{padding:88px 0}
 .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lai);color:#fff;font-weight:750;margin-bottom:16px}
 .step p{color:var(--mute);margin:8px 0 0}
 @media(max-width:860px){.steps{grid-template-columns:1fr}}
+.steps.plain{grid-template-columns:repeat(4,1fr)}.steps.plain .step::before{content:none}.steps.plain .step h3{font-size:18px}
+@media(max-width:1000px){.steps.plain{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.steps.plain{grid-template-columns:1fr}}
 /* fin */
 .final{text-align:center;padding:96px 24px}
 .final p{color:var(--mute);font-size:19px;margin:16px auto 30px;max-width:30em}
@@ -145,7 +147,7 @@ footer a{color:var(--mute)}
   </div>
   <div class="phones" aria-hidden="true">
     <div class="ph a"><img src="../img/tel-soonai-accueil.webp" alt="" width="585" height="1266"></div>
-    <div class="ph b"><img src="../img/tel-pieces.webp" alt="" width="585" height="1266"></div>
+    <div class="ph b"><img src="../img/tel-soonai-ecran.webp" alt="" width="585" height="1266"></div>
   </div>
 </div>
 
@@ -176,26 +178,43 @@ footer a{color:var(--mute)}
     <div>
       <span class="kick">Nieuw</span>
       <h3>SoonAi, je startpagina: zeg wat je wilt doen</h3>
-      <p style="color:var(--mute);margin:10px 0 0">Als je je project opent, kom je op SoonAi. Hij legt de kaarten van vandaag voor zich neer, en maakt van je vraag taken die je alleen nog moet aanvinken.</p>
+      <p style="color:var(--mute);margin:10px 0 0">Als je je project opent, kom je op SoonAi. Zittend op zijn gereedschapskist legt hij de kaarten van vandaag voor zich neer, en maakt van je vraag taken die je alleen nog moet aanvinken.</p>
       <ul>
         <li><b>De kaarten van vandaag</b>: de volgende taak, wat je moet bestellen, een vertraging, de vakman van de week. Eén tik, en het is geregeld.</li>
         <li><b>Zeg wat je wilt doen</b> (“De badkamer vernieuwen”) of stuur een foto: SoonAi stelt de taken voor, hun duur en wat je moet kopen, prijzen inbegrepen.</li>
         <li><b>Jij vinkt aan, jij bewaart</b>: vink uit wat je niet wilt, en dan “Bewaren”. Niets verandert zonder jou, en alles kan ongedaan worden gemaakt.</li>
         <li><b>Kant-en-klare ideeën</b>: je weekoverzicht, wat te doen als je achterloopt, wat te bestellen.</li>
+        <li><b>Hij brengt je naar de juiste plek</b>: vraag “Hoe staat het met de keuken?” en SoonAi opent de kamer en omcirkelt de taak waarover hij het heeft. “← Terug” brengt je terug waar je was.</li>
       </ul>
     </div>
   </div>
 
-  <div class="feat rv">
-    <div class="fx"><div class="ph"><img src="../img/tel-semaine.webp" alt="Het scherm Mijn week van HomeSoon: de volgende stap en de einddatum van de werken" width="585" height="1266"></div></div>
+  <div class="feat rv" id="semaine">
+    <div class="fx"><div class="ph"><img src="../img/tel-semaine.webp" alt="Mijn week in drie zones: “Voor jou” bovenaan, met de aankoop om te bestellen en de knop “Besteld”" width="585" height="1266"></div></div>
     <div>
-      <h3>Je volgende stap, zonder nadenken</h3>
+      <span class="kick">Nieuw</span>
+      <h3>Mijn week, in drie duidelijke zones</h3>
       <ul>
-        <li><b>Eén ding om te doen</b>, met de werkwijze en de klassieke valkuil om te vermijden.</li>
+        <li><b>Voor jou</b>: wat een actie van jou vraagt, zoals een aankoop die vóór een bepaalde datum besteld moet worden of een levering die te laat is.</li>
+        <li><b>Gepland</b>: je volgende stap, met de werkwijze en de klassieke valkuil om te vermijden, en de einddatum van wat gepland is.</li>
+        <li><b>Wacht</b>: de taken die op een aankoop wachten, gegroepeerd per aankoop. Niets te doen, gewoon om het te weten.</li>
         <li><b>“Klaar”, “Nu niet”, “Geblokkeerd”</b>: één klik, en de rest herschikt zich.</li>
-        <li><b>De einddatum</b>, en waarom die verschuift, in duidelijke taal.</li>
-        <li><b>Elke ochtend je programma</b> om 7.30 uur, als melding op je telefoon, voor elk van je Homies.</li>
+        <li><b>Elke ochtend je programma</b>, als melding op je telefoon, op het uur dat jij kiest (tussen 6 en 9.30 uur), voor elk van je Homies.</li>
         <li><b>Een foto per taak</b> om het werk vast te leggen, voor en na.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feat rv" id="commandes">
+    <div class="fx"><div class="ph"><img src="../img/tel-commande.webp" alt="Het venster “Besteld”: de leverdatum en de twee taken die in de planning komen, met hun dag en hun Homie" width="585" height="1266"></div></div>
+    <div>
+      <span class="kick">Nieuw</span>
+      <h3>Een planning die niet gokt op je leveringen</h3>
+      <p style="color:var(--mute);margin:10px 0 0">Zolang een aankoop niet besteld is, doet HomeSoon niet alsof: de taken die ervan afhangen wachten, en je einddatum telt alleen wat echt klaar is.</p>
+      <ul>
+        <li><b>“Besteld”</b>: geef de verwachte levering in en zie meteen welke taken in de planning komen, met hun dag en hun Homie, voordat je bevestigt.</li>
+        <li><b>Een waarschuwing</b> als er de komende 30 dagen niets meer klaar is, met de aankoop om te bestellen en de uiterste datum.</li>
+        <li><b>Van gedachten veranderd?</b> Alles kan ongedaan worden gemaakt.</li>
       </ul>
     </div>
   </div>
@@ -245,6 +264,18 @@ footer a{color:var(--mute)}
     <h3>Een planning die zichzelf herberekent</h3>
     <p class="intro" style="font-size:17px">Geef aan hoeveel uren elk van je Homies kan werken tijdens de week en in het weekend. HomeSoon verdeelt het werk over al je projecten, houdt rekening met leveringen en afwezigheden, en plant opnieuw zodra er iets verandert.</p>
     <div class="wide"><img src="../img/pc-planning.webp" alt="De planning van HomeSoon op de computer: de taken van elke persoon, dag per dag" width="1347" height="831"></div>
+  </div>
+
+  <div class="rv" id="foyer" style="margin-top:88px">
+    <span class="kick">Nieuw</span>
+    <h3>Samen, zonder iets te verliezen</h3>
+    <p class="intro" style="font-size:17px">Je huishouden, dat zijn de mensen met wie je je projecten deelt. HomeSoon zorgt ervoor dat niemand erbij komt zonder het te willen, en dat er niets verloren gaat.</p>
+    <div class="steps plain">
+      <div class="step"><h3>Mijn huishouden</h3><p>Zie wie er deel uitmaakt van je huishouden, nodig iemand uit, verwijder iemand of verlaat het huishouden, via het menu van je account.</p></div>
+      <div class="step"><h3>Een uitnodiging is een keuze</h3><p>Wie uitgenodigd wordt, kiest zelf: “Meedoen”, “Later” of “Nee, bedankt”. De uitnodiging blijft 14 dagen geldig.</p></div>
+      <div class="step"><h3>De prullenbak</h3><p>Een taak of aankoop die per ongeluk verwijderd werd, blijft 30 dagen in de prullenbak (Instellingen) en komt met één tik terug. En elke nacht wordt er een veiligheidskopie gemaakt.</p></div>
+      <div class="step"><h3>Niets overschreven</h3><p>Twee Homies passen dezelfde taak tegelijk aan? HomeSoon laat niet toe dat de een het werk van de ander wist, en verwittigt je.</p></div>
+    </div>
   </div>
 </div></section>
 

@@ -40,7 +40,7 @@ footer{padding:0 0 40px;font-size:14px;color:var(--mute)}footer a{color:var(--mu
 <header><a class="brand" href="./"><img src="../img/icon-192.png" alt=""><span>Home<span class="soon">Soon</span></span></a><nav class="lang" aria-label="Taal"><a href="../legal.html" lang="fr">FR</a><a href="../en/legal.html" lang="en">EN</a><a href="legal.html" lang="nl" aria-current="true">NL</a></nav></header>
 <main>
 <h1>Juridische info en privacy</h1>
-<p class="maj">Laatst bijgewerkt: 8 december 2026 · Dit is een vertaling ter informatie; bij twijfel geldt de <a href="../legal.html">Franse versie</a>.</p>
+<p class="maj">Laatst bijgewerkt: 11 december 2026 · Dit is een vertaling ter informatie; bij twijfel geldt de <a href="../legal.html">Franse versie</a>.</p>
 <nav class="toc"><a href="#mentions">1. Wettelijke vermeldingen</a><a href="#confidentialite">2. Je gegevens (privacy)</a><a href="#suppression">3. Je account verwijderen</a><a href="#stockage">4. Opslag op je toestel</a><a href="#conditions">5. Gebruiksvoorwaarden</a></nav>
 
 <h2 id="mentions">1. Wettelijke vermeldingen</h2>
@@ -64,21 +64,29 @@ HomeSoon is een project in opbouw: het wordt nog niet door een onderneming uitge
 <li>Je <b>e-mailadres</b>, om in te loggen.</li>
 <li>Wat je invoert: <b>projecten, kamers, taken, aankopen, bedragen</b>, en de <b>voornamen en beschikbare uren van je Homies</b>.</li>
 <li>De <b>foto's</b> die je aan een taak of aankoop toevoegt, en wat je noteert in <b>Mijn huis</b> (referenties, garanties, naam en telefoonnummer van vakmensen).</li>
-<li>Als je ze inschakelt, het <b>meldingsabonnement</b> van je toestel en het dagprogramma dat ernaar verstuurd wordt.</li>
+<li>Als je ze inschakelt, het <b>meldingsabonnement</b> van je toestel, de tijdzone en het uur dat je gekozen hebt, en het dagprogramma dat ernaar verstuurd wordt.</li>
+<li>De <b>uitnodigingen</b> die je verstuurt: het e-mailadres van de uitgenodigde persoon, tot die antwoordt en hoogstens 14 dagen.</li>
 <li>Als je <b>een antwoord van SoonAi meldt</b>, de gemelde vraag en het antwoord, zodat ze nagelezen kunnen worden.</li>
 <li>De <b>vragen die je aan SoonAi stelt</b>, alleen wanneer je hem gebruikt. Een foto die je naar SoonAi stuurt, dient alleen om je te antwoorden: HomeSoon bewaart ze niet.</li>
+<li>Het <b>aantal vragen aan SoonAi</b> per dag, om de limiet van 60 vragen per dag en per account toe te passen.</li>
+<li>Een <b>technisch foutenlogboek</b> van HomeSoon (foutmelding, betrokken scherm, type browser en toestel), gekoppeld aan je account, om problemen op te lossen.</li>
 </ul>
 <p>Geen reclame, geen doorverkoop, geen bezoekersmetingen.</p>
 <h3>Waarom?</h3>
 <p>Alleen om HomeSoon te laten werken: je project opslaan, je planning en budget berekenen en je vragen beantwoorden. Rechtsgrond: de uitvoering van de dienst die je vraagt.</p>
 <h3>Wie heeft toegang?</h3>
 <ul>
-<li>De mensen met wie je je project deelt.</li>
+<li>De leden van je <b>huishouden</b>: de mensen met wie je je projecten deelt. Niemand komt erbij zonder een uitnodiging te aanvaarden.</li>
 <li><b>Supabase</b>, dat de gegevens bewaart namens HomeSoon.</li>
 <li><b>Anthropic</b> (Anthropic Ireland, Limited), dat de artificiële intelligentie van SoonAi levert: als je een vraag stelt, wordt die naar Anthropic gestuurd, samen met een eventuele foto en de projectinformatie die nodig is om te antwoorden. Anthropic verwerkt deze gegevens volgens zijn verwerkersovereenkomst (DPA), gebruikt ze niet om zijn modellen te trainen en wist ze in principe binnen 30 dagen, tenzij de wet anders vereist of om misbruik te controleren. De verwerking kan buiten de Europese Unie plaatsvinden, met name in de Verenigde Staten, binnen de waarborgen van die overeenkomst.</li>
 </ul>
 <h3>Hoe lang?</h3>
 <p>Zolang je account bestaat. Je kunt het op elk moment zelf verwijderen in HomeSoon, of het per e-mail vragen (zie <a href="#suppression">Je account verwijderen</a>).</p>
+<ul>
+<li>Wat je in HomeSoon verwijdert, blijft <b>30 dagen in de prullenbak</b>, zodat je het kunt terugzetten, en wordt daarna gewist.</li>
+<li>Elke nacht wordt een <b>veiligheidskopie</b> van je projecten gemaakt en <b>14 dagen</b> bewaard, daarna gewist.</li>
+<li>Het <b>foutenlogboek</b> wordt na <b>30 dagen</b> gewist, onbeantwoorde uitnodigingen na 14 dagen.</li>
+</ul>
 <h3>Je rechten</h3>
 <p>Je kunt vragen om je gegevens in te kijken, te verbeteren, te exporteren of te wissen, of je verzetten tegen de verwerking ervan, door te schrijven naar het contactadres. Je kunt ook een klacht indienen bij de <b>Gegevensbeschermingsautoriteit</b>, Drukpersstraat 35, 1000 Brussel: <a href="https://www.gegevensbeschermingsautoriteit.be">gegevensbeschermingsautoriteit.be</a>.</p>
 
@@ -98,7 +106,7 @@ HomeSoon is een project in opbouw: het wordt nog niet door een onderneming uitge
 <li>Als je alleen in je huishouden zit: <b>al je projecten, taken, aankopen, foto's</b>, je logboek <b>Mijn huis</b> en je instellingen.</li>
 <li>Als er andere mensen in je huishouden zitten: zij behouden de gedeelde projecten, en wie er het langst bij is, wordt eigenaar.</li>
 </ul>
-<p>Na de verwijdering wordt niets bewaard, behalve wat de wet zou verplichten. De technische back-ups van Supabase verdwijnen vanzelf binnen enkele dagen.</p>
+<p>Na de verwijdering wordt verder niets bewaard, behalve wat de wet zou verplichten. Alleen veiligheidskopieën blijven nog even bestaan en verdwijnen dan vanzelf: de nachtelijke kopie na hoogstens 14 dagen, het foutenlogboek na 30 dagen, en de technische back-ups van Supabase binnen enkele dagen.</p>
 
 <h2 id="stockage">4. Opslag op je toestel</h2>
 <p>HomeSoon bewaart in je browser alleen wat nodig is om te werken: je inlogsessie, een kopie voor offline gebruik en enkele weergavevoorkeuren (bijvoorbeeld de tips van SoonAi die je al gezien hebt). Geen reclame- of trackingcookies: daarom is er geen cookiebanner.</p>

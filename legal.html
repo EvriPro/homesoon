@@ -40,7 +40,7 @@ footer{padding:0 0 40px;font-size:14px;color:var(--mute)}footer a{color:var(--mu
 <header><a class="brand" href="./"><img src="img/icon-192.png" alt=""><span>Home<span class="soon">Soon</span></span></a><nav class="lang" aria-label="Langue"><a href="legal.html" lang="fr" aria-current="true">FR</a><a href="en/legal.html" lang="en">EN</a><a href="nl/legal.html" lang="nl">NL</a></nav></header>
 <main>
 <h1>Infos légales et confidentialité</h1>
-<p class="maj">Dernière mise à jour : 8 décembre 2026</p>
+<p class="maj">Dernière mise à jour : 11 décembre 2026</p>
 <nav class="toc"><a href="#mentions">1. Mentions légales</a><a href="#confidentialite">2. Tes données (confidentialité)</a><a href="#suppression">3. Supprimer ton compte</a><a href="#stockage">4. Stockage sur ton appareil</a><a href="#conditions">5. Conditions d'utilisation</a></nav>
 
 <h2 id="mentions">1. Mentions légales</h2>
@@ -64,21 +64,29 @@ HomeSoon est un projet en cours de création : il n'est pas encore exploité par
 <li>Ton <b>adresse e-mail</b>, pour te connecter.</li>
 <li>Ce que tu saisis : <b>chantiers, pièces, tâches, achats, montants</b>, ainsi que les <b>prénoms et heures disponibles de tes Homies</b>.</li>
 <li>Les <b>photos</b> que tu ajoutes à une tâche ou à un achat, et ce que tu notes dans <b>Ma maison</b> (références, garanties, nom et téléphone des artisans).</li>
-<li>Si tu les actives, l'<b>abonnement aux notifications</b> de ton appareil et le programme du jour qui y est envoyé.</li>
+<li>Si tu les actives, l'<b>abonnement aux notifications</b> de ton appareil, son fuseau horaire et l'heure que tu as choisie, et le programme du jour qui y est envoyé.</li>
+<li>Les <b>invitations</b> que tu envoies : l'adresse e-mail de la personne invitée, jusqu'à sa réponse et au plus 14 jours.</li>
 <li>Si tu <b>signales une réponse de SoonAi</b>, la question et la réponse signalées, pour qu'elles soient relues.</li>
 <li>Les <b>questions posées à SoonAi</b>, seulement quand tu l'utilises. Une photo envoyée à SoonAi sert uniquement à te répondre : elle n'est pas enregistrée par HomeSoon.</li>
+<li>Le <b>nombre de demandes faites à SoonAi</b> chaque jour, pour appliquer la limite de 60 demandes par jour et par compte.</li>
+<li>Un <b>journal technique des erreurs</b> de HomeSoon (message d'erreur, écran concerné, type de navigateur et d'appareil), lié à ton compte, pour corriger les problèmes.</li>
 </ul>
 <p>Pas de publicité, pas de revente, pas de mesure d'audience.</p>
 <h3>Pourquoi ?</h3>
 <p>Uniquement pour faire fonctionner HomeSoon : enregistrer ton chantier, calculer ton planning et ton budget, et répondre à tes questions. Base légale : l'exécution du service que tu demandes.</p>
 <h3>Qui y a accès ?</h3>
 <ul>
-<li>Les personnes avec qui tu partages ton chantier.</li>
+<li>Les membres de ton <b>foyer</b> : les personnes avec qui tu partages tes chantiers. Personne n'y entre sans avoir accepté une invitation.</li>
 <li><b>Supabase</b>, qui stocke les données pour le compte de HomeSoon.</li>
 <li><b>Anthropic</b> (Anthropic Ireland, Limited), qui fournit l'intelligence artificielle de SoonAi : quand tu poses une question, elle lui est transmise, avec la photo éventuelle et les informations du chantier utiles pour y répondre. Anthropic traite ces données selon son accord de traitement des données (DPA), ne s'en sert pas pour entraîner ses modèles et les efface en principe sous 30 jours, sauf obligation légale ou contrôle d'un usage abusif. Le traitement peut avoir lieu en dehors de l'Union européenne, notamment aux États-Unis, dans le cadre des garanties prévues par cet accord.</li>
 </ul>
 <h3>Combien de temps ?</h3>
 <p>Tant que ton compte existe. Tu peux le supprimer toi-même à tout moment depuis HomeSoon, ou le demander par e-mail (voir <a href="#suppression">Supprimer ton compte</a>).</p>
+<ul>
+<li>Ce que tu supprimes dans HomeSoon reste <b>30 jours dans la corbeille</b>, pour pouvoir le remettre, puis est effacé.</li>
+<li>Une <b>copie de sécurité</b> de tes chantiers est faite chaque nuit et gardée <b>14 jours</b>, puis effacée.</li>
+<li>Le <b>journal des erreurs</b> est effacé après <b>30 jours</b>, les invitations sans réponse après 14 jours.</li>
+</ul>
 <h3>Tes droits</h3>
 <p>Tu peux demander à voir, corriger, exporter ou effacer tes données, ou t'opposer à leur traitement, en écrivant à l'adresse de contact. Tu peux aussi introduire une plainte auprès de l'<b>Autorité de protection des données</b>, rue de la Presse 35, 1000 Bruxelles — <a href="https://www.autoriteprotectiondonnees.be">autoriteprotectiondonnees.be</a>.</p>
 
@@ -98,7 +106,7 @@ HomeSoon est un projet en cours de création : il n'est pas encore exploité par
 <li>Si tu es seul dans ton foyer : <b>tous tes chantiers, tâches, achats, photos</b>, ton carnet <b>Ma maison</b> et tes réglages.</li>
 <li>Si d'autres personnes sont dans ton foyer : elles gardent les chantiers partagés, et la plus ancienne en devient propriétaire.</li>
 </ul>
-<p>Rien n'est conservé après la suppression, sauf ce que la loi obligerait à garder. Les copies de sauvegarde techniques de Supabase disparaissent d'elles-mêmes en quelques jours.</p>
+<p>Rien d'autre n'est conservé après la suppression, sauf ce que la loi obligerait à garder. Seules des copies de sécurité subsistent un temps, puis disparaissent d'elles-mêmes : la copie de chaque nuit au plus tard après 14 jours, le journal des erreurs après 30 jours, et les copies techniques de Supabase en quelques jours.</p>
 
 <h2 id="stockage">4. Stockage sur ton appareil</h2>
 <p>HomeSoon garde dans ton navigateur uniquement ce qui est nécessaire pour fonctionner : ta session de connexion, une copie pour l'usage hors connexion et quelques préférences d'affichage (par exemple les bulles de SoonAi déjà vues). Aucun cookie publicitaire ni de suivi : c'est pourquoi il n'y a pas de bandeau cookies.</p>
