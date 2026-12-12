@@ -1,27 +1,28 @@
+@font-face{font-family:Nunito;font-weight:200 1000;src:url(../fonts/nunito-latin.woff2) format('woff2')}
 @page{size:A4}
 *{box-sizing:border-box}
-body{margin:0;font:10pt/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f1f1f;-webkit-print-color-adjust:exact}
+body{margin:0;font:10pt/1.5 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c2438;-webkit-print-color-adjust:exact}
 .cover{height:258mm;display:flex;flex-direction:column;break-after:page}
 .cover .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15pt;margin-top:4mm}
-.cover .brand img{width:24px;height:24px;border-radius:6px}.cover .brand span{color:#8a6a3c}
-.cover .ct{font-size:28pt;margin:16mm 0 4mm;letter-spacing:-.02em;break-before:auto}
-.cover .cs{font-size:12pt;color:#5a5a5a;max-width:34em;margin:0}
+.cover .brand img{width:24px;height:24px;border-radius:6px}.cover .brand span{color:#b0502c}
+.cover .ct{font-weight:800;font-size:28pt;margin:16mm 0 4mm;letter-spacing:-.02em;break-before:auto}
+.cover .cs{font-size:12pt;color:#636271;max-width:34em;margin:0}
 .cover .masc{width:110px;height:110px;margin:12mm 0 0}
 .cover .cv{margin-top:auto;font-size:8pt;color:#777}
-h1{font-size:18pt;margin:0 0 4mm;letter-spacing:-.01em;break-before:page;break-after:avoid}
-h2{font-size:12.5pt;color:#6f5430;margin:6mm 0 2mm;break-after:avoid}
-h3{font-size:10.5pt;margin:4mm 0 1mm;break-after:avoid}
+h1{font-weight:800;font-size:18pt;margin:0 0 4mm;letter-spacing:-.01em;break-before:page;break-after:avoid}
+h2{font-weight:800;font-size:12.5pt;color:#8b3c1f;margin:6mm 0 2mm;break-after:avoid}
+h3{font-weight:700;font-size:10.5pt;margin:4mm 0 1mm;break-after:avoid}
 p{margin:0 0 2.5mm}
 ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin:0 0 1.5mm}
 table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
-th{background:#f6efe3;text-align:left;font-weight:700}
-th,td{border:1px solid #e6e1d8;padding:4px 6px;vertical-align:top}
+th{background:#fcefe6;text-align:left;font-weight:700}
+th,td{border:1px solid #e9dfd6;padding:4px 6px;vertical-align:top}
 tr{break-inside:avoid}
 figure{margin:3mm 0 5mm;text-align:center;break-inside:avoid}
-figure img{max-width:100%;max-height:150mm;border:1px solid #e6e1d8;border-radius:6px}
+figure img{max-width:100%;max-height:150mm;border:1px solid #e9dfd6;border-radius:6px}
 figcaption{font-size:8.5pt;color:#888;margin-top:1.5mm}
 .phones{display:flex;gap:6mm;justify-content:center;break-inside:avoid;margin:3mm 0 5mm}
 .phones figure{margin:0;flex:0 1 52mm;min-width:0}
 .phones img{width:100%;height:auto;border-radius:10px}
-.note{background:#f6efe3;border-radius:6px;padding:3mm 4mm;margin:3mm 0}
-code{font-family:inherit;background:#f3f1ec;padding:0 3px;border-radius:3px}
+.note{background:#fcefe6;border-radius:6px;padding:3mm 4mm;margin:3mm 0}
+code{font-family:inherit;background:#f1ebe5;padding:0 3px;border-radius:3px}
