@@ -114,6 +114,8 @@ section{padding:88px 0}
 .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lai);color:#fff;font-weight:750;margin-bottom:16px}
 .step p{color:var(--mute);margin:8px 0 0}
 @media(max-width:860px){.steps{grid-template-columns:1fr}}
+.steps.plain{grid-template-columns:repeat(4,1fr)}.steps.plain .step::before{content:none}.steps.plain .step h3{font-size:18px}
+@media(max-width:1000px){.steps.plain{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.steps.plain{grid-template-columns:1fr}}
 /* fin */
 .final{text-align:center;padding:96px 24px}
 .final p{color:var(--mute);font-size:19px;margin:16px auto 30px;max-width:30em}
@@ -145,7 +147,7 @@ footer a{color:var(--mute)}
   </div>
   <div class="phones" aria-hidden="true">
     <div class="ph a"><img src="img/tel-soonai-accueil.webp" alt="" width="585" height="1266"></div>
-    <div class="ph b"><img src="img/tel-pieces.webp" alt="" width="585" height="1266"></div>
+    <div class="ph b"><img src="img/tel-soonai-ecran.webp" alt="" width="585" height="1266"></div>
   </div>
 </div>
 
@@ -176,26 +178,43 @@ footer a{color:var(--mute)}
     <div>
       <span class="kick">Nouveau</span>
       <h3>SoonAi, ton accueil : dis ce que tu veux faire</h3>
-      <p style="color:var(--mute);margin:10px 0 0">En ouvrant ton chantier, tu arrives sur SoonAi. Il pose devant lui les cartes du jour, et transforme ta demande en tâches prêtes à cocher.</p>
+      <p style="color:var(--mute);margin:10px 0 0">En ouvrant ton chantier, tu arrives sur SoonAi. Assis sur sa caisse à outils, il pose devant lui les cartes du jour, et transforme ta demande en tâches prêtes à cocher.</p>
       <ul>
         <li><b>Les cartes du jour</b> : la prochaine tâche, ce qu'il faut commander, un retard, l'artisan de la semaine. Un toucher, et c'est réglé.</li>
         <li><b>Dis ce que tu veux faire</b> (« Refaire la salle de bain ») ou envoie une photo : SoonAi propose les tâches, les durées et ce qu'il faut acheter, prix compris.</li>
         <li><b>Tu coches, tu gardes</b> : décoche ce que tu ne veux pas, puis « Garder ». Rien ne change sans toi, et tout s'annule.</li>
         <li><b>Des idées toutes prêtes</b> : le bilan de ta semaine, que faire quand on a pris du retard, quoi commander.</li>
+        <li><b>Il t'emmène au bon endroit</b> : demande « Où en est la cuisine ? », SoonAi ouvre la pièce et entoure la tâche dont il parle. « ← Revenir » te ramène où tu étais.</li>
       </ul>
     </div>
   </div>
 
-  <div class="feat rv">
-    <div class="fx"><div class="ph"><img src="img/tel-semaine.webp" alt="L'écran Ma semaine de HomeSoon : la prochaine étape et la date de fin des travaux" width="585" height="1266"></div></div>
+  <div class="feat rv" id="semaine">
+    <div class="fx"><div class="ph"><img src="img/tel-semaine.webp" alt="Ma semaine en trois zones : « À ton attention » en haut, avec l'achat à commander et le bouton « C'est commandé »" width="585" height="1266"></div></div>
     <div>
-      <h3>Ta prochaine étape, sans réfléchir</h3>
+      <span class="kick">Nouveau</span>
+      <h3>Ma semaine, en trois zones claires</h3>
       <ul>
-        <li><b>Une seule chose à faire</b>, avec la méthode et le piège classique à éviter.</li>
+        <li><b>À ton attention</b> : ce qui demande une action de ta part, comme un achat à commander avant une date ou une livraison en retard.</li>
+        <li><b>C'est prévu</b> : ta prochaine étape, avec la méthode et le piège classique à éviter, et la date de fin de ce qui est prévu.</li>
+        <li><b>En attente</b> : les tâches qui attendent un achat, regroupées par achat. Rien à faire, juste pour savoir.</li>
         <li><b>« C'est fait », « Pas maintenant », « C'est bloqué »</b> : un clic, et la suite se réorganise.</li>
-        <li><b>La date de fin</b> et pourquoi elle bouge, en clair.</li>
-        <li><b>Ton programme chaque matin</b> à 7 h 30, en notification sur ton téléphone, pour chacun de tes Homies.</li>
+        <li><b>Ton programme chaque matin</b>, en notification sur ton téléphone, à l'heure de ton choix (entre 6 h et 9 h 30), pour chacun de tes Homies.</li>
         <li><b>Une photo par tâche</b> pour garder une trace du travail, avant et après.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feat rv" id="commandes">
+    <div class="fx"><div class="ph"><img src="img/tel-commande.webp" alt="La fenêtre « C'est commandé » : la date de livraison et les deux tâches qui entrent dans le planning, avec leur jour et leur Homie" width="585" height="1266"></div></div>
+    <div>
+      <span class="kick">Nouveau</span>
+      <h3>Un planning qui ne parie pas sur tes livraisons</h3>
+      <p style="color:var(--mute);margin:10px 0 0">Tant qu'un achat n'est pas commandé, HomeSoon ne fait pas semblant : les tâches qui en ont besoin attendent, et ta date de fin ne compte que ce qui est vraiment prêt.</p>
+      <ul>
+        <li><b>« C'est commandé »</b> : indique la livraison prévue et vois tout de suite les tâches qui entrent dans le planning, avec leur jour et leur Homie, avant de valider.</li>
+        <li><b>Une alerte</b> quand plus rien n'est prêt dans les 30 prochains jours, avec l'achat à commander et la date limite.</li>
+        <li><b>Tu changes d'avis ?</b> Tout s'annule.</li>
       </ul>
     </div>
   </div>
@@ -245,6 +264,18 @@ footer a{color:var(--mute)}
     <h3>Un planning qui se recalcule tout seul</h3>
     <p class="intro" style="font-size:17px">Indique combien d'heures chacun de tes Homies peut donner en semaine et le week-end. HomeSoon répartit le travail entre tous tes chantiers, tient compte des livraisons et des absences, et replanifie dès que quelque chose change.</p>
     <div class="wide"><img src="img/pc-planning.webp" alt="Le planning de HomeSoon sur ordinateur : les tâches de chaque personne, jour par jour" width="1347" height="831"></div>
+  </div>
+
+  <div class="rv" id="foyer" style="margin-top:88px">
+    <span class="kick">Nouveau</span>
+    <h3>À plusieurs, sans rien perdre</h3>
+    <p class="intro" style="font-size:17px">Ton foyer, ce sont les personnes avec qui tu partages tes chantiers. HomeSoon veille à ce que personne n'y entre sans le vouloir, et à ce que rien ne se perde.</p>
+    <div class="steps plain">
+      <div class="step"><h3>Mon foyer</h3><p>Vois qui fait partie de ton foyer, invite quelqu'un, retire une personne ou quitte le foyer, depuis le menu de ton compte.</p></div>
+      <div class="step"><h3>Rejoindre, c'est ton choix</h3><p>La personne invitée choisit : « Rejoindre », « Plus tard » ou « Non merci ». L'invitation reste valable 14 jours.</p></div>
+      <div class="step"><h3>La corbeille</h3><p>Une tâche ou un achat supprimé par erreur reste 30 jours dans la corbeille (Réglages) et revient d'un toucher. Et une copie de sécurité est faite chaque nuit.</p></div>
+      <div class="step"><h3>Chacun sa modif</h3><p>Deux Homies changent la même tâche en même temps ? HomeSoon ne laisse pas l'un effacer le travail de l'autre et te prévient.</p></div>
+    </div>
   </div>
 </div></section>
 

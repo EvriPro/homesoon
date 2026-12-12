@@ -40,7 +40,7 @@ footer{padding:0 0 40px;font-size:14px;color:var(--mute)}footer a{color:var(--mu
 <header><a class="brand" href="./"><img src="../img/icon-192.png" alt=""><span>Home<span class="soon">Soon</span></span></a><nav class="lang" aria-label="Language"><a href="../legal.html" lang="fr">FR</a><a href="legal.html" lang="en" aria-current="true">EN</a><a href="../nl/legal.html" lang="nl">NL</a></nav></header>
 <main>
 <h1>Legal information and privacy</h1>
-<p class="maj">Last updated: 8 December 2026 · This is a translation provided for convenience; in case of doubt, the <a href="../legal.html">French version</a> prevails.</p>
+<p class="maj">Last updated: 11 December 2026 · This is a translation provided for convenience; in case of doubt, the <a href="../legal.html">French version</a> prevails.</p>
 <nav class="toc"><a href="#mentions">1. Legal notice</a><a href="#confidentialite">2. Your data (privacy)</a><a href="#suppression">3. Delete your account</a><a href="#stockage">4. Storage on your device</a><a href="#conditions">5. Terms of use</a></nav>
 
 <h2 id="mentions">1. Legal notice</h2>
@@ -64,21 +64,29 @@ HomeSoon is a project still being set up: it is not yet run by a company and the
 <li>Your <b>email address</b>, so you can log in.</li>
 <li>What you enter: <b>projects, rooms, tasks, purchases, amounts</b>, as well as the <b>first names and available hours of your Homies</b>.</li>
 <li>The <b>photos</b> you add to a task or a purchase, and what you note in <b>My home</b> (references, warranties, names and phone numbers of tradespeople).</li>
-<li>If you turn them on, your device's <b>notification subscription</b> and the daily plan sent to it.</li>
+<li>If you turn them on, your device's <b>notification subscription</b>, its time zone and the time you chose, and the daily plan sent to it.</li>
+<li>The <b>invitations</b> you send: the invited person's email address, until they answer and for 14 days at most.</li>
 <li>If you <b>report a SoonAi answer</b>, the reported question and answer, so they can be reviewed.</li>
 <li>The <b>questions you ask SoonAi</b>, only when you use it. A photo sent to SoonAi is only used to answer you: HomeSoon does not store it.</li>
+<li>The <b>number of requests made to SoonAi</b> each day, to apply the limit of 60 requests per day and per account.</li>
+<li>A <b>technical error log</b> of HomeSoon (error message, screen concerned, browser and device type), linked to your account, to fix problems.</li>
 </ul>
 <p>No advertising, no reselling, no audience tracking.</p>
 <h3>Why?</h3>
 <p>Only to make HomeSoon work: save your project, calculate your schedule and budget, and answer your questions. Legal basis: performance of the service you request.</p>
 <h3>Who has access?</h3>
 <ul>
-<li>The people you share your project with.</li>
+<li>The members of your <b>household</b>: the people you share your projects with. Nobody joins without accepting an invitation.</li>
 <li><b>Supabase</b>, which stores the data on behalf of HomeSoon.</li>
 <li><b>Anthropic</b> (Anthropic Ireland, Limited), which provides SoonAi's artificial intelligence: when you ask a question, it is sent to Anthropic, along with any photo and the project information needed to answer it. Anthropic processes this data under its data processing agreement (DPA), does not use it to train its models and in principle deletes it within 30 days, unless required by law or to investigate misuse. Processing may take place outside the European Union, in particular in the United States, under the safeguards provided by that agreement.</li>
 </ul>
 <h3>For how long?</h3>
 <p>As long as your account exists. You can delete it yourself at any time from HomeSoon, or request deletion by email (see <a href="#suppression">Delete your account</a>).</p>
+<ul>
+<li>What you delete in HomeSoon stays <b>30 days in the bin</b>, so you can restore it, then it is erased.</li>
+<li>A <b>safety copy</b> of your projects is made every night and kept for <b>14 days</b>, then erased.</li>
+<li>The <b>error log</b> is erased after <b>30 days</b>, unanswered invitations after 14 days.</li>
+</ul>
 <h3>Your rights</h3>
 <p>You can ask to access, correct, export or erase your data, or object to its processing, by writing to the contact address. You can also lodge a complaint with the Belgian <b>Data Protection Authority</b>, rue de la Presse 35, 1000 Brussels: <a href="https://www.dataprotectionauthority.be">dataprotectionauthority.be</a>.</p>
 
@@ -98,7 +106,7 @@ HomeSoon is a project still being set up: it is not yet run by a company and the
 <li>If you are alone in your household: <b>all your projects, tasks, purchases, photos</b>, your <b>My home</b> logbook and your settings.</li>
 <li>If other people are in your household: they keep the shared projects, and the longest-standing member becomes the owner.</li>
 </ul>
-<p>Nothing is kept after deletion, except what the law would require us to keep. Supabase's technical backups disappear on their own within a few days.</p>
+<p>Nothing else is kept after deletion, except what the law would require us to keep. Only safety copies remain for a while, then disappear on their own: the nightly copy after 14 days at most, the error log after 30 days, and Supabase's technical backups within a few days.</p>
 
 <h2 id="stockage">4. Storage on your device</h2>
 <p>HomeSoon only keeps in your browser what it needs to work: your login session, a copy for offline use and a few display preferences (for example, SoonAi tips you've already seen). No advertising or tracking cookies, which is why there is no cookie banner.</p>

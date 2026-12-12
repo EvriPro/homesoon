@@ -114,6 +114,8 @@ section{padding:88px 0}
 .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lai);color:#fff;font-weight:750;margin-bottom:16px}
 .step p{color:var(--mute);margin:8px 0 0}
 @media(max-width:860px){.steps{grid-template-columns:1fr}}
+.steps.plain{grid-template-columns:repeat(4,1fr)}.steps.plain .step::before{content:none}.steps.plain .step h3{font-size:18px}
+@media(max-width:1000px){.steps.plain{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.steps.plain{grid-template-columns:1fr}}
 /* fin */
 .final{text-align:center;padding:96px 24px}
 .final p{color:var(--mute);font-size:19px;margin:16px auto 30px;max-width:30em}
@@ -145,7 +147,7 @@ footer a{color:var(--mute)}
   </div>
   <div class="phones" aria-hidden="true">
     <div class="ph a"><img src="../img/tel-soonai-accueil.webp" alt="" width="585" height="1266"></div>
-    <div class="ph b"><img src="../img/tel-pieces.webp" alt="" width="585" height="1266"></div>
+    <div class="ph b"><img src="../img/tel-soonai-ecran.webp" alt="" width="585" height="1266"></div>
   </div>
 </div>
 
@@ -176,26 +178,43 @@ footer a{color:var(--mute)}
     <div>
       <span class="kick">New</span>
       <h3>SoonAi, your home screen: say what you want to do</h3>
-      <p style="color:var(--mute);margin:10px 0 0">When you open your project, you land on SoonAi. It lays out today’s cards in front of it, and turns your request into tasks ready to tick.</p>
+      <p style="color:var(--mute);margin:10px 0 0">When you open your project, you land on SoonAi. Sitting on its toolbox, it lays out today’s cards in front of it, and turns your request into tasks ready to tick.</p>
       <ul>
         <li><b>Today’s cards</b>: the next task, what to order, a delay, this week’s tradesperson. One tap, and it’s sorted.</li>
         <li><b>Say what you want to do</b> (“Redo the bathroom”) or send a photo: SoonAi suggests the tasks, their durations and what to buy, prices included.</li>
         <li><b>You tick, you keep</b>: untick what you don’t want, then “Keep”. Nothing changes without you, and everything can be undone.</li>
         <li><b>Ready-made ideas</b>: your weekly review, what to do when you’re running late, what to order.</li>
+        <li><b>It takes you to the right place</b>: ask “How is the kitchen coming along?” and SoonAi opens the room and circles the task it’s talking about. “← Back” takes you to where you were.</li>
       </ul>
     </div>
   </div>
 
-  <div class="feat rv">
-    <div class="fx"><div class="ph"><img src="../img/tel-semaine.webp" alt="HomeSoon's My week screen: the next step and the end date of the work" width="585" height="1266"></div></div>
+  <div class="feat rv" id="semaine">
+    <div class="fx"><div class="ph"><img src="../img/tel-semaine.webp" alt="My week in three zones: “For your attention” at the top, with the purchase to order and the “Ordered” button" width="585" height="1266"></div></div>
     <div>
-      <h3>Your next step, no thinking required</h3>
+      <span class="kick">New</span>
+      <h3>My week, in three clear zones</h3>
       <ul>
-        <li><b>Just one thing to do</b>, with the method and the classic mistake to avoid.</li>
+        <li><b>For your attention</b>: what needs you to act, like a purchase to order by a certain date or a late delivery.</li>
+        <li><b>Planned</b>: your next step, with the method and the classic mistake to avoid, and the end date of what is planned.</li>
+        <li><b>Waiting</b>: tasks waiting for a purchase, grouped by purchase. Nothing to do, just so you know.</li>
         <li><b>“Done”, “Not now”, “Blocked”</b>: one tap, and everything else rearranges itself.</li>
-        <li><b>The end date</b>, and why it moves, in plain words.</li>
-        <li><b>Your plan every morning</b> at 7:30, as a notification on your phone, for each of your Homies.</li>
+        <li><b>Your plan every morning</b>, as a notification on your phone, at the time you choose (between 6:00 and 9:30), for each of your Homies.</li>
         <li><b>A photo per task</b> to keep a record of the work, before and after.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feat rv" id="commandes">
+    <div class="fx"><div class="ph"><img src="../img/tel-commande.webp" alt="The “Ordered” window: the delivery date and the two tasks that join the schedule, with their day and their Homie" width="585" height="1266"></div></div>
+    <div>
+      <span class="kick">New</span>
+      <h3>A schedule that doesn’t gamble on your deliveries</h3>
+      <p style="color:var(--mute);margin:10px 0 0">Until a purchase is ordered, HomeSoon doesn’t pretend: the tasks that need it wait, and your end date only counts what is really ready.</p>
+      <ul>
+        <li><b>“Ordered”</b>: enter the expected delivery and see straight away which tasks join the schedule, with their day and their Homie, before you confirm.</li>
+        <li><b>An alert</b> when nothing is ready in the next 30 days, with the purchase to order and the deadline.</li>
+        <li><b>Changed your mind?</b> Everything can be undone.</li>
       </ul>
     </div>
   </div>
@@ -245,6 +264,18 @@ footer a{color:var(--mute)}
     <h3>A schedule that recalculates itself</h3>
     <p class="intro" style="font-size:17px">Enter how many hours each of your Homies can put in during the week and at weekends. HomeSoon spreads the work across all your projects, takes deliveries and absences into account, and reschedules as soon as something changes.</p>
     <div class="wide"><img src="../img/pc-planning.webp" alt="The HomeSoon schedule on a computer: each person's tasks, day by day" width="1347" height="831"></div>
+  </div>
+
+  <div class="rv" id="foyer" style="margin-top:88px">
+    <span class="kick">New</span>
+    <h3>Together, without losing a thing</h3>
+    <p class="intro" style="font-size:17px">Your household is the people you share your projects with. HomeSoon makes sure nobody joins without wanting to, and that nothing gets lost.</p>
+    <div class="steps plain">
+      <div class="step"><h3>My household</h3><p>See who is in your household, invite someone, remove a person or leave the household, from your account menu.</p></div>
+      <div class="step"><h3>An invitation is a choice</h3><p>The invited person decides: “Join”, “Later” or “No thanks”. The invitation stays valid for 14 days.</p></div>
+      <div class="step"><h3>The bin</h3><p>A task or purchase deleted by mistake stays in the bin for 30 days (Settings) and comes back with one tap. And a safety copy is made every night.</p></div>
+      <div class="step"><h3>No overwriting</h3><p>Two Homies change the same task at the same time? HomeSoon won’t let one wipe out the other’s work, and lets you know.</p></div>
+    </div>
   </div>
 </div></section>
 
