@@ -129,6 +129,8 @@ In an empty project, the cards suggest adding rooms and setting the Homies’ ho
 
 Under the cards is the field **“Qu’est-ce que tu veux faire ?”** (What do you want to do?): type what you want (“Redo the bathroom”, “We’re on holiday next week”), then ➤. The 📷 button sends a **photo** (a crack, a damp patch, a dodgy joint): SoonAi says what it sees and suggests what to do.
 
+**Out loud**: the **microphone**, next to ➤, lets you talk instead of typing, handy with dirty hands. Tap it (it turns red), speak (“Add 3 bags of tile adhesive to the list”), and the sentence is sent on its own. A question asked out loud gets its **answer read out loud**; tapping the microphone during the reading stops it. The first time, the phone asks for access to the microphone. It needs Internet, and the microphone doesn’t appear in browsers that can’t do dictation (Firefox). SoonAi listens in French.
+
 **Ready-made ideas** are offered below: “Le bilan de ma semaine” (My weekly review), “On a pris du retard : que faire ?” (We’re behind: what now?), “Qu’est-ce que je dois commander ?” (What do I need to order?).
 
 ## Suggestions to tick
@@ -317,6 +319,7 @@ On My week, Rooms, Budget and Settings, the **SoonAi** mascot at the bottom righ
 :::
 
 - **Photo**: 📷 sends a photo; SoonAi says what it sees, suggests tasks to add and recommends a professional when it’s serious. The photo is only used to answer: it isn’t kept.
+- **Microphone**: you can also talk to SoonAi instead of typing; the answer is then read out loud (see “Asking SoonAi something”).
 - **Weekly review**: what’s done, what slipped, and the three priorities for what’s next.
 - **The ⓘ icons**: a small ⓘ next to a title brings SoonAi in with an explanation bubble. “Compris” (Got it) or a click elsewhere sends it away; “Une autre question ?” (Another question?) opens the chat.
 - **SoonAi notes**: important messages (the date moved back, hours to check, upcoming spending) appear as small grey notes with the mascot, in one sentence, with short buttons.

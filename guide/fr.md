@@ -125,6 +125,8 @@ Dans un chantier vide, les cartes proposent d’ajouter des pièces et de régle
 
 Sous les cartes, le champ **« Qu’est-ce que tu veux faire ? »** : on écrit ce qu’on veut (« Refaire la salle de bain », « On part en vacances la semaine prochaine »), puis ➤. Le bouton 📷 envoie une **photo** (une fissure, une tache d’humidité, un raccord douteux) : SoonAi dit ce qu’il voit et propose quoi faire.
 
+**À voix haute** : le **micro**, à côté de ➤, permet de parler au lieu d’écrire, pratique avec les mains sales. On le touche (il devient rouge), on parle (« Ajoute 3 sacs de colle à la liste »), et la phrase part toute seule. Une question posée à voix haute reçoit sa **réponse lue à voix haute** ; toucher le micro pendant la lecture l’arrête. La première fois, le téléphone demande l’accès au micro. Il faut Internet, et le micro n’apparaît pas sur les navigateurs qui ne savent pas faire la dictée (Firefox).
+
 Des **idées toutes prêtes** sont proposées dessous : « Le bilan de ma semaine », « On a pris du retard : que faire ? », « Qu’est-ce que je dois commander ? ».
 
 ## Les propositions à cocher
@@ -313,6 +315,7 @@ Sur Ma semaine, Pièces, Budget et Réglages, la mascotte **SoonAi** en bas à d
 :::
 
 - **Photo** : 📷 envoie une photo ; SoonAi dit ce qu’il voit, propose les tâches à ajouter et conseille un professionnel quand c’est sérieux. La photo sert seulement à répondre : elle n’est pas gardée.
+- **Micro** : on peut aussi parler à SoonAi au lieu d’écrire ; la réponse est alors lue à voix haute (voir « Demander quelque chose à SoonAi »).
 - **Le bilan de la semaine** : ce qui est fait, ce qui a glissé, et les trois priorités pour la suite.
 - **Les ⓘ** : un petit ⓘ à côté d’un titre fait arriver SoonAi avec une bulle d’explication. « Compris » ou un clic ailleurs la renvoient ; « Une autre question ? » ouvre la discussion.
 - **Notes de SoonAi** : les messages importants (la date a reculé, les heures à vérifier, les dépenses à venir) s’affichent en petites notes grises avec la mascotte, en une phrase, avec des boutons courts.

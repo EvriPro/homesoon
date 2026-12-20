@@ -129,6 +129,8 @@ In een leeg project stellen de kaarten voor om kamers toe te voegen en de uren v
 
 Onder de kaarten staat het veld **“Qu’est-ce que tu veux faire ?”** (Wat wil je doen?): typ wat je wilt (“De badkamer vernieuwen”, “Volgende week zijn we op vakantie”) en dan ➤. Met de knop 📷 stuur je een **foto** (een barst, een vochtvlek, een twijfelachtige aansluiting): SoonAi zegt wat hij ziet en stelt voor wat te doen.
 
+**Hardop**: met de **microfoon**, naast ➤, praat je in plaats van te typen, handig met vuile handen. Tik erop (hij wordt rood), spreek (“Voeg 3 zakken tegellijm toe aan de lijst”) en de zin wordt vanzelf verstuurd. Een vraag die je hardop stelt, krijgt een **antwoord dat wordt voorgelezen**; tik tijdens het voorlezen op de microfoon om te stoppen. De eerste keer vraagt de telefoon toegang tot de microfoon. Je hebt internet nodig, en de microfoon verschijnt niet in browsers die geen dictee kennen (Firefox). SoonAi luistert in het Frans.
+
 Eronder staan **kant-en-klare ideeën**: “Le bilan de ma semaine” (Mijn weekoverzicht), “On a pris du retard : que faire ?” (We lopen achter: wat nu?), “Qu’est-ce que je dois commander ?” (Wat moet ik bestellen?).
 
 ## Voorstellen om aan te vinken
@@ -317,6 +319,7 @@ Op Mijn week, Kamers, Budget en Instellingen opent de mascotte **SoonAi** rechts
 :::
 
 - **Foto**: 📷 stuurt een foto; SoonAi zegt wat hij ziet, stelt taken voor en raadt een vakman aan als het ernstig is. De foto dient alleen om te antwoorden: ze wordt niet bewaard.
+- **Microfoon**: je kunt ook tegen SoonAi praten in plaats van te typen; het antwoord wordt dan voorgelezen (zie “SoonAi iets vragen”).
 - **Het weekoverzicht**: wat klaar is, wat is uitgelopen, en de drie prioriteiten voor wat volgt.
 - **De ⓘ-tekens**: een kleine ⓘ naast een titel laat SoonAi komen met een uitlegballon. “Compris” (Begrepen) of een klik ernaast stuurt hem weg; “Une autre question ?” (Nog een vraag?) opent de chat.
 - **Notities van SoonAi**: belangrijke berichten (de datum is verschoven, uren om na te kijken, komende uitgaven) verschijnen als kleine grijze notities met de mascotte, in één zin, met korte knoppen.
