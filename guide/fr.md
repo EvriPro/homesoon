@@ -52,7 +52,7 @@ Chaque concept a une seule pastille, la même sur tous les écrans, et un clic m
 
 | Concept | Pastille | Un clic… |
 |---|---|---|
-| Pièce | icône maison, fond gris | ouvre la pièce |
+| Pièce | son icône (une marmite pour la cuisine, un canapé pour le salon…) | ouvre la pièce |
 | Achat | icône chariot, contour ambre en pointillés (vert une fois reçu) | ouvre la fiche de l’achat |
 | Homie | rond de sa couleur avec ses initiales | ouvre ses heures |
 | Tâche | pastille carrée | ouvre la fiche de la tâche |
@@ -80,6 +80,7 @@ HomeSoon se lit de haut en bas : Mes chantiers, puis le chantier, puis la page d
 - **Sur téléphone**, les onglets forment une barre fixe en bas de l’écran, avec des icônes ; le bouton principal devient un bouton rond « + » au-dessus de la barre, sous la mascotte SoonAi. Les fenêtres montent du bas avec une poignée : on les ferme en les glissant vers le bas.
 - **Sous la barre** : le bouton principal de la page, puis le fil d’Ariane « Mes chantiers / Maison · Garage » : un toucher sur un nom passe d’un chantier à l’autre.
 - **Choix visibles** : un menu de 2 à 5 choix courts s’affiche en pastilles (personne d’une tâche, statut d’un achat…). Sur téléphone, un menu plus long s’ouvre en panneau depuis le bas.
+- **Boutons** : chaque action a son bouton, avec une icône et un mot. La même icône veut toujours dire la même chose (un camion : commandé, un crayon : changer, une étiquette : un prix).
 
 | Page | Bouton principal |
 |---|---|
@@ -89,11 +90,11 @@ HomeSoon se lit de haut en bas : Mes chantiers, puis le chantier, puis la page d
 | Une pièce ouverte | + Nouvelle tâche (dans cette pièce) |
 | Budget | + Nouvel achat |
 
-**Mon compte** : adresse de connexion, état d’enregistrement, « Exporter (CSV) », « Changer de mot de passe », « Inviter quelqu’un dans mon foyer », « À propos de HomeSoon », « Infos légales et confidentialité », « Se déconnecter » et « Supprimer mon compte ».
+**Mon compte** : adresse de connexion, état d’enregistrement, « Exporter (CSV) », « Changer de mot de passe », « Mon foyer » (qui en fait partie, inviter quelqu’un, quitter le foyer), « À propos de HomeSoon », « Infos légales et confidentialité », « Se déconnecter » et « Supprimer mon compte ».
 
-**Mes chantiers** (page d’accueil) : une carte par chantier en cours avec sa date de fin estimée, la carte **Ma maison**, les sept prochains jours tous chantiers confondus, et les points à surveiller. Les chantiers terminés sont regroupés en bas. ↑ ↓ règlent la priorité des chantiers.
+**Mes chantiers** (page d’accueil) : une carte par chantier en cours avec sa date de fin estimée, la carte **Ma maison**, les sept prochains jours tous chantiers confondus, et les points à surveiller. Les chantiers terminés sont regroupés en bas. « Changer l’ordre » fait apparaître ↑ ↓ sur chaque carte, pour régler la priorité des chantiers ; « Terminé » les range.
 
-**Tes Homies** (sur Mes chantiers) : chaque Homie avec ses heures par semaine et les absences à venir. « Modifier » ouvre la fenêtre des Homies (heures en semaine / le week-end, jour par jour si besoin, absences et exceptions) ; « Une absence ? » l’ouvre avec une ligne prête pour aujourd’hui à 0 h.
+**Tes Homies** (sur Mes chantiers) : chaque Homie avec ses heures par semaine et les absences à venir. « Leurs heures » ouvre la fenêtre des Homies (heures en semaine / le week-end, jour par jour si besoin, absences et exceptions) ; « Une absence ? » l’ouvre avec une ligne prête pour aujourd’hui à 0 h ; « Inviter » ouvre « Mon foyer ».
 
 ![Mes chantiers : les chantiers, la carte Ma maison, les sept prochains jours et tes Homies](img/accueil.jpg)
 
@@ -123,11 +124,13 @@ Dans un chantier vide, les cartes proposent d’ajouter des pièces et de régle
 
 ## Demander quelque chose à SoonAi
 
-Sous les cartes, le champ **« Qu’est-ce que tu veux faire ? »** : on écrit ce qu’on veut (« Refaire la salle de bain », « On part en vacances la semaine prochaine »), puis ➤. Le bouton 📷 envoie une **photo** (une fissure, une tache d’humidité, un raccord douteux) : SoonAi dit ce qu’il voit et propose quoi faire.
+Sous la mascotte, le champ **« Que veux-tu faire ? »** : on écrit ce qu’on veut (« Refaire la salle de bain », « On part en vacances la semaine prochaine »), puis ➤. Le bouton appareil photo envoie une **photo** (une fissure, une tache d’humidité, un raccord douteux) : SoonAi dit ce qu’il voit et propose quoi faire.
 
 **À voix haute** : le **micro**, à côté de ➤, permet de parler au lieu d’écrire, pratique avec les mains sales. On le touche (il devient rouge), on parle (« Ajoute 3 sacs de colle à la liste »), et la phrase part toute seule. Une question posée à voix haute reçoit sa **réponse lue à voix haute** ; toucher le micro pendant la lecture l’arrête. La première fois, le téléphone demande l’accès au micro. Il faut Internet, et le micro n’apparaît pas sur les navigateurs qui ne savent pas faire la dictée (Firefox).
 
-Des **idées toutes prêtes** sont proposées dessous : « Le bilan de ma semaine », « On a pris du retard : que faire ? », « Qu’est-ce que je dois commander ? ».
+Trois **idées toutes prêtes** sont proposées juste dessous, chacune sur son bouton : **« Mon bilan »** (le bilan de ta semaine), **« Un retard ? »** (que faire quand on a pris du retard) et **« Quoi commander ? »**.
+
+Quand ta question porte sur une pièce, une tâche, un achat ou le budget, SoonAi **ouvre le bon écran** et entoure ce dont il parle. La conversation continue en petit en bas de l’écran : « ← Revenir » ramène où tu étais, « Continuer avec SoonAi » rouvre la discussion.
 
 ## Les propositions à cocher
 
@@ -144,38 +147,43 @@ La page SoonAi et la fenêtre SoonAi des autres pages partagent la même convers
 
 # Ma semaine
 
-« Ma semaine » dit quoi faire cette semaine, quand le chantier sera fini, et quoi acheter.
+« Ma semaine » dit quoi faire cette semaine, quand le chantier sera fini, et quoi acheter. La page est en trois zones, de haut en bas :
 
-![Ta prochaine étape et la carte Objectif](img/semaine.jpg)
+- **À ton attention** : ce qui demande quelque chose de ta part, surtout les achats à commander ;
+- **C’est prévu** : ta prochaine étape, l’objectif, les pièces et le planning ;
+- **En attente** : ce qui ne peut pas encore commencer. Rien à faire ici.
+
+![Ma semaine : « À ton attention » en haut, puis « C’est prévu »](img/semaine.jpg)
+
+## À ton attention
+
+- **À commander** : chaque achat qui bloque une tâche, avec sa date limite de commande et les tâches qu’il permet de faire. **C’est commandé** demande la date de livraison et montre les tâches qui entrent dans le planning ; **Je l’ai déjà** le marque comme reçu.
+- **En retard de livraison** : un achat commandé dont la date est passée.
+- **À surveiller** : replié sur une ligne, un clic l’ouvre. On y trouve les tâches « à estimer » (comptées 2 h), les retards et les livraisons tardives. Chaque ligne ouvre la tâche concernée.
+
+![À surveiller, ouvert](img/surveiller.jpg)
 
 ## Ta prochaine étape
 
 - Affiche **une seule tâche** en grand : la première prévue au planning, avec sa pièce, son jour, sa durée et sa personne.
-- Si cette tâche attend un achat pas encore commandé, l’achat passe devant : « À commander dès que possible », avec **C’est commandé** et **Je l’ai déjà**, et « pour pouvoir … » qui dit à quoi il sert.
 - Les boutons **Tout le monde / Léa / Tom** (une pastille par Homie) choisissent pour qui on regarde. Le choix est retenu sur l’appareil.
 - **C’est fait** : coche la tâche. HomeSoon peut demander « Combien de temps ça a pris ? » pour affiner les prochaines estimations (« Je ne sais pas » passe).
 - **Pas maintenant** : repousse la tâche au jour suivant ; le planning se recale.
 - **C’est bloqué** : ouvre la fiche sur « Ce qu’il faut acheter », pour noter ce qui manque.
 - **Comment s’y prendre ?** déplie « La méthode » et « Piège classique ».
-- **Et après** : les tâches suivantes, une par ligne avec leur pièce et leur jour.
+- **Et après** : les tâches suivantes, une par ligne avec leur pièce et leur jour, repliées sur une ligne.
 
 ## Objectif
 
 - Un **anneau** montre la part du travail déjà faite.
-- **Fin des travaux** : la date estimée, recalculée en permanence, et « dans N jours ». Le ⓘ fait expliquer à SoonAi pourquoi cette date.
-- Trois chiffres : **Travail** (heures faites sur le total), **Budget** (payé sur prévu), **7 jours** (heures prévues cette semaine).
+- **Fin des travaux** : la date estimée, recalculée en permanence, et « dans N jours ». Elle s’appelle **« Fin de ce qui est prévu »** tant que des tâches attendent un achat, car elles n’y sont pas comptées. Le ⓘ fait expliquer à SoonAi pourquoi cette date.
+- **Heures, budget et 7 jours** (replié) : le travail (heures faites sur le total), le budget (payé sur prévu) et les heures prévues cette semaine.
 - **Quand la date a reculé**, une petite note de SoonAi le dit (« La date a reculé de 4 jours. Pourquoi ? ») avec **Je rattrape**, qui propose une journée de rattrapage à ajuster, et **OK**, qui masque la note tant que la date ne bouge plus.
-- Les tâches bloquées par un achat ne retardent pas la date sans le dire : SoonAi le signale.
+- Les tâches bloquées par un achat sont signalées dessous, avec leur nombre et le bouton « Voir « En attente » ».
 
 ## Où en sont les pièces
 
 Une carte par pièce : barre d’avancement, pourcentage du travail fait et date « prête vers le … », ou « terminée ». Un clic ouvre la pièce.
-
-## Achats à prévoir
-
-N’apparaît que si un achat pas encore reçu est nécessaire pour une tâche pas encore faite. Pour chaque achat : son statut (un clic le fait passer de « À commander » à « Commandé » puis « Reçu »), sa pièce, la date de livraison ou la date limite de commande, et la tâche pour laquelle il faut l’achat.
-
-![Achats à prévoir](img/achats-prevoir.jpg)
 
 ## Planning
 
@@ -184,20 +192,22 @@ N’apparaît que si un achat pas encore reçu est nécessaire pour une tâche p
 - ‹ Aujourd’hui › pour changer de période ; **Semaine / 2 semaines / Mois**.
 - **Cliquer sur une barre** ouvre la tâche. **Glisser une barre** (à la souris, ou appui long puis glisser au doigt) la déplace vers un autre jour ou une autre personne ; « Annuler » est proposé. **Cliquer sur une case vide** crée une tâche pour ce jour et cette personne.
 - Le travail prévu dans un autre chantier apparaît en gris hachuré.
-- **Tâches sans personne désignée** : HomeSoon les place chez celui qui a le plus de temps libre et les montre en pointillés. « Les attribuer » ouvre une fenêtre qui les liste toutes, avec la proposition de HomeSoon déjà choisie.
+- **Tâches sans personne désignée** : HomeSoon les place chez celui qui a le plus de temps libre et les montre en pointillés. **« Choisir qui »** ouvre une fenêtre qui les liste toutes, avec la proposition de HomeSoon déjà choisie.
+
+- **Couleurs et mode d’emploi du planning**, sous le planning, déplie la légende et les gestes utiles.
 
 ![Le planning sur une semaine, une ligne par Homie](img/planning.jpg)
 
-## À surveiller
+## En attente
 
-Les points qui méritent attention : tâches « à estimer » (comptées 2 h), retards, livraisons tardives. Chaque ligne ouvre la tâche concernée.
+- **Pas encore planifié** : les tâches qui attendent un achat pas encore commandé, regroupées par achat. Elles entrent dans le planning dès que l’achat est commandé.
+- **Commandé, en route** : les achats commandés, avec leur pièce, leur date de livraison et la tâche pour laquelle il les faut. Un clic sur « Commandé » fait passer l’achat à « Reçu ».
+- Une tâche qui attend l’accord d’une **aide ou d’une prime** (voir « Aides et primes ») y figure aussi.
 
-![À surveiller](img/surveiller.jpg)
-
-Sur téléphone, Ma semaine garde le même ordre, en une colonne :
+![En attente](img/achats-prevoir.jpg)
 
 ::: {.phones}
-![Ma semaine sur téléphone](img/tel-semaine.jpg)
+![Ma semaine sur téléphone, dans le même ordre](img/tel-semaine.jpg)
 :::
 
 # Pièces
@@ -206,7 +216,7 @@ L’onglet Pièces montre où en est chaque pièce, puis, en en ouvrant une, ses
 
 ## Vue d’ensemble
 
-- Une **carte par pièce** : barre d’avancement, nombre de tâches à faire et heures restantes, « prête vers le … », achats à commander (en ambre).
+- Une **carte par pièce**, avec son icône : barre d’avancement, nombre de tâches à faire et heures restantes, « prête vers le … », achats à commander (en ambre).
 - Cliquer sur une carte **ouvre la pièce**.
 - La dernière carte, **« + Ajouter une pièce »**, ouvre la création de pièce.
 
@@ -216,12 +226,12 @@ L’onglet Pièces montre où en est chaque pièce, puis, en en ouvrant une, ses
 
 La fenêtre « Nouvelle pièce » pose deux questions.
 
-1. **Quelle pièce ?** Douze tuiles : Salle de bain, Salle d’eau, WC, Cuisine, Chambre, Salon, Bureau, Buanderie, Hall / entrée, Garage, Extérieur, Autre. Le nom se remplit tout seul (« Chambre 2 » s’il y en a déjà une) et la surface habituelle est proposée ; les deux restent modifiables.
+1. **Quelle pièce ?** Douze tuiles : Salle de bain, Salle d’eau, WC, Cuisine, Chambre, Salon, Bureau, Buanderie, Hall / entrée, Garage, Extérieur, Autre. Le nom se remplit tout seul (« Chambre 2 » s’il y en a déjà une) et la surface habituelle est proposée, avec la hauteur, les portes et les fenêtres ; tout reste modifiable.
 2. **Qu’est-ce que tu veux y faire ?** Dix travaux à cocher, dont ceux qui vont d’habitude avec la pièce sont déjà cochés : Tout casser / vider, Plomberie, Électricité, Installer une cuisine, Installer les sanitaires, Carrelage, Changer le sol, Préparer les murs, Peindre, Changer les portes. Chaque case cochée propose « Moi / Un artisan » et seulement ses questions utiles (douche ou baignoire, où poser le carrelage, le plafond aussi, nombre de portes…).
 
 HomeSoon montre en direct ce qu’il en déduit : les tâches et leurs durées, les fournitures avec leurs quantités et un prix indicatif, et un résumé « X tâches, Y h de travail pour toi (+ N chez un artisan) · budget indicatif ≈ Z € ». Un travail confié à un artisan ne prend pas vos heures et sa main-d’œuvre estimée s’ajoute au budget. Tout reste modifiable ensuite ; « Annuler » supprime ce qui vient d’être créé.
 
-![Nouvelle pièce : salle de bain, travaux cochés, carrelage confié à un artisan](img/nouvelle-piece.jpg){width=62%}
+![Nouvelle pièce : salle de bain, avec ses mesures et ses travaux déjà cochés](img/nouvelle-piece.jpg){width=62%}
 
 | Travaux | Questions | Ce que HomeSoon en déduit |
 |---|---|---|
@@ -245,27 +255,43 @@ Les durées sont comptées pour un débutant (par exemple environ 1 m² de carre
 - En tête : « ← Toutes les pièces », le nom de la pièce, le nombre de tâches à faire, les heures restantes et la date « prête vers le … ».
 - Les tâches sont **groupées par étape**, numérotées, avec pour chaque étape le reste à faire et la date « finie vers le ». Les tâches faites sont cochées et barrées.
 - **Case ronde** : marquer fait. **Poignée** : faire glisser pour changer l’ordre ; le planning suit cet ordre.
-- **Titre** : ouvre la fiche. **Personne** : un clic ouvre un petit menu (un Homie, « Un artisan » ou « N’importe qui »). **Durée** : un clic la rend modifiable ; on tape « 3 » ou « 2-4 », puis Entrée.
-- **Il te faut avant** : sous une tâche qui attend des fournitures, un encadré avec un cadenas, une jauge (« 0/1 reçu ») et une carte par achat, avec trois points : à commander, commandé, reçu. Un clic ouvre l’achat, « + » en ajoute un.
+- **Titre** : ouvre la fiche. **Personne** : un clic ouvre un petit menu (un Homie, « Un artisan » ou « N’importe qui »). **Durée** : un clic la rend modifiable ; on tape « 3 » ou « 2-4 », puis Entrée. Tant qu’elles manquent, un bouton **« Qui ? »** ou **« Durée ? »** les demande.
+- **Il te faut avant** : sous une tâche qui attend des fournitures, un encadré avec un cadenas, une jauge (« 0/1 reçu ») et une carte par achat, avec trois points : à commander, commandé, reçu. Un clic ouvre l’achat, **« Autre achat »** en ajoute un.
 - Un achat relié à aucune tâche propose **« Pour quel travail ? »**, avec une proposition devinée d’après son nom.
-- En bas : **« + Ajouter une tâche dans … »** : taper le titre puis Entrée ; l’étape est devinée d’après le titre.
+- En bas, le champ **« Ajouter une tâche dans … »** : taper le titre puis Entrée ; l’étape est devinée d’après le titre.
+
+## Le plan et les mesures d’une pièce
+
+En haut de chaque pièce, **« Dessiner le plan »** ouvre le plan de la pièce. HomeSoon s’en sert pour calculer les durées et les quantités des nouvelles tâches.
+
+- **La forme** : rectangle, en L, ou « Dessiner » pour poser les coins au doigt sur le quadrillage.
+- **Les cotes** : on tape les longueurs en mètres, et le plan se dessine en même temps.
+- **Portes et fenêtres** : on touche un mur, puis on ajoute. Leur place et leur taille se règlent.
+- **Les calculs** arrivent tout de suite : surface du sol et du plafond, des murs (portes et fenêtres déduites), longueur de plinthes, litres de peinture.
+- **« Noter juste ses mesures »** suffit si tu ne veux pas dessiner : surface, hauteur, portes et fenêtres.
+
+Le plan apparaît aussi dans la pièce de Ma maison.
 
 # Fiche d’une tâche ou d’un achat
 
-La fiche pose ses champs comme des questions, et **ne montre que ce qui concerne ce qu’on remplit**.
+Pour une nouvelle tâche, tu dis **quoi** et **où** ; HomeSoon prépare le reste, et tu changes seulement ce qui ne va pas. La fiche **ne montre que ce qui concerne ce qu’on remplit**.
 
 ![Fiche d’une tâche](img/fiche.jpg){width=55%}
 
-- **Une tâche** : Ce qu’il faut faire ; Dans quelle pièce ? ; Qui le fait ? (pastilles) ; Ce qu’il faut acheter pour la faire ; **Combien de temps ça va prendre ?** en choix rapides (Je ne sais pas, 1 h, 2 h, une demi-journée, une journée, 2 jours) ou « au moins / au plus » ; **Quand ?** : dès que possible, un jour précis, ou pas avant une date.
+- **Une tâche** : ce qu’il faut faire, dans quelle pièce (un menu, avec « + Nouvelle pièce… »), puis quatre lignes déjà remplies. Toucher une ligne, ou son bouton **« changer »**, l’ouvre :
+  - **Durée** : estimée d’après le titre et les mesures de la pièce. Choix rapides (Je ne sais pas, 1 h, 2 h, une demi-journée, une journée, 2 jours) ou « au moins / au plus ».
+  - **Qui** : N’importe qui, un Homie ou un artisan.
+  - **Quand** : dès que possible, un jour précis, ou pas avant une date. L’étape est rappelée dessous, avec « autre étape ».
+  - **À acheter** : les fournitures proposées, à décocher si tu les as déjà ; « ajouter » en note une autre.
 - **Un achat** : Ce qu’il faut acheter ; Dans quelle pièce ? ; **Où en est-il ?** (à acheter, commandé, reçu) ; prix estimé ; délai habituel ou date de livraison ; montant payé ; magasin.
 - **Un artisan** : si « Un artisan » est choisi, un bloc demande le prix du devis, ce qui est payé, et, si on veut, son **nom** et son **téléphone** (ils arrivent dans Ma maison).
 - **Pour Ma maison** (facultatif) : la **référence** d’un achat (modèle, couleur, n° de lot) et **« Garanti jusqu’au »**, avec un raccourci « + 2 ans ».
-- **Photos** : « 📷 Ajouter une photo » sur une tâche ou un achat (avant, pendant, après ; une facture, une étiquette). Elles sont réduites avant l’envoi et rangées dans un espace privé.
+- **Photos** : « Ajouter une photo » sur une tâche ou un achat (avant, pendant, après ; une facture, une étiquette). Elles sont réduites avant l’envoi et rangées dans un espace privé.
 - **Plus d’options** : l’étape, le temps réellement passé, une note. Pour une tâche d’un modèle, « Comment s’y prendre ? » déplie les conseils pour débutant.
 - Pour une tâche existante, un encadré en haut la situe : Chantier › Pièce, ce qu’elle attend, quand elle est prévue et par qui. Cliquer une pastille ouvre ce qu’elle désigne.
 - Boutons : **Enregistrer**, **Annuler**, et **Supprimer** (avec « Annuler » dans le bandeau).
 
-À l’écran, on ne parle que d’**étape** : pour une nouvelle tâche, l’étape se devine pendant qu’on tape le titre, et la phrase sous les champs dit où elle tombe, avec un lien « changer ».
+À l’écran, on ne parle que d’**étape** : pour une nouvelle tâche, l’étape se devine pendant qu’on tape le titre, et la ligne « Quand » la rappelle ; « autre étape » la change.
 
 **Fournitures** : taper un nom puis Entrée ; si un achat de ce nom existe déjà dans le chantier, il est relié, sinon un nouvel achat est créé dans la même pièce. Une tâche peut avoir plusieurs fournitures : elle commence quand tout est livré. Règle simple : **les fournitures d’une tâche se notent dans la tâche**.
 
@@ -278,10 +304,19 @@ L’onglet Budget répond à « combien ça coûte, et quand payer ».
 - **Chiffres en tête** : plafond (facultatif), **budget probable**, déjà payé, et reste à payer. Le budget probable = pour chaque pièce, le plus grand de son **enveloppe** et de ses achats et artisans chiffrés, plus une **marge pour les imprévus** (10 % par défaut).
 - **Ces 30 prochains jours** : une phrase donne la somme à dépenser bientôt ; « Voir le détail » liste chaque achat, sa pièce, quand, et combien.
 - **Mois par mois** : quand chaque achat sera payé, selon l’argent de côté et ce qu’on met de côté chaque mois. Si ces deux chiffres manquent, SoonAi les demande (« De côté aujourd’hui », « Mis de côté chaque mois », puis « Étaler mes achats ») au lieu de tout mettre à aujourd’hui.
-- **Par pièce** : enveloppe, estimé, payé, reste à payer. Un clic sur une pièce ouvre la fenêtre des prix de ses achats ; « N achats sans prix » ouvre seulement ceux qui n’ont pas de prix. Un achat sans prix ne compte pas dans le calcul : HomeSoon le signale.
+- **Par pièce** : enveloppe, estimé, payé, reste à payer. Un clic sur une pièce ouvre la fenêtre des prix de ses achats ; **« Mettre les prix »** fait la même chose. « Ajouter des prix » et « N lignes sans prix » ouvrent seulement les achats qui n’ont pas de prix ; dans la liste, **« Mettre un prix »** le demande pour un seul achat. Un achat sans prix ne compte pas dans le calcul : HomeSoon le signale.
 - **Liste d’achats**, par pièce ou par magasin, filtrable (à acheter / commandé, tout, reçu) : statut modifiable d’un clic, prix estimé ou payé, date de livraison.
 - **À commander avant le …** : pour un achat pas encore commandé, le jour où la tâche qui en a besoin pourrait commencer, moins le délai de livraison. En rouge quand c’est urgent.
 - **Payé en un geste** : quand un achat passe à « Reçu », ou qu’une tâche d’artisan est cochée, le bandeau propose « Payé 380 € ? ».
+
+## Aides et primes
+
+Quand une tâche peut donner droit à une aide (isolation, chauffage, électricité…), sa fiche le montre : le montant, les conditions, la page officielle, et si la demande se fait **avant** les travaux. HomeSoon les trouve d’après ta région en Belgique, sans intelligence artificielle ; « Mon profil » demande ton code postal et, si tu veux, ta situation.
+
+- **« Je la demande »** suit l’aide : à demander, demandée, accordée, reçue. Les aides suivies apparaissent dans Budget.
+- Une aide à demander avant les travaux garde la tâche hors du planning jusqu’à l’accord.
+- **« Une aide pour ça ? »** pose la question à SoonAi. Les montants et conditions changent souvent : vérifie toujours sur la page officielle, et pense aux primes de ta commune.
+- « À vérifier avant de commencer » rappelle les points sensibles (permis, mur porteur, amiante, gaz…). C’est un rappel, pas un avis juridique.
 
 # Ma maison
 
@@ -301,8 +336,10 @@ Il se remplit **tout seul** : chaque tâche cochée et chaque achat reçu y arri
   - les **garanties** ;
   - une **note** libre pour la pièce.
 - **Garanties** : toutes les garanties, rangées par date de fin. Une garantie qui se termine dans moins de 60 jours passe en ambre.
+- **Entretiens** : ce qu’il faut entretenir régulièrement (chaudière, ventilation, détecteurs de fumée…), avec la prochaine date. HomeSoon propose les entretiens d’après ce que tu as installé, et « Ajouter un élément à entretenir » en crée un. **C’est fait** note la date, **Planifier** en fait une tâche du chantier.
+- **Exporter en PDF** : un récapitulatif des équipements, garanties, prix et photos, par exemple pour l’assurance.
 
-**C’est ma maison** : dans Réglages › Le chantier, cette case indique le chantier de ta maison. Toutes ses pièces sont alors dans le carnet, même celles où rien n’est encore fait, dans l’ordre du chantier.
+**C’est ma maison** : dans Réglages › Le chantier, cet interrupteur indique le chantier de ta maison. Toutes ses pièces sont alors dans le carnet, même celles où rien n’est encore fait, dans l’ordre du chantier.
 
 ![Ma maison sur ordinateur](img/maison-ordi.jpg)
 
@@ -314,7 +351,7 @@ Sur Ma semaine, Pièces, Budget et Réglages, la mascotte **SoonAi** en bas à d
 ![SoonAi regarde une photo et propose une tâche](img/tel-soonai-photo.jpg)
 :::
 
-- **Photo** : 📷 envoie une photo ; SoonAi dit ce qu’il voit, propose les tâches à ajouter et conseille un professionnel quand c’est sérieux. La photo sert seulement à répondre : elle n’est pas gardée.
+- **Photo** : l’appareil photo envoie une photo ; SoonAi dit ce qu’il voit, propose les tâches à ajouter et conseille un professionnel quand c’est sérieux. La photo sert seulement à répondre : elle n’est pas gardée.
 - **Micro** : on peut aussi parler à SoonAi au lieu d’écrire ; la réponse est alors lue à voix haute (voir « Demander quelque chose à SoonAi »).
 - **Le bilan de la semaine** : ce qui est fait, ce qui a glissé, et les trois priorités pour la suite.
 - **Les ⓘ** : un petit ⓘ à côté d’un titre fait arriver SoonAi avec une bulle d’explication. « Compris » ou un clic ailleurs la renvoient ; « Une autre question ? » ouvre la discussion.
@@ -342,24 +379,29 @@ Les Homies sont communs à tous les chantiers : Réglages en montre un résumé,
 
 - Nom du chantier.
 - **L’argent** : plafond à ne pas dépasser, marge pour les imprévus, **argent disponible maintenant** et **rentrées par mois** (facultatifs) : si l’un des deux est rempli, HomeSoon ne fait commander les fournitures et venir les artisans que quand l’argent est là.
-- **C’est ma maison** : toutes les pièces de ce chantier forment le carnet « Ma maison ».
-- **Chantier terminé** : le ranger dans les archives.
+- **C’est ma maison** (interrupteur) : toutes les pièces de ce chantier forment le carnet « Ma maison ».
+- **Chantier terminé** (interrupteur) : le ranger dans les archives.
 - « Supprimer le chantier » n’est possible que si le chantier ne contient plus aucune tâche ; sinon, on l’archive.
 
 ## 3. Ton programme chaque matin
 
-Une notification à 7 h 30 avec les travaux prévus ce jour-là, les achats à commander et les livraisons attendues.
+Une notification avec les travaux prévus ce jour-là, les achats à commander et les livraisons attendues. Le lundi, SoonAi te félicite aussi pour tout ce qui a été fait la semaine passée ; « Voir le bilan de la semaine passée » le rouvre quand tu veux.
 
 - Réglage pour **cet appareil** : chacun active le sien (« Activer les notifications »).
 - **Pour qui ?** : un Homie, ou tout le monde.
+- **À quelle heure ?** : de 6 h à 9 h 30, 7 h 30 au départ.
 - « M’envoyer un essai » pour vérifier, « Désactiver » pour arrêter.
 - Sur iPhone, il faut d’abord ajouter HomeSoon à l’écran d’accueil : « Comment faire ? » l’explique.
 
-## 4. Ce que SoonAi peut te proposer
+## 4. Corbeille
+
+Ce qui a été supprimé ces 30 derniers jours, par toi ou un Homie : tu peux le remettre d’un clic.
+
+## 5. Ce que SoonAi peut te proposer
 
 Les cinq interrupteurs décrits plus haut (Tâches, Fournitures, Achats, Heures des Homies, Argent). Réglage personnel : il vaut pour ton compte, sur tous tes chantiers.
 
-## 5. Réglages avancés
+## 6. Réglages avancés
 
 Fermé par défaut, car les valeurs proposées conviennent dans la plupart des cas.
 
@@ -375,7 +417,7 @@ Le planning est recalculé à chaque changement et à chaque ouverture : une tâ
 3. **Au-delà, le rythme réel de chacun** : pour chaque personne, travail coché ÷ heures déclarées, sur 14 et sur 28 jours, tiré vers 100 % tant qu’il y a peu de recul, borné entre 40 % et 130 %. Il suffit de cocher les tâches, au moins une fois par semaine.
 4. **Durée de chaque tâche** : le milieu entre « au moins » et « au plus », corrigé d’après le temps réellement passé sur les tâches déjà faites. Sans durée : 2 h « à estimer ».
 5. **Ce qui est déjà fait aujourd’hui** est retiré des heures du jour.
-6. **Achats pas encore reçus** : une tâche qui attend un achat ne commence pas avant la livraison. Sans date de livraison, HomeSoon suppose une livraison après le délai de l’achat (7 jours par défaut) à compter d’aujourd’hui ; tant que rien n’est commandé, la tâche glisse chaque jour. Les tâches **confiées à un artisan** sont placées sur une ligne « Artisan » et ne prennent pas vos heures.
+6. **Achats pas encore reçus** : une tâche qui attend un achat pas encore commandé n’est pas planifiée, et ce qui vient après elle dans la pièce attend aussi ; elle est montrée dans « En attente ». Dès que l’achat est commandé, elle entre dans le planning, après la livraison. Sans date de livraison, HomeSoon suppose une livraison après le délai de l’achat (7 jours par défaut). Les tâches **confiées à un artisan** sont placées sur une ligne « Artisan » et ne prennent pas vos heures.
 7. **Argent disponible** (si réglé) : ce qui est déjà commandé, reçu ou fait et pas encore payé passe en premier ; ensuite les fournitures et les artisans chiffrés sont financés dans l’ordre où le planning en a besoin. Ce qui dépasse l’argent du moment attend le mois où les rentrées le couvrent : la commande, la livraison, les tâches qui en dépendent et la date de fin reculent d’autant.
 8. **Ordre de placement** : les tâches à **jour fixé** sur leur jour, puis les tâches en retard, les tâches « pas avant le », et toutes les autres dans l’**ordre des pièces** puis des tâches, en respectant les **étapes**.
 9. **Répartition** : une tâche avec une personne n’utilise que ses heures. Sans personne, chaque jour une seule personne y travaille, celle qui a le plus de temps libre. Jamais de morceau de moins d’une heure, sauf s’il ne reste que ça.
@@ -405,7 +447,7 @@ Dans chaque pièce, les étapes s’enchaînent toujours dans cet ordre :
 Tout est enregistré en ligne et partagé avec les membres de ton foyer ; rien ne s’écrit tout seul, seulement quand quelqu’un agit.
 
 - **Créer un compte** : adresse e-mail et mot de passe (8 caractères au moins). Pense à regarder dans tes spams pour le message de confirmation.
-- **Ton foyer** : « Mon compte › Inviter quelqu’un dans mon foyer ». La personne doit créer son compte HomeSoon avec l’adresse indiquée ; elle verra et modifiera tous tes chantiers, comme toi.
+- **Ton foyer** : « Mon compte › Mon foyer », ou « Inviter » à côté de Tes Homies. La personne ouvre HomeSoon avec l’adresse indiquée et choisit « Rejoindre », « Plus tard » ou « Non merci » ; l’invitation reste valable 14 jours. Si elle accepte, elle verra et modifiera tous tes chantiers, comme toi.
 - **En direct** : une modification faite par l’un apparaît chez l’autre sans recharger.
 - **Annuler** : après chaque action qui modifie des données (cocher, repousser, déplacer, supprimer, garder les propositions de SoonAi…), un bandeau propose « Annuler » pendant quelques secondes.
 - **Confirmations** : les actions qui touchent plusieurs tâches d’un coup (renommer une pièce ou un Homie, fusionner, supprimer un chantier) passent par une fenêtre qui dit combien de tâches changent.

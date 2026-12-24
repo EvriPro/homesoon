@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Refait les captures du site (img/) et du guide (guide/img/) à partir de données d'exemple.
+
+    python3 guide/captures.py /chemin/vers/App-travaux-Maison [nom de capture…]
+
+L'app est copiée dans un dossier temporaire et branchée sur sa fausse base (tests/fake.js) : rien n'est lu en ligne.
+Sans nom, toutes les captures sont refaites. Dépendances : Playwright, Pillow ; PW_CHROME=/chemin/vers/chromium si besoin.
+"""
+import io, json, os, re, shutil, sys, tempfile
+from pathlib import Path
+from urllib.parse import quote
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+RACINE = Path(__file__).resolve().parent.parent
+MAINTENANT = '2026-12-05T10:00:00'
+VOULUES = sys.argv[2:]
+
+
+# ---------- Images dessinées, à la place de vraies photos ----------
+def svg(corps):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 80 60" '
+            'preserveAspectRatio="xMidYMid slice">' + corps + '</svg>')
+
+
+def carreaux(pas, haut, trait, ep):
+    lignes = ''.join(f'M{x} 0V{haut}' for x in range(0, 81, pas)) + ''.join(f'M0 {y}H80' for y in range(0, haut + 1, pas))
+    return f'<path d="{lignes}" stroke="{trait}" stroke-width="{ep}" fill="none"/>'
+
+
+AVANT = svg('<path fill="#b9a58c" d="M0 0h80v60H0z"/><path fill="#c9b9a0" d="M0 0h80v26H0z"/>' + carreaux(8, 26, '#a18c70', .7) +
+            '<path fill="#8d7a63" d="M0 47h80v13H0z"/><path d="M27 60V20M33 60V20" stroke="#b5532f" stroke-width="2" fill="none"/>'
+            '<path d="M33 20h12" stroke="#3b6ea8" stroke-width="2" fill="none"/><path fill="#a08b72" d="M52 27l9-3 6 7-4 9-10-2z"/>'
+            '<ellipse cx="60" cy="53" rx="7" ry="2" fill="#5d4f3f"/>')
+APRES = svg('<path fill="#f1ece3" d="M0 0h80v60H0z"/>' + carreaux(10, 48, '#d9d0c2', .5) +
+            '<path fill="#d5c7b2" d="M0 48h80v12H0z"/><path fill="#fff" d="M8 47h40v3H8z"/>'
+            '<path d="M22 40V12h9" stroke="#5a6068" stroke-width="1.4" fill="none"/><path fill="#5a6068" d="M27 12h9l1.500 2h-12z"/>'
+            '<path fill="#cfe0e6" opacity=".55" d="M44 8h8v40h-8z"/><path fill="#8b5a3a" d="M58 34h17v9H58z"/>'
+            '<path fill="#fff" d="M57 31h19v3H57z"/><circle cx="66.500" cy="19" r="7" fill="#dfe9ec" stroke="#5a6068" stroke-width=".8"/>')
+FISSURE = svg('<path fill="#dcd5c9" d="M0 0h80v60H0z"/><path fill="#c9bfb0" d="M0 54h80v6H0z"/>'
+              '<path d="M42 0l-3 8 4 7-5 9 3 8-4 9 3 6-2 7" stroke="#6b6157" stroke-width=".9" fill="none"/>'
+              '<path d="M38 24l-6 5M41 32l5 4" stroke="#8a7f73" stroke-width=".5" fill="none"/>')
+
+# ---------- Données d'exemple ----------
+def tache(id, titre, cat, ordre, fait_le, **plus):
+    return {'collection': 'tasks', 'id': id, 'data': {
+        'projet': 'p3', 'piece': 'Salle de bain', 'pieceOrdre': 1, 'titre': titre, 'cat': cat, 'min': 0, 'max': 0,
+        'qui': '', 'ordre': ordre, 'fait': True, 'faitLe': fait_le, **plus}}
+
+
+CARNET = [
+    {'collection': 'projets', 'id': 'p3', 'data': {'nom': 'Salle de bain 2025', 'ordre': 3, 'archive': True}},
+    tache('sb1', 'Carrelage mural', 'Carrelage', 1, '2025-03-10', qui='Léa', min=8, max=8,
+          photos=[{'p': 'avant', 'd': '2025-02-01'}, {'p': 'apres', 'd': '2025-03-12'}]),
+    tache('sb5', 'Poser la douche à l’italienne', 'Plomberie', 1.5, '2025-03-05', qui='Tom', min=10, max=10),
+    tache('sb2', 'Arrivées et évacuations', 'Plomberie', 2, '2025-02-15', art=True, artNom='Plomberie Dupont',
+          artTel='0470 12 34 56', pe=1250, gar='2027-02-15'),
+    tache('sb3', 'Mitigeur douche', 'Achat', 3, '2025-02-20', sa='recu', mag='Hubo', pe=189, ref='Grohe 26', gar='2026-12-20'),
+    tache('sb4', 'Carrelage Marazzi', 'Achat', 4, '2025-02-25', sa='recu', mag='Brico', pe=412, ref='M7XK'),
+]
+PLAN_SDB = [
+    {'op': 'ajouter_tache', 'piece': 'Salle de bain', 'titre': 'Démonter l’ancienne salle de bain', 'min': 10, 'max': 14,
+     'pourquoi': 'On repart sur une base saine.'},
+    {'op': 'ajouter_tache', 'piece': 'Salle de bain', 'titre': 'Revoir la plomberie', 'min': 6, 'max': 8,
+     'fournitures': [{'titre': 'Tuyaux et raccords', 'prix': 60}], 'pourquoi': 'Avant de fermer les murs.'},
+    {'op': 'ajouter_tache', 'piece': 'Salle de bain', 'titre': 'Étanchéité de la douche', 'min': 3, 'max': 4,
+     'fournitures': [{'titre': 'Kit d’étanchéité', 'prix': 110}], 'pourquoi': 'Indispensable sous le carrelage.'},
+    {'op': 'ajouter_tache', 'piece': 'Salle de bain', 'titre': 'Carrelage', 'min': 16, 'max': 20, 'qui': 'Un artisan',
+     'fournitures': [{'titre': 'Carrelage 12 m²', 'prix': 300}]},
+]
+RENOMMER = {'Alex': 'Léa', 'Noa': 'Tom', 'alex@exemple.be': 'lea@exemple.be', 'Vieux 1': 'Ancien carrelage',
+            'Vieux 2': 'Lessiver les murs', 'Vieux 3': 'Enduire les murs'}
+
+
+def preparer(app, dossier):
+    """Copie de l'app, branchée sur la fausse base, avec les noms et les images d'exemple. Renvoie son adresse."""
+    shutil.copytree(app, dossier, ignore=shutil.ignore_patterns('.git', 'node_modules', 'test', 'android'))
+    faux = dossier / 'tests' / 'fake.js'
+    texte = faux.read_text(encoding='utf-8')
+    for ancien, nouveau in RENOMMER.items():
+        texte = texte.replace(ancien, nouveau)
+    images = {'avant': 'data:image/svg+xml,' + quote(AVANT), 'apres': 'data:image/svg+xml,' + quote(APRES)}
+    texte, n = re.subn(r"signedUrl:'[^']*'", lambda _: 'signedUrl:(' + json.dumps(images) + ')[p]', texte)
+    assert n == 1, 'tests/fake.js a changé : createSignedUrls introuvable'
+    faux.write_text(texte, encoding='utf-8')
+    page = dossier / 'index.html'
+    html, n = re.subn(r'assets/vendor/supabase-js-[\d.]+\.js', 'tests/fake.js', page.read_text(encoding='utf-8'))
+    assert n, 'index.html a changé : supabase-js introuvable'
+    page.write_text(html, encoding='utf-8')
+    return page.as_uri()
+
+
+class Captures:
+    def __init__(self, nav, adresse):
+        self.nav, self.adresse, self.erreurs, self.refaites = nav, adresse, [], 0
+
+    def ouvrir(self, ecran, w=390, h=844):
+        tel = w < 600
+        ctx = self.nav.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1.5, locale='fr-BE',
+                                   color_scheme='light', has_touch=tel, is_mobile=tel)
+        pg = ctx.new_page()
+        pg.set_default_timeout(5000)
+        pg.clock.install(time=MAINTENANT)
+        pg.on('pageerror', lambda e: self.erreurs.append(f'{ecran} : {e}'))
+        pg.add_init_script("window.FAKE_FOYER={foyer_id:'f-1',role:'proprio'};window.FAKE_EXTRA=" + json.dumps(CARNET))
+        pg.goto(self.adresse + '#' + ecran)
+        pg.wait_for_timeout(700)
+        pg.evaluate('scrollTo(0,0)')
+        return pg
+
+    def garder(self, pg, *noms, clip=None, sel=None):
+        """Enregistre l'écran, une zone (clip) ou un élément (sel) ; .webp pour le site, .jpg pour le guide."""
+        pg.wait_for_timeout(400)
+        if sel:
+            brut = pg.locator(sel).first.screenshot()
+        else:
+            brut = pg.screenshot(clip=clip) if clip else pg.screenshot()
+        im = Image.open(io.BytesIO(brut)).convert('RGB')
+        for nom in noms:
+            if nom.endswith('.webp'):
+                im.save(RACINE / 'img' / nom, quality=88, method=6)
+            else:
+                im.save(RACINE / 'guide' / 'img' / nom, quality=88)
+            self.refaites += 1
+            print(f'{nom} {im.width}×{im.height}')
+
+
+def repondre(pg, texte, propositions=()):
+    pg.evaluate('r=>{window.FAKE_ASSIST=()=>r}', {'texte': texte, 'propositions': list(propositions)})
+
+
+# ---------- Téléphone ----------
+def tel_chantiers(c):
+    c.garder(c.ouvrir('accueil'), 'tel-chantiers.webp')
+
+
+def tel_soonai(c):
+    pg = c.ouvrir('soonai')
+    c.garder(pg, 'tel-soonai-accueil.webp', 'tel-soonai-accueil.jpg')
+    repondre(pg, 'Voici un plan en 4 tâches, dans l’ordre. Je te propose aussi ce qu’il faut acheter.', PLAN_SDB)
+    pg.fill('#soIn', 'Refaire la salle de bain')
+    pg.press('#soIn', 'Enter')
+    pg.wait_for_timeout(900)
+    pg.evaluate('scrollTo(0,0)')
+    c.garder(pg, 'tel-soonai-propositions.webp', 'tel-soonai-propositions.jpg')
+    pg.evaluate('scrollTo(0,document.body.scrollHeight)')
+    c.garder(pg, 'tel-soonai-garder.jpg')
+
+
+def tel_soonai_ecran(c):
+    pg = c.ouvrir('soonai')
+    repondre(pg, 'La cuisine avance bien ! Il reste à Poser les plinthes (1 h).')
+    pg.fill('#soIn', 'Où en est la cuisine ?')
+    pg.press('#soIn', 'Enter')
+    pg.wait_for_timeout(1500)
+    c.garder(pg, 'tel-soonai-ecran.webp')
+
+
+def tel_soonai_photo(c):
+    pg = c.ouvrir('taches')
+    repondre(pg, 'Je vois une fissure fine qui traverse tout le mur. Avant de reboucher, fais-la regarder par un pro : '
+                 'ça peut venir d’un tassement.',
+             [{'op': 'ajouter_tache', 'piece': 'Salon', 'titre': 'Faire vérifier la fissure du mur', 'min': 1, 'max': 1,
+               'pourquoi': 'Fissure sur toute la hauteur'}])
+    pg.click('#aiBtn')
+    pg.set_input_files('#aiPh', files=[{'name': 'mur.svg', 'mimeType': 'image/svg+xml', 'buffer': FISSURE.encode()}])
+    pg.wait_for_timeout(700)
+    pg.fill('#aiIn', 'C’est grave ?')
+    pg.click('#aiFrm .pri')
+    pg.wait_for_timeout(900)
+    c.garder(pg, 'tel-soonai-photo.webp', 'tel-soonai-photo.jpg')
+
+
+def tel_semaine(c):
+    pg = c.ouvrir('bord')
+    c.garder(pg, 'tel-semaine.webp', 'tel-semaine.jpg')
+    pg.locator('#wAtt .avant [data-acmd]').first.click()
+    c.garder(pg, 'tel-commande.webp')
+
+
+def tel_pieces(c):
+    pg = c.ouvrir('taches')
+    c.garder(pg, 'tel-pieces.webp')
+    pg.click('[data-piece="Salon"]')
+    pg.click('.pmes [data-plan]')
+    pg.click('#plFormes [data-f="l"]')
+    for i, v in enumerate(['6', '5', '2.2', '1.8']):
+        pg.fill(f'[data-d="{i}"]', v)
+    pg.locator('.plhit[data-w="0"]').click(force=True)
+    pg.click('[data-padd="f"]')
+    pg.locator('.plhit[data-w="0"]').click(force=True)
+    pg.wait_for_timeout(200)
+    pg.evaluate("document.activeElement.blur();document.querySelector('#plDessin').scrollIntoView({block:'start'})")
+    c.garder(pg, 'tel-plan.webp')
+    pg.click('#plSave')
+    pg.wait_for_timeout(4500)
+    pg.click('#addBtn')
+    pg.fill('#fTitre', 'Peindre les murs')
+    pg.wait_for_timeout(500)
+    pg.evaluate("document.activeElement.blur();document.querySelector('#dlg').scrollTop=0")
+    c.garder(pg, 'tel-tache.webp')
+
+
+def tel_budget(c):
+    c.garder(c.ouvrir('achats'), 'tel-budget.webp')
+
+
+def tel_maison(c):
+    pg = c.ouvrir('maison')
+    pg.click('.mcard:has-text("Salle de bain")')
+    pg.wait_for_timeout(500)
+    c.garder(pg, 'tel-maison.webp', 'tel-maison.jpg')
+
+
+# ---------- Ordinateur ----------
+def pc_accueil(c):
+    c.garder(c.ouvrir('accueil', 1200, 942), 'accueil.jpg')
+
+
+def pc_semaine(c):
+    c.garder(c.ouvrir('bord', 1200, 612), 'semaine.jpg')
+    pg = c.ouvrir('bord', 1200, 1400)
+    c.garder(pg, 'barre.jpg', clip={'x': 0, 'y': 0, 'width': 1200, 'height': 58})
+    pg.evaluate("document.querySelectorAll('#vBord details').forEach(d=>d.open=true);document.querySelector('#aiBtn').style.visibility='hidden'")
+    c.garder(pg, 'achats-prevoir.jpg', sel='#zWait')
+    c.garder(pg, 'surveiller.jpg', sel='#surv')
+    pg.evaluate("document.querySelectorAll('#pCard details').forEach(d=>d.open=false)")
+    c.garder(pg, 'planning.jpg', 'pc-planning.webp', sel='#pCard')
+
+
+def pc_pieces(c):
+    pg = c.ouvrir('taches', 1200, 900)
+    pg.evaluate("document.querySelector('#aiBtn').style.visibility='hidden'")
+    b = pg.locator('.pcard').last.bounding_box()
+    c.garder(pg, 'pieces.jpg', clip={'x': 0, 'y': 58, 'width': 1200, 'height': b['y'] + b['height'] + 24 - 58})
+    pg.click('.pcard[data-piece="Cuisine"]')
+    pg.wait_for_timeout(300)
+    pg.locator('#list .tt:has-text("Poser les plinthes")').first.click()
+    pg.wait_for_timeout(400)
+    pg.evaluate('document.activeElement.blur()')
+    c.garder(pg, 'fiche.jpg', sel='#dlg')
+    pg = c.ouvrir('taches', 1200, 760)
+    pg.click('.pcard[data-piece="Cuisine"]')
+    c.garder(pg, 'piece-ouverte.jpg')
+
+
+def pc_nouvelle_piece(c):
+    pg = c.ouvrir('taches', 1200, 860)
+    pg.click('[data-newroom]')
+    pg.click('#rmTypes button:has-text("Salle de bain")')
+    pg.wait_for_timeout(300)
+    pg.evaluate('document.activeElement.blur()')
+    c.garder(pg, 'nouvelle-piece.jpg', sel='#roomDlg')
+
+
+def pc_budget(c):
+    c.garder(c.ouvrir('achats', 1200, 1406), 'budget.jpg')
+
+
+def pc_maison(c):
+    c.garder(c.ouvrir('maison', 1200, 420), 'maison-ordi.jpg')
+
+
+def pc_reglages(c):
+    pg = c.ouvrir('reglages', 1200, 1000)
+    c.garder(pg, 'reglages.jpg', sel='.hmreg')
+
+
+TOUT = [tel_chantiers, tel_soonai, tel_soonai_ecran, tel_soonai_photo, tel_semaine, tel_pieces, tel_budget, tel_maison,
+        pc_accueil, pc_semaine, pc_pieces, pc_nouvelle_piece, pc_budget, pc_maison, pc_reglages]
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    inconnues = set(VOULUES) - {f.__name__ for f in TOUT}
+    if inconnues:
+        sys.exit('Captures inconnues : ' + ', '.join(inconnues) + '\nPossibles : ' + ', '.join(f.__name__ for f in TOUT))
+    with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
+        adresse = preparer(Path(sys.argv[1]), Path(tmp) / 'app')
+        nav = p.chromium.launch(executable_path=os.environ.get('PW_CHROME') or None, args=['--lang=fr-BE'],
+                                env={**os.environ, 'LANGUAGE': 'fr_BE'})
+        c = Captures(nav, adresse)
+        rates = []
+        for f in TOUT:
+            if VOULUES and f.__name__ not in VOULUES:
+                continue
+            try:
+                f(c)
+            except Exception as e:
+                rates.append(f'{f.__name__} : {str(e).splitlines()[0]}')
+        nav.close()
+    print(f'{c.refaites} captures')
+    if rates or c.erreurs:
+        sys.exit('\n'.join(rates + c.erreurs))
+
+
+if __name__ == '__main__':
+    main()
