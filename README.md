@@ -15,3 +15,6 @@ Les trois versions partagent `img/` et le guide PDF (en français). Quand un tex
 - Construire les 3 PDF : `python3 guide/build.py` (pandoc + Playwright ; `PW_CHROME=/chemin/vers/chromium` si besoin).
 - Résultat : `HomeSoon-guide-utilisation.pdf` (FR), `HomeSoon-user-guide.pdf` (EN), `HomeSoon-handleiding.pdf` (NL).
 - Quand une fonction change dans l’app, mettre à jour les trois `.md`, puis reconstruire.
+
+## Captures
+`python3 guide/captures.py /chemin/vers/App-travaux-Maison` refait toutes les captures du site et du guide avec des données d’exemple (ajouter un nom, par exemple `tel_semaine`, pour n’en refaire qu’une partie). Vérifier ensuite que les légendes et les textes `alt` disent toujours ce qu’on voit.

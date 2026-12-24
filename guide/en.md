@@ -56,7 +56,7 @@ Each concept has a single badge, the same on every screen, and one click always 
 
 | Concept | Badge | One click… |
 |---|---|---|
-| Room | house icon, grey background | opens the room |
+| Room | its own icon (a pot for the kitchen, a sofa for the living room…) | opens the room |
 | Purchase | trolley icon, dotted amber outline (green once received) | opens the purchase |
 | Homie | circle in their colour with their initials | opens their hours |
 | Task | square badge | opens the task |
@@ -84,6 +84,7 @@ HomeSoon reads from top to bottom: Mes chantiers (My projects), then the project
 - **On a phone**, the tabs form a fixed bar at the bottom of the screen, with icons; the main button becomes a round “+” above the bar, under the SoonAi mascot. Windows slide up from the bottom with a handle: swipe them down to close them.
 - **Below the bar**: the page’s main button, then the breadcrumb “Mes chantiers / Maison · Garage”: tap a name to switch projects.
 - **Visible choices**: a menu of 2 to 5 short choices is shown as pills (who does a task, status of a purchase…). On a phone, a longer menu opens as a panel from the bottom.
+- **Buttons**: every action has its own button, with an icon and a word. The same icon always means the same thing (a lorry: ordered, a pencil: change, a tag: a price).
 
 | Page | Main button |
 |---|---|
@@ -93,11 +94,11 @@ HomeSoon reads from top to bottom: Mes chantiers (My projects), then the project
 | An open room | + Nouvelle tâche (in this room) |
 | Budget | + Nouvel achat (New purchase) |
 
-**Mon compte** (My account): login address, save status, “Exporter (CSV)” (Export), “Changer de mot de passe” (Change password), “Inviter quelqu’un dans mon foyer” (Invite someone to my household), “À propos de HomeSoon” (About), “Infos légales et confidentialité” (Legal and privacy), “Se déconnecter” (Log out) and “Supprimer mon compte” (Delete my account).
+**Mon compte** (My account): login address, save status, “Exporter (CSV)” (Export), “Changer de mot de passe” (Change password), “Mon foyer” (My household: who is in it, invite someone, leave it), “À propos de HomeSoon” (About), “Infos légales et confidentialité” (Legal and privacy), “Se déconnecter” (Log out) and “Supprimer mon compte” (Delete my account).
 
-**Mes chantiers** (My projects, the home page): one card per ongoing project with its estimated end date, the **Ma maison** (My home) card, the next seven days across all projects, and the points to watch. Finished projects are grouped at the bottom. ↑ ↓ set the projects’ priority.
+**Mes chantiers** (My projects, the home page): one card per ongoing project with its estimated end date, the **Ma maison** (My home) card, the next seven days across all projects, and the points to watch. Finished projects are grouped at the bottom. “Changer l’ordre” (Change the order) shows ↑ ↓ on each card, to set the projects’ priority; “Terminé” (Done) puts them away.
 
-**Tes Homies** (on My projects): each Homie with their hours per week and upcoming absences. “Modifier” (Edit) opens the Homies window (weekday / weekend hours, day by day if needed, absences and exceptions); “Une absence ?” (An absence?) opens it with a line ready for today at 0 h.
+**Tes Homies** (on My projects): each Homie with their hours per week and upcoming absences. “Leurs heures” (Their hours) opens the Homies window (weekday / weekend hours, day by day if needed, absences and exceptions); “Une absence ?” (An absence?) opens it with a line ready for today at 0 h; “Inviter” (Invite) opens “Mon foyer” (My household).
 
 ![Mes chantiers: projects, the Ma maison card, the next seven days and your Homies](img/accueil.jpg)
 
@@ -127,11 +128,13 @@ In an empty project, the cards suggest adding rooms and setting the Homies’ ho
 
 ## Asking SoonAi something
 
-Under the cards is the field **“Qu’est-ce que tu veux faire ?”** (What do you want to do?): type what you want (“Redo the bathroom”, “We’re on holiday next week”), then ➤. The 📷 button sends a **photo** (a crack, a damp patch, a dodgy joint): SoonAi says what it sees and suggests what to do.
+Under the mascot is the field **“Que veux-tu faire ?”** (What do you want to do?): type what you want (“Redo the bathroom”, “We’re on holiday next week”), then ➤. The camera button sends a **photo** (a crack, a damp patch, a dodgy joint): SoonAi says what it sees and suggests what to do.
 
 **Out loud**: the **microphone**, next to ➤, lets you talk instead of typing, handy with dirty hands. Tap it (it turns red), speak (“Add 3 bags of tile adhesive to the list”), and the sentence is sent on its own. A question asked out loud gets its **answer read out loud**; tapping the microphone during the reading stops it. The first time, the phone asks for access to the microphone. It needs Internet, and the microphone doesn’t appear in browsers that can’t do dictation (Firefox). SoonAi listens in French.
 
-**Ready-made ideas** are offered below: “Le bilan de ma semaine” (My weekly review), “On a pris du retard : que faire ?” (We’re behind: what now?), “Qu’est-ce que je dois commander ?” (What do I need to order?).
+Three **ready-made ideas** sit just below, each on its own button: **“Mon bilan”** (My review: your weekly review), **“Un retard ?”** (Running late?: what to do when you’re behind) and **“Quoi commander ?”** (What to order?).
+
+When your question is about a room, a task, a purchase or the budget, SoonAi **opens the right screen** and circles what it’s talking about. The conversation carries on in a small box at the bottom: “← Revenir” (Back) takes you back to where you were, “Continuer avec SoonAi” (Continue with SoonAi) reopens the chat.
 
 ## Suggestions to tick
 
@@ -148,38 +151,43 @@ The SoonAi page and the SoonAi window on other pages share the same conversation
 
 # Ma semaine (My week)
 
-“Ma semaine” says what to do this week, when the project will be finished, and what to buy.
+“Ma semaine” says what to do this week, when the project will be finished, and what to buy. The page has three zones, from top to bottom:
 
-![Ta prochaine étape (Your next step) and the Objectif (Goal) card](img/semaine.jpg)
+- **À ton attention** (For your attention): what needs something from you, mostly purchases to order;
+- **C’est prévu** (Planned): your next step, the goal, the rooms and the schedule;
+- **En attente** (Waiting): what can’t start yet. Nothing to do here.
+
+![Ma semaine: “À ton attention” at the top, then “C’est prévu”](img/semaine.jpg)
+
+## À ton attention (For your attention)
+
+- **À commander** (To order): every purchase that blocks a task, with its order deadline and the tasks it makes possible. **C’est commandé** (Ordered) asks for the delivery date and shows the tasks that enter the schedule; **Je l’ai déjà** (I already have it) marks it as received.
+- **Late deliveries**: an ordered purchase whose date has passed.
+- **À surveiller** (To watch): folded into one line, a click opens it. It lists tasks “à estimer” (to estimate, counted as 2 h), delays and late deliveries. Each line opens the task concerned.
+
+![À surveiller, opened](img/surveiller.jpg)
 
 ## Ta prochaine étape (Your next step)
 
 - Shows **a single task** in large: the first one on the schedule, with its room, its day, its duration and its person.
-- If that task is waiting for a purchase that hasn’t been ordered, the purchase comes first: “À commander dès que possible” (Order as soon as possible), with **C’est commandé** (Ordered) and **Je l’ai déjà** (I already have it), and “pour pouvoir …” (so that you can …) saying what it is for.
 - The buttons **Tout le monde / Léa / Tom** (Everyone, then one pill per Homie) choose whose tasks you see. The choice is remembered on the device.
 - **C’est fait** (Done): ticks the task. HomeSoon may ask “Combien de temps ça a pris ?” (How long did it take?) to refine future estimates (“Je ne sais pas”, I don’t know, skips it).
 - **Pas maintenant** (Not now): pushes the task to the next day; the schedule adjusts.
 - **C’est bloqué** (It’s blocked): opens the task on “what needs to be bought”, to note what’s missing.
 - **Comment s’y prendre ?** (How to go about it?) unfolds “La méthode” (The method) and “Piège classique” (Classic mistake).
-- **Et après** (Then): the next tasks, one per line with their room and day.
+- **Et après** (Then): the next tasks, one per line with their room and day, folded into one line.
 
 ## Objectif (Goal)
 
 - A **ring** shows the share of the work already done.
-- **Fin des travaux** (End of works): the estimated date, constantly recalculated, and “dans N jours” (in N days). The ⓘ has SoonAi explain why that date.
-- Three numbers: **Travail** (work: hours done out of the total), **Budget** (paid out of planned), **7 jours** (hours planned this week).
+- **Fin des travaux** (End of works): the estimated date, constantly recalculated, and “dans N jours” (in N days). It is called **“Fin de ce qui est prévu”** (End of what is planned) as long as some tasks are waiting for a purchase, because they aren’t counted in it. The ⓘ has SoonAi explain why that date.
+- **Heures, budget et 7 jours** (Hours, budget and 7 days, folded): work (hours done out of the total), budget (paid out of planned) and the hours planned this week.
 - **When the date has moved back**, a small note from SoonAi says so (“La date a reculé de 4 jours. Pourquoi ?”: the date moved back 4 days. Why?), with **Je rattrape** (I’ll catch up), which suggests a catch-up day to adjust, and **OK**, which hides the note as long as the date stays put.
-- Tasks blocked by a purchase don’t silently delay the date: SoonAi points them out.
+- Tasks blocked by a purchase are pointed out below, with their number and the button “Voir « En attente »” (See “Waiting”).
 
 ## Où en sont les pièces (Where the rooms stand)
 
 One card per room: progress bar, percentage of work done and “prête vers le …” (ready around …), or “terminée” (finished). A click opens the room.
-
-## Achats à prévoir (Purchases to plan)
-
-Only appears if a purchase not yet received is needed for a task not yet done. For each purchase: its status (one click moves it from “À commander” (To order) to “Commandé” (Ordered) then “Reçu” (Received)), its room, the delivery date or the order deadline, and the task it is needed for.
-
-![Achats à prévoir](img/achats-prevoir.jpg)
 
 ## Planning (Schedule)
 
@@ -188,20 +196,22 @@ Only appears if a purchase not yet received is needed for a task not yet done. F
 - ‹ Aujourd’hui › (Today) to change period; **Semaine / 2 semaines / Mois** (Week / 2 weeks / Month).
 - **Click a bar** to open the task. **Drag a bar** (with the mouse, or long-press then drag with a finger) to move it to another day or person; “Annuler” (Undo) is offered. **Click an empty cell** to create a task for that day and person.
 - Work planned in another project appears hatched in grey.
-- **Tasks with nobody assigned**: HomeSoon gives them to whoever has the most free time and shows them dotted. “Les attribuer” (Assign them) opens a window listing them all, with HomeSoon’s suggestion already selected.
+- **Tasks with nobody assigned**: HomeSoon gives them to whoever has the most free time and shows them dotted. **“Choisir qui”** (Choose who) opens a window listing them all, with HomeSoon’s suggestion already selected.
+
+- **Couleurs et mode d’emploi du planning** (Colours and how to use the schedule), below it, unfolds the legend and the useful gestures.
 
 ![The schedule over a week, one row per Homie](img/planning.jpg)
 
-## À surveiller (To watch)
+## En attente (Waiting)
 
-Points that need attention: tasks “à estimer” (to estimate, counted as 2 h), delays, late deliveries. Each line opens the task concerned.
+- **Pas encore planifié** (Not planned yet): tasks waiting for a purchase that hasn’t been ordered, grouped by purchase. They enter the schedule as soon as the purchase is ordered.
+- **Commandé, en route** (Ordered, on its way): ordered purchases, with their room, their delivery date and the task they are needed for. A click on “Commandé” (Ordered) moves the purchase to “Reçu” (Received).
+- A task waiting for a **grant** to be approved (see “Aides et primes”) is shown here too.
 
-![À surveiller](img/surveiller.jpg)
-
-On a phone, My week keeps the same order, in one column:
+![En attente](img/achats-prevoir.jpg)
 
 ::: {.phones}
-![Ma semaine on a phone](img/tel-semaine.jpg)
+![Ma semaine on a phone, in the same order](img/tel-semaine.jpg)
 :::
 
 # Pièces (Rooms)
@@ -210,7 +220,7 @@ The Rooms tab shows how far along each room is, then, when you open one, its tas
 
 ## Overview
 
-- **One card per room**: progress bar, number of tasks left and remaining hours, “prête vers le …” (ready around …), purchases to order (in amber).
+- **One card per room**, with its icon: progress bar, number of tasks left and remaining hours, “prête vers le …” (ready around …), purchases to order (in amber).
 - Click a card to **open the room**.
 - The last card, **“+ Ajouter une pièce”** (Add a room), opens room creation.
 
@@ -220,12 +230,12 @@ The Rooms tab shows how far along each room is, then, when you open one, its tas
 
 The “Nouvelle pièce” (New room) window asks two questions.
 
-1. **Quelle pièce ?** (Which room?) Twelve tiles: bathroom, shower room, toilet, kitchen, bedroom, living room, office, utility room, hall / entrance, garage, outdoors, other. The name fills in by itself (“Chambre 2” if there is already a bedroom) and the usual surface area is suggested; both can be changed.
+1. **Quelle pièce ?** (Which room?) Twelve tiles: bathroom, shower room, toilet, kitchen, bedroom, living room, office, utility room, hall / entrance, garage, outdoors, other. The name fills in by itself (“Chambre 2” if there is already a bedroom) and the usual surface area is suggested, with the height, doors and windows; everything can be changed.
 2. **Qu’est-ce que tu veux y faire ?** (What do you want to do there?) Ten jobs to tick, with those that usually go with the room already ticked: strip out, plumbing, electrics, install a kitchen, install bathroom fittings, tiling, change the floor, prepare the walls, paint, change the doors. Each ticked job offers “Moi / Un artisan” (Me / A tradesperson) and only its useful questions (shower or bath, where to tile, the ceiling too, number of doors…).
 
 HomeSoon shows live what it deduces: the tasks and their durations, the supplies with their quantities and a ballpark price, and a summary “X tasks, Y h of work for you (+ N for a tradesperson) · ballpark budget ≈ Z €”. Work given to a tradesperson doesn’t use your hours, and its estimated labour is added to the budget. Everything can be changed afterwards; “Annuler” (Undo) removes what was just created.
 
-![Nouvelle pièce: bathroom, jobs ticked, tiling given to a tradesperson](img/nouvelle-piece.jpg){width=62%}
+![Nouvelle pièce: a bathroom, with its measurements and its jobs already ticked](img/nouvelle-piece.jpg){width=62%}
 
 | Job | Questions | What HomeSoon deduces |
 |---|---|---|
@@ -249,27 +259,43 @@ Durations are set for a beginner (for example about 1 m² of tiling per hour). P
 - At the top: “← Toutes les pièces” (All rooms), the room’s name, the number of tasks left, remaining hours and the date “prête vers le …”.
 - Tasks are **grouped by stage**, numbered, with what remains for each stage and the date “finie vers le” (finished around). Finished tasks are ticked and struck through.
 - **Round box**: mark as done. **Handle**: drag to change the order; the schedule follows it.
-- **Title**: opens the task. **Person**: a click opens a small menu (a Homie, “Un artisan” or “N’importe qui”, anyone). **Duration**: a click makes it editable; type “3” or “2-4”, then Enter.
-- **Il te faut avant** (You need first): under a task waiting for supplies, a box with a padlock, a gauge (“0/1 reçu”, received) and a card per purchase, with three dots: to order, ordered, received. A click opens the purchase, “+” adds one.
+- **Title**: opens the task. **Person**: a click opens a small menu (a Homie, “Un artisan” or “N’importe qui”, anyone). **Duration**: a click makes it editable; type “3” or “2-4”, then Enter. While they are missing, a **“Qui ?”** (Who?) or **“Durée ?”** (How long?) button asks for them.
+- **Il te faut avant** (You need first): under a task waiting for supplies, a box with a padlock, a gauge (“0/1 reçu”, received) and a card per purchase, with three dots: to order, ordered, received. A click opens the purchase, **“Autre achat”** (Another purchase) adds one.
 - A purchase linked to no task offers **“Pour quel travail ?”** (For which job?), with a suggestion guessed from its name.
-- At the bottom: **“+ Ajouter une tâche dans …”** (Add a task in …): type the title then Enter; the stage is guessed from the title.
+- At the bottom, the field **“Ajouter une tâche dans …”** (Add a task in …): type the title then Enter; the stage is guessed from the title.
+
+## A room’s floor plan and measurements
+
+At the top of every room, **“Dessiner le plan”** (Draw the plan) opens its floor plan. HomeSoon uses it to work out the durations and quantities of new tasks.
+
+- **Shape**: rectangle, L-shaped, or “Dessiner” (Draw) to place the corners on the grid with your finger.
+- **Measurements**: type the lengths in metres, and the plan draws itself as you go.
+- **Doors and windows**: tap a wall, then add. Their position and size can be adjusted.
+- **The numbers** come right away: floor and ceiling area, wall area (minus doors and windows), length of skirting, litres of paint.
+- **“Noter juste ses mesures”** (Just note its measurements) is enough if you don’t want to draw: area, height, doors and windows.
+
+The plan also appears in the room’s page in My home.
 
 # Task or purchase form
 
-The form asks its fields as questions, and **only shows what concerns what you are filling in**.
+For a new task, you say **what** and **where**; HomeSoon prepares the rest, and you only change what doesn’t fit. The form **only shows what concerns what you are filling in**.
 
 ![Task form](img/fiche.jpg){width=55%}
 
-- **A task**: what needs to be done; in which room?; who does it? (pills); what to buy to do it; **how long will it take?** as quick choices (don’t know, 1 h, 2 h, half a day, a day, 2 days) or “at least / at most”; **when?**: as soon as possible, a specific day, or not before a date.
+- **A task**: what needs to be done, in which room (a menu, with “+ Nouvelle pièce…”, New room), then four lines already filled in. Tap a line, or its **“changer”** (change) button, to open it:
+  - **Durée** (Duration): estimated from the title and the room’s measurements. Quick choices (don’t know, 1 h, 2 h, half a day, a day, 2 days) or “at least / at most”.
+  - **Qui** (Who): anyone, a Homie or a tradesperson.
+  - **Quand** (When): as soon as possible, a specific day, or not before a date. The stage is shown below, with “autre étape” (another stage).
+  - **À acheter** (To buy): the suggested supplies, to untick if you already have them; “ajouter” (add) notes another one.
 - **A purchase**: what to buy; in which room?; **where is it at?** (to buy, ordered, received); estimated price; usual lead time or delivery date; amount paid; shop.
 - **A tradesperson**: if “Un artisan” is chosen, a section asks for the quote, what has been paid and, if you like, their **name** and **phone number** (they go into My home).
 - **For My home** (optional): a purchase’s **reference** (model, colour, batch number) and **“Garanti jusqu’au”** (Guaranteed until), with a “+ 2 ans” (+ 2 years) shortcut.
-- **Photos**: “📷 Ajouter une photo” (Add a photo) on a task or a purchase (before, during, after; an invoice, a label). They are shrunk before upload and stored in a private space.
+- **Photos**: “Ajouter une photo” (Add a photo) on a task or a purchase (before, during, after; an invoice, a label). They are shrunk before upload and stored in a private space.
 - **Plus d’options** (More options): the stage, the time actually spent, a note. For a task from a template, “Comment s’y prendre ?” unfolds beginner tips.
 - For an existing task, a box at the top places it: Project › Room, what it is waiting for, when it is scheduled and by whom. Clicking a badge opens what it stands for.
 - Buttons: **Enregistrer** (Save), **Annuler** (Cancel) and **Supprimer** (Delete, with “Annuler” in the banner to undo).
 
-On screen, we only talk about **stages** (*étapes*): for a new task, the stage is guessed as you type the title, and the sentence under the fields says where it falls, with a “changer” (change) link.
+On screen, we only talk about **stages** (*étapes*): for a new task, the stage is guessed as you type the title, and the “Quand” (When) line shows it; “autre étape” (another stage) changes it.
 
 **Supplies**: type a name then Enter; if a purchase with that name already exists in the project, it is linked, otherwise a new purchase is created in the same room. A task can have several supplies: it starts when everything has been delivered. Simple rule: **a task’s supplies are noted in the task**.
 
@@ -282,10 +308,19 @@ The Budget tab answers “how much does it cost, and when do I pay”.
 - **Headline figures**: cap (optional), **likely budget**, already paid, and left to pay. Likely budget = for each room, the larger of its **envelope** and its priced purchases and tradespeople, plus a **margin for surprises** (10 % by default).
 - **Next 30 days**: one sentence gives the amount to spend soon; “Voir le détail” (See details) lists each purchase, its room, when, and how much.
 - **Mois par mois** (Month by month): when each purchase will be paid, based on the money set aside and what you put aside each month. If these two numbers are missing, SoonAi asks for them (“De côté aujourd’hui”: set aside today, “Mis de côté chaque mois”: put aside each month, then “Étaler mes achats”: spread my purchases) instead of putting everything on today.
-- **Par pièce** (By room): envelope, estimated, paid, left to pay. Clicking a room opens the price window for its purchases; “N achats sans prix” (N purchases without a price) opens only those. A purchase without a price doesn’t count in the calculation: HomeSoon points it out.
+- **Par pièce** (By room): envelope, estimated, paid, left to pay. Clicking a room opens the price window for its purchases; **“Mettre les prix”** (Set the prices) does the same. “Ajouter des prix” (Add prices) and “N lignes sans prix” (N lines without a price) open only the purchases without one; in the list, **“Mettre un prix”** (Set a price) asks for a single purchase. A purchase without a price doesn’t count in the calculation: HomeSoon points it out.
 - **Shopping list**, by room or by shop, with filters (to buy / ordered, all, received): status changeable in one click, estimated or paid price, delivery date.
 - **À commander avant le …** (Order before …): for a purchase not yet ordered, the day the task that needs it could start, minus the delivery time. In red when urgent.
 - **Paid in one go**: when a purchase moves to “Reçu” (Received), or a tradesperson’s task is ticked, the banner offers “Payé 380 € ?” (Paid €380?).
+
+## Aides et primes (Grants)
+
+When a task may qualify for financial help (insulation, heating, electrics…), its form shows it: the amount, the conditions, the official page, and whether you must apply **before** the work. HomeSoon finds them from your region in Belgium, without artificial intelligence; “Mon profil” (My profile) asks for your postcode and, if you like, your situation.
+
+- **“Je la demande”** (I’m applying) tracks the grant: to apply for, applied for, approved, received. Tracked grants appear in Budget.
+- A grant you must apply for before the work keeps the task out of the schedule until it is approved.
+- **“Une aide pour ça ?”** (A grant for this?) asks SoonAi. Amounts and conditions change often: always check the official page, and think of your municipality’s grants.
+- “À vérifier avant de commencer” (To check before starting) reminds you of sensitive points (permit, load-bearing wall, asbestos, gas…). It’s a reminder, not legal advice.
 
 # Ma maison (My home)
 
@@ -305,8 +340,10 @@ It fills itself in: every ticked task and every received purchase arrives in it,
   - **warranties**;
   - a free **note** for the room.
 - **Garanties** (Warranties): all warranties, sorted by end date. A warranty ending in less than 60 days turns amber.
+- **Entretiens** (Maintenance): what needs regular upkeep (boiler, ventilation, smoke detectors…), with the next date. HomeSoon suggests upkeep based on what you have installed, and “Ajouter un élément à entretenir” (Add something to maintain) creates one. **C’est fait** (Done) notes the date, **Planifier** (Plan) turns it into a project task.
+- **Exporter en PDF** (Export to PDF): a summary of equipment, warranties, prices and photos, for your insurance for example.
 
-**C’est ma maison** (This is my house): in Settings › The project, this box marks your house’s project. All its rooms are then in the logbook, even those where nothing has been done yet, in the project’s order.
+**C’est ma maison** (This is my house): in Settings › The project, this switch marks your house’s project. All its rooms are then in the logbook, even those where nothing has been done yet, in the project’s order.
 
 ![Ma maison on a computer](img/maison-ordi.jpg)
 
@@ -318,7 +355,7 @@ On My week, Rooms, Budget and Settings, the **SoonAi** mascot at the bottom righ
 ![SoonAi looks at a photo and suggests a task](img/tel-soonai-photo.jpg)
 :::
 
-- **Photo**: 📷 sends a photo; SoonAi says what it sees, suggests tasks to add and recommends a professional when it’s serious. The photo is only used to answer: it isn’t kept.
+- **Photo**: the camera button sends a photo; SoonAi says what it sees, suggests tasks to add and recommends a professional when it’s serious. The photo is only used to answer: it isn’t kept.
 - **Microphone**: you can also talk to SoonAi instead of typing; the answer is then read out loud (see “Asking SoonAi something”).
 - **Weekly review**: what’s done, what slipped, and the three priorities for what’s next.
 - **The ⓘ icons**: a small ⓘ next to a title brings SoonAi in with an explanation bubble. “Compris” (Got it) or a click elsewhere sends it away; “Une autre question ?” (Another question?) opens the chat.
@@ -346,24 +383,29 @@ Homies are shared by all projects: Settings shows a summary, with “Une absence
 
 - Project name.
 - **L’argent** (Money): cap not to exceed, margin for surprises, **money available now** and **monthly income** (optional): if either is filled in, HomeSoon only has supplies ordered and tradespeople booked when the money is there.
-- **C’est ma maison** (This is my house): all the rooms of this project form the “Ma maison” logbook.
-- **Chantier terminé** (Project finished): archive it.
+- **C’est ma maison** (This is my house, a switch): all the rooms of this project form the “Ma maison” logbook.
+- **Chantier terminé** (Project finished, a switch): archive it.
 - “Supprimer le chantier” (Delete the project) is only possible once it no longer contains any tasks; otherwise, archive it.
 
 ## 3. Ton programme chaque matin (Your plan every morning)
 
-A notification at 7:30 with the work planned that day, the purchases to order and the deliveries expected.
+A notification with the work planned that day, the purchases to order and the deliveries expected. On Mondays, SoonAi also congratulates you on everything done the week before; “Voir le bilan de la semaine passée” (See last week’s review) reopens it whenever you like.
 
 - A setting for **this device**: everyone turns on their own (“Activer les notifications”).
 - **Pour qui ?** (For whom?): one Homie, or everyone.
+- **À quelle heure ?** (At what time?): from 6:00 to 9:30, 7:30 to start with.
 - “M’envoyer un essai” (Send me a test) to check, “Désactiver” (Turn off) to stop.
 - On iPhone, you first need to add HomeSoon to the home screen: “Comment faire ?” (How?) explains it.
 
-## 4. Ce que SoonAi peut te proposer (What SoonAi can suggest)
+## 4. Corbeille (Bin)
+
+What was deleted in the last 30 days, by you or a Homie: you can put it back with one click.
+
+## 5. Ce que SoonAi peut te proposer (What SoonAi can suggest)
 
 The five switches described above (tasks, supplies, purchases, Homies’ hours, money). A personal setting: it applies to your account, on all your projects.
 
-## 5. Réglages avancés (Advanced settings)
+## 6. Réglages avancés (Advanced settings)
 
 Closed by default, because the suggested values suit most cases.
 
@@ -379,7 +421,7 @@ The schedule is recalculated on every change and every opening: an unfinished ta
 3. **Beyond that, everyone’s real pace**: for each person, work ticked ÷ hours declared, over 14 and 28 days, pulled towards 100 % while there is little history, kept between 40 % and 130 %. Just tick off tasks, at least once a week.
 4. **Duration of each task**: halfway between “at least” and “at most”, corrected using the time actually spent on tasks already done. Without a duration: 2 h “to estimate”.
 5. **What is already done today** is removed from the day’s hours.
-6. **Purchases not yet received**: a task waiting for a purchase doesn’t start before the delivery. Without a delivery date, HomeSoon assumes delivery after the purchase’s lead time (7 days by default) from today; as long as nothing is ordered, the task slides every day. Tasks **given to a tradesperson** go on an “Artisan” row and don’t use your hours.
+6. **Purchases not yet received**: a task waiting for a purchase that hasn’t been ordered is not scheduled, and what comes after it in the room waits too; it is shown in “En attente” (Waiting). As soon as the purchase is ordered, it enters the schedule, after the delivery. Without a delivery date, HomeSoon assumes delivery after the purchase’s lead time (7 days by default). Tasks **given to a tradesperson** go on an “Artisan” row and don’t use your hours.
 7. **Money available** (if set): what is already ordered, received or done and not yet paid comes first; then supplies and priced tradespeople are funded in the order the schedule needs them. Whatever exceeds the money currently available waits for the month when income covers it: the order, the delivery, the tasks depending on it and the end date move back accordingly.
 8. **Placement order**: tasks with a **fixed day** on their day, then late tasks, “not before” tasks, and all the others in **room order** then task order, respecting the **stages**.
 9. **Distribution**: a task with a person only uses that person’s hours. Without a person, each day only one person works on it, whoever has the most free time. Never a chunk of less than an hour, unless that’s all that is left.
@@ -409,7 +451,7 @@ In every room, the stages always follow this order:
 Everything is saved online and shared with the members of your household; nothing is written by itself, only when someone acts.
 
 - **Creating an account**: email address and password (at least 8 characters). Check your spam folder for the confirmation email.
-- **Your household**: “Mon compte › Inviter quelqu’un dans mon foyer” (Invite someone to my household). The person must create their HomeSoon account with the address given; they will see and edit all your projects, just like you.
+- **Your household**: “Mon compte › Mon foyer” (My account › My household), or “Inviter” (Invite) next to Tes Homies. The person opens HomeSoon with the address given and chooses “Rejoindre” (Join), “Plus tard” (Later) or “Non merci” (No thanks); the invitation stays valid for 14 days. If they accept, they will see and edit all your projects, just like you.
 - **Live**: a change made by one person shows up for the other without reloading.
 - **Undo**: after every action that changes data (ticking, postponing, moving, deleting, keeping SoonAi’s suggestions…), a banner offers “Annuler” (Undo) for a few seconds.
 - **Confirmations**: actions that affect several tasks at once (renaming a room or a Homie, merging, deleting a project) go through a window saying how many tasks change.

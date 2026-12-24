@@ -56,7 +56,7 @@ Elk begrip heeft één label, hetzelfde op alle schermen, en één klik brengt j
 
 | Begrip | Label | Eén klik… |
 |---|---|---|
-| Kamer | huisje, grijze achtergrond | opent de kamer |
+| Kamer | eigen pictogram (kookpot: keuken…) | opent de kamer |
 | Aankoop | winkelkarretje, amberkleurige stippellijn (groen eens ontvangen) | opent de aankoop |
 | Homie | rondje in zijn of haar kleur met de initialen | opent de uren |
 | Taak | vierkant label | opent de taak |
@@ -84,6 +84,7 @@ HomeSoon lees je van boven naar beneden: Mes chantiers (Mijn projecten), dan het
 - **Op de telefoon** vormen de tabbladen een vaste balk onderaan het scherm, met pictogrammen; de hoofdknop wordt een ronde “+” boven de balk, onder de mascotte SoonAi. Vensters schuiven van onderen omhoog met een greep: veeg ze naar beneden om ze te sluiten.
 - **Onder de balk**: de hoofdknop van de pagina, dan het kruimelpad “Mes chantiers / Maison · Garage”: tik op een naam om van project te wisselen.
 - **Zichtbare keuzes**: een menu met 2 tot 5 korte keuzes verschijnt als knoppen (wie een taak doet, status van een aankoop…). Op de telefoon opent een langer menu als paneel van onderen.
+- **Knoppen**: elke actie heeft haar eigen knop, met een pictogram en een woord. Hetzelfde pictogram betekent altijd hetzelfde (een vrachtwagen: besteld, een potlood: wijzigen, een prijskaartje: een prijs).
 
 | Pagina | Hoofdknop |
 |---|---|
@@ -93,11 +94,11 @@ HomeSoon lees je van boven naar beneden: Mes chantiers (Mijn projecten), dan het
 | Een geopende kamer | + Nouvelle tâche (in deze kamer) |
 | Budget | + Nouvel achat (Nieuwe aankoop) |
 
-**Mon compte** (Mijn account): inlogadres, opslagstatus, “Exporter (CSV)” (Exporteren), “Changer de mot de passe” (Wachtwoord wijzigen), “Inviter quelqu’un dans mon foyer” (Iemand uitnodigen in mijn huishouden), “À propos de HomeSoon” (Over HomeSoon), “Infos légales et confidentialité” (Juridische info en privacy), “Se déconnecter” (Afmelden) en “Supprimer mon compte” (Mijn account verwijderen).
+**Mon compte** (Mijn account): inlogadres, opslagstatus, “Exporter (CSV)” (Exporteren), “Changer de mot de passe” (Wachtwoord wijzigen), “Mon foyer” (Mijn huishouden: wie erbij hoort, iemand uitnodigen, het verlaten), “À propos de HomeSoon” (Over HomeSoon), “Infos légales et confidentialité” (Juridische info en privacy), “Se déconnecter” (Afmelden) en “Supprimer mon compte” (Mijn account verwijderen).
 
-**Mes chantiers** (Mijn projecten, de startpagina): een kaart per lopend project met de geschatte einddatum, de kaart **Ma maison** (Mijn huis), de volgende zeven dagen over alle projecten heen, en de aandachtspunten. Afgewerkte projecten staan onderaan. Met ↑ ↓ stel je de prioriteit van de projecten in.
+**Mes chantiers** (Mijn projecten, de startpagina): een kaart per lopend project met de geschatte einddatum, de kaart **Ma maison** (Mijn huis), de volgende zeven dagen over alle projecten heen, en de aandachtspunten. Afgewerkte projecten staan onderaan. “Changer l’ordre” (De volgorde wijzigen) toont ↑ ↓ op elke kaart, om de prioriteit van de projecten in te stellen; “Terminé” (Klaar) bergt ze weer op.
 
-**Tes Homies** (op Mijn projecten): elke Homie met zijn uren per week en de komende afwezigheden. “Modifier” (Wijzigen) opent het venster van de Homies (uren in de week / in het weekend, per dag indien nodig, afwezigheden en uitzonderingen); “Une absence ?” (Een afwezigheid?) opent het met een regel klaar voor vandaag op 0 u.
+**Tes Homies** (op Mijn projecten): elke Homie met zijn uren per week en de komende afwezigheden. “Leurs heures” (Hun uren) opent het venster van de Homies (uren in de week / in het weekend, per dag indien nodig, afwezigheden en uitzonderingen); “Une absence ?” (Een afwezigheid?) opent het met een regel klaar voor vandaag op 0 u; “Inviter” (Uitnodigen) opent “Mon foyer” (Mijn huishouden).
 
 ![Mes chantiers: de projecten, de kaart Ma maison, de volgende zeven dagen en je Homies](img/accueil.jpg)
 
@@ -127,11 +128,13 @@ In een leeg project stellen de kaarten voor om kamers toe te voegen en de uren v
 
 ## SoonAi iets vragen
 
-Onder de kaarten staat het veld **“Qu’est-ce que tu veux faire ?”** (Wat wil je doen?): typ wat je wilt (“De badkamer vernieuwen”, “Volgende week zijn we op vakantie”) en dan ➤. Met de knop 📷 stuur je een **foto** (een barst, een vochtvlek, een twijfelachtige aansluiting): SoonAi zegt wat hij ziet en stelt voor wat te doen.
+Onder de mascotte staat het veld **“Que veux-tu faire ?”** (Wat wil je doen?): typ wat je wilt (“De badkamer vernieuwen”, “Volgende week zijn we op vakantie”) en dan ➤. Met de cameraknop stuur je een **foto** (een barst, een vochtvlek, een twijfelachtige aansluiting): SoonAi zegt wat hij ziet en stelt voor wat te doen.
 
 **Hardop**: met de **microfoon**, naast ➤, praat je in plaats van te typen, handig met vuile handen. Tik erop (hij wordt rood), spreek (“Voeg 3 zakken tegellijm toe aan de lijst”) en de zin wordt vanzelf verstuurd. Een vraag die je hardop stelt, krijgt een **antwoord dat wordt voorgelezen**; tik tijdens het voorlezen op de microfoon om te stoppen. De eerste keer vraagt de telefoon toegang tot de microfoon. Je hebt internet nodig, en de microfoon verschijnt niet in browsers die geen dictee kennen (Firefox). SoonAi luistert in het Frans.
 
-Eronder staan **kant-en-klare ideeën**: “Le bilan de ma semaine” (Mijn weekoverzicht), “On a pris du retard : que faire ?” (We lopen achter: wat nu?), “Qu’est-ce que je dois commander ?” (Wat moet ik bestellen?).
+Vlak eronder staan drie **kant-en-klare ideeën**, elk op een eigen knop: **“Mon bilan”** (Mijn overzicht: je weekoverzicht), **“Un retard ?”** (Vertraging?: wat te doen als je achterloopt) en **“Quoi commander ?”** (Wat bestellen?).
+
+Gaat je vraag over een kamer, een taak, een aankoop of het budget, dan **opent SoonAi het juiste scherm** en omcirkelt hij waarover hij praat. Het gesprek loopt in het klein onderaan door: “← Revenir” (Terug) brengt je terug naar waar je was, “Continuer avec SoonAi” (Verder met SoonAi) opent de chat opnieuw.
 
 ## Voorstellen om aan te vinken
 
@@ -148,38 +151,43 @@ De pagina SoonAi en het SoonAi-venster op de andere pagina’s delen hetzelfde g
 
 # Ma semaine (Mijn week)
 
-“Ma semaine” zegt wat je deze week moet doen, wanneer het project klaar is, en wat je moet kopen.
+“Ma semaine” zegt wat je deze week moet doen, wanneer het project klaar is, en wat je moet kopen. De pagina heeft drie zones, van boven naar beneden:
 
-![Ta prochaine étape (Je volgende stap) en de kaart Objectif (Doel)](img/semaine.jpg)
+- **À ton attention** (Voor jou): wat iets van jou vraagt, vooral aankopen om te bestellen;
+- **C’est prévu** (Gepland): je volgende stap, het doel, de kamers en de planning;
+- **En attente** (Wacht): wat nog niet kan beginnen. Hier hoef je niets te doen.
+
+![Ma semaine: “À ton attention” bovenaan, daarna “C’est prévu”](img/semaine.jpg)
+
+## À ton attention (Voor jou)
+
+- **À commander** (Te bestellen): elke aankoop die een taak blokkeert, met de uiterste besteldatum en de taken die erdoor mogelijk worden. **C’est commandé** (Besteld) vraagt de leverdatum en toont de taken die in de planning komen; **Je l’ai déjà** (Heb ik al) zet ze op ontvangen.
+- **Late leveringen**: een bestelde aankoop waarvan de datum voorbij is.
+- **À surveiller** (Aandachtspunten): dichtgeklapt op één regel, een klik opent het. Je vindt er taken “à estimer” (te schatten, geteld als 2 u), achterstanden en late leveringen. Elke regel opent de betrokken taak.
+
+![À surveiller, opengeklapt](img/surveiller.jpg)
 
 ## Ta prochaine étape (Je volgende stap)
 
 - Toont **één taak** in het groot: de eerste in de planning, met haar kamer, dag, duur en persoon.
-- Als die taak wacht op een aankoop die nog niet besteld is, komt de aankoop eerst: “À commander dès que possible” (Zo snel mogelijk bestellen), met **C’est commandé** (Besteld) en **Je l’ai déjà** (Heb ik al), en “pour pouvoir …” (om te kunnen …) dat zegt waarvoor ze dient.
 - De knoppen **Tout le monde / Léa / Tom** (Iedereen, en één knop per Homie) kiezen voor wie je kijkt. De keuze wordt op het toestel onthouden.
 - **C’est fait** (Klaar): vinkt de taak af. HomeSoon kan vragen “Combien de temps ça a pris ?” (Hoe lang heeft het geduurd?) om volgende schattingen te verfijnen (“Je ne sais pas”, Ik weet het niet, slaat over).
 - **Pas maintenant** (Nu niet): schuift de taak naar de volgende dag; de planning past zich aan.
 - **C’est bloqué** (Het zit vast): opent de taak bij “wat er te kopen is”, om te noteren wat ontbreekt.
 - **Comment s’y prendre ?** (Hoe pak je het aan?) klapt “La méthode” (De werkwijze) en “Piège classique” (Klassieke valkuil) open.
-- **Et après** (Daarna): de volgende taken, één per regel met hun kamer en dag.
+- **Et après** (Daarna): de volgende taken, één per regel met hun kamer en dag, dichtgeklapt op één regel.
 
 ## Objectif (Doel)
 
 - Een **ring** toont welk deel van het werk al klaar is.
-- **Fin des travaux** (Einde van de werken): de geschatte datum, voortdurend herberekend, en “dans N jours” (over N dagen). Met de ⓘ legt SoonAi uit waarom die datum.
-- Drie cijfers: **Travail** (werk: gedane uren op het totaal), **Budget** (betaald op gepland), **7 jours** (uren gepland deze week).
+- **Fin des travaux** (Einde van de werken): de geschatte datum, voortdurend herberekend, en “dans N jours” (over N dagen). Ze heet **“Fin de ce qui est prévu”** (Einde van wat gepland is) zolang er taken op een aankoop wachten, want die zijn er niet in meegeteld. Met de ⓘ legt SoonAi uit waarom die datum.
+- **Heures, budget et 7 jours** (Uren, budget en 7 dagen, dichtgeklapt): het werk (gedane uren op het totaal), het budget (betaald op gepland) en de uren die deze week gepland zijn.
 - **Als de datum verschoven is**, zegt een kleine notitie van SoonAi het (“La date a reculé de 4 jours. Pourquoi ?”: de datum is 4 dagen opgeschoven. Waarom?), met **Je rattrape** (Ik haal het in), dat een inhaaldag voorstelt om aan te passen, en **OK**, dat de notitie verbergt zolang de datum niet meer verandert.
-- Taken die geblokkeerd zijn door een aankoop vertragen de datum niet ongemerkt: SoonAi wijst erop.
+- Taken die geblokkeerd zijn door een aankoop staan eronder vermeld, met hun aantal en de knop “Voir « En attente »” (“Wacht” bekijken).
 
 ## Où en sont les pièces (Hoe ver de kamers staan)
 
 Een kaart per kamer: voortgangsbalk, percentage van het werk dat klaar is en “prête vers le …” (klaar rond …), of “terminée” (afgewerkt). Een klik opent de kamer.
-
-## Achats à prévoir (Aankopen te voorzien)
-
-Verschijnt alleen als een nog niet ontvangen aankoop nodig is voor een taak die nog niet klaar is. Voor elke aankoop: de status (één klik zet ze van “À commander” (Te bestellen) naar “Commandé” (Besteld) en dan “Reçu” (Ontvangen)), de kamer, de leverdatum of de uiterste besteldatum, en de taak waarvoor ze nodig is.
-
-![Achats à prévoir](img/achats-prevoir.jpg)
 
 ## Planning
 
@@ -188,20 +196,22 @@ Verschijnt alleen als een nog niet ontvangen aankoop nodig is voor een taak die 
 - ‹ Aujourd’hui › (Vandaag) om van periode te wisselen; **Semaine / 2 semaines / Mois** (Week / 2 weken / Maand).
 - **Klik op een balk** om de taak te openen. **Sleep een balk** (met de muis, of lang indrukken en dan slepen met de vinger) om ze naar een andere dag of persoon te verplaatsen; “Annuler” (Ongedaan maken) wordt voorgesteld. **Klik op een leeg vak** om een taak te maken voor die dag en die persoon.
 - Werk dat in een ander project gepland is, verschijnt grijs gearceerd.
-- **Taken zonder aangeduide persoon**: HomeSoon geeft ze aan wie de meeste vrije tijd heeft en toont ze met een stippellijn. “Les attribuer” (Ze toewijzen) opent een venster met al die taken, met het voorstel van HomeSoon al gekozen.
+- **Taken zonder aangeduide persoon**: HomeSoon geeft ze aan wie de meeste vrije tijd heeft en toont ze met een stippellijn. **“Choisir qui”** (Kiezen wie) opent een venster met al die taken, met het voorstel van HomeSoon al gekozen.
+
+- **Couleurs et mode d’emploi du planning** (Kleuren en gebruiksaanwijzing), onder de planning, klapt de legende en de nuttige gebaren open.
 
 ![De planning over een week, een rij per Homie](img/planning.jpg)
 
-## À surveiller (Aandachtspunten)
+## En attente (Wacht)
 
-Wat aandacht verdient: taken “à estimer” (te schatten, geteld als 2 u), achterstanden, late leveringen. Elke regel opent de betrokken taak.
+- **Pas encore planifié** (Nog niet gepland): taken die wachten op een aankoop die nog niet besteld is, gegroepeerd per aankoop. Ze komen in de planning zodra de aankoop besteld is.
+- **Commandé, en route** (Besteld, onderweg): de bestelde aankopen, met hun kamer, hun leverdatum en de taak waarvoor ze nodig zijn. Een klik op “Commandé” (Besteld) zet de aankoop op “Reçu” (Ontvangen).
+- Een taak die wacht op de goedkeuring van een **premie** (zie “Aides et primes”) staat hier ook.
 
-![À surveiller](img/surveiller.jpg)
-
-Op de telefoon houdt Mijn week dezelfde volgorde, in één kolom:
+![En attente](img/achats-prevoir.jpg)
 
 ::: {.phones}
-![Ma semaine op de telefoon](img/tel-semaine.jpg)
+![Ma semaine op de telefoon, in dezelfde volgorde](img/tel-semaine.jpg)
 :::
 
 # Pièces (Kamers)
@@ -210,7 +220,7 @@ Het tabblad Kamers toont hoe ver elke kamer staat, en als je er een opent, haar 
 
 ## Overzicht
 
-- **Een kaart per kamer**: voortgangsbalk, aantal taken te doen en resterende uren, “prête vers le …” (klaar rond …), aankopen te bestellen (in amber).
+- **Een kaart per kamer**, met haar pictogram: voortgangsbalk, aantal taken te doen en resterende uren, “prête vers le …” (klaar rond …), aankopen te bestellen (in amber).
 - Klik op een kaart om **de kamer te openen**.
 - De laatste kaart, **“+ Ajouter une pièce”** (Kamer toevoegen), opent het aanmaken van een kamer.
 
@@ -220,12 +230,12 @@ Het tabblad Kamers toont hoe ver elke kamer staat, en als je er een opent, haar 
 
 Het venster “Nouvelle pièce” (Nieuwe kamer) stelt twee vragen.
 
-1. **Quelle pièce ?** (Welke kamer?) Twaalf tegels: badkamer, doucheruimte, wc, keuken, slaapkamer, woonkamer, bureau, wasruimte, hal / inkom, garage, buiten, andere. De naam vult zichzelf in (“Chambre 2” als er al een slaapkamer is) en de gebruikelijke oppervlakte wordt voorgesteld; beide blijven aanpasbaar.
+1. **Quelle pièce ?** (Welke kamer?) Twaalf tegels: badkamer, doucheruimte, wc, keuken, slaapkamer, woonkamer, bureau, wasruimte, hal / inkom, garage, buiten, andere. De naam vult zichzelf in (“Chambre 2” als er al een slaapkamer is) en de gebruikelijke oppervlakte wordt voorgesteld, met de hoogte, de deuren en de ramen; alles blijft aanpasbaar.
 2. **Qu’est-ce que tu veux y faire ?** (Wat wil je er doen?) Tien werken om aan te vinken, waarbij wat gewoonlijk bij de kamer hoort al aangevinkt is: alles uitbreken, sanitair, elektriciteit, een keuken plaatsen, sanitaire toestellen plaatsen, tegelwerk, de vloer vervangen, de muren voorbereiden, schilderen, de deuren vervangen. Elk aangevinkt werk stelt “Moi / Un artisan” (Ikzelf / Een vakman) voor en alleen de nuttige vragen (douche of bad, waar tegelen, ook het plafond, aantal deuren…).
 
 HomeSoon toont meteen wat het daaruit afleidt: de taken en hun duur, de materialen met hoeveelheden en een richtprijs, en een samenvatting “X taken, Y u werk voor jou (+ N bij een vakman) · richtbudget ≈ Z €”. Werk dat aan een vakman wordt toevertrouwd, gebruikt jullie uren niet, en de geschatte arbeidskost komt bij het budget. Alles blijft achteraf aanpasbaar; “Annuler” (Ongedaan maken) verwijdert wat net is aangemaakt.
 
-![Nouvelle pièce: badkamer, werken aangevinkt, tegelwerk door een vakman](img/nouvelle-piece.jpg){width=62%}
+![Nouvelle pièce: een badkamer, met haar maten en de werken al aangevinkt](img/nouvelle-piece.jpg){width=62%}
 
 | Werk | Vragen | Wat HomeSoon afleidt |
 |---|---|---|
@@ -249,27 +259,43 @@ De duurtijden zijn berekend voor een beginner (bijvoorbeeld ongeveer 1 m² tegel
 - Bovenaan: “← Toutes les pièces” (Alle kamers), de naam van de kamer, het aantal taken te doen, de resterende uren en de datum “prête vers le …”.
 - De taken zijn **gegroepeerd per fase**, genummerd, met per fase wat er nog te doen is en de datum “finie vers le” (klaar rond). Afgewerkte taken zijn afgevinkt en doorgestreept.
 - **Rond vakje**: als klaar markeren. **Greep**: slepen om de volgorde te wijzigen; de planning volgt die volgorde.
-- **Titel**: opent de taak. **Persoon**: een klik opent een klein menu (een Homie, “Un artisan” of “N’importe qui”, om het even wie). **Duur**: een klik maakt ze aanpasbaar; typ “3” of “2-4” en dan Enter.
-- **Il te faut avant** (Dit heb je eerst nodig): onder een taak die op materialen wacht, een kader met een hangslot, een meter (“0/1 reçu”, ontvangen) en een kaart per aankoop, met drie bolletjes: te bestellen, besteld, ontvangen. Een klik opent de aankoop, “+” voegt er een toe.
+- **Titel**: opent de taak. **Persoon**: een klik opent een klein menu (een Homie, “Un artisan” of “N’importe qui”, om het even wie). **Duur**: een klik maakt ze aanpasbaar; typ “3” of “2-4” en dan Enter. Zolang ze ontbreken, vraagt een knop **“Qui ?”** (Wie?) of **“Durée ?”** (Hoe lang?) ernaar.
+- **Il te faut avant** (Dit heb je eerst nodig): onder een taak die op materialen wacht, een kader met een hangslot, een meter (“0/1 reçu”, ontvangen) en een kaart per aankoop, met drie bolletjes: te bestellen, besteld, ontvangen. Een klik opent de aankoop, **“Autre achat”** (Andere aankoop) voegt er een toe.
 - Een aankoop die aan geen enkele taak gekoppeld is, vraagt **“Pour quel travail ?”** (Voor welk werk?), met een voorstel op basis van de naam.
-- Onderaan: **“+ Ajouter une tâche dans …”** (Taak toevoegen in …): typ de titel en dan Enter; de fase wordt geraden uit de titel.
+- Onderaan, het veld **“Ajouter une tâche dans …”** (Taak toevoegen in …): typ de titel en dan Enter; de fase wordt geraden uit de titel.
+
+## Het grondplan en de maten van een kamer
+
+Bovenaan elke kamer opent **“Dessiner le plan”** (Het plan tekenen) het grondplan. HomeSoon gebruikt het om de duur en de hoeveelheden van nieuwe taken te berekenen.
+
+- **De vorm**: rechthoek, L-vorm, of “Dessiner” (Tekenen) om de hoeken met je vinger op het raster te zetten.
+- **De maten**: je typt de lengtes in meter, en het plan tekent zich intussen.
+- **Deuren en ramen**: tik op een muur en voeg toe. Hun plaats en grootte zijn aanpasbaar.
+- **De berekeningen** komen meteen: oppervlakte van vloer en plafond, van de muren (zonder deuren en ramen), lengte van de plinten, liters verf.
+- **“Noter juste ses mesures”** (Alleen de maten noteren) volstaat als je niet wilt tekenen: oppervlakte, hoogte, deuren en ramen.
+
+Het plan verschijnt ook bij de kamer in Mijn huis.
 
 # Fiche van een taak of aankoop
 
-De fiche stelt haar velden als vragen, en **toont alleen wat past bij wat je invult**.
+Voor een nieuwe taak zeg je **wat** en **waar**; HomeSoon bereidt de rest voor, en jij wijzigt alleen wat niet klopt. De fiche **toont alleen wat past bij wat je invult**.
 
 ![Fiche van een taak](img/fiche.jpg){width=55%}
 
-- **Een taak**: wat er moet gebeuren; in welke kamer?; wie doet het? (knoppen); wat er te kopen is om het te doen; **hoe lang gaat het duren?** met snelle keuzes (weet ik niet, 1 u, 2 u, een halve dag, een dag, 2 dagen) of “minstens / hoogstens”; **wanneer?**: zo snel mogelijk, op een vaste dag, of niet vóór een datum.
+- **Een taak**: wat er moet gebeuren, in welke kamer (een menu, met “+ Nouvelle pièce…”, Nieuwe kamer), en dan vier regels die al ingevuld zijn. Tik op een regel, of op de knop **“changer”** (wijzigen), om ze te openen:
+  - **Durée** (Duur): geschat op basis van de titel en de maten van de kamer. Snelle keuzes (weet ik niet, 1 u, 2 u, een halve dag, een dag, 2 dagen) of “minstens / hoogstens”.
+  - **Qui** (Wie): om het even wie, een Homie of een vakman.
+  - **Quand** (Wanneer): zo snel mogelijk, op een vaste dag, of niet vóór een datum. De fase staat eronder, met “autre étape” (andere fase).
+  - **À acheter** (Te kopen): de voorgestelde materialen, uit te vinken als je ze al hebt; “ajouter” (toevoegen) noteert er nog een.
 - **Een aankoop**: wat er te kopen is; in welke kamer?; **hoe staat het ermee?** (te kopen, besteld, ontvangen); geschatte prijs; gebruikelijke levertijd of leverdatum; betaald bedrag; winkel.
 - **Een vakman**: als “Un artisan” gekozen is, vraagt een blok naar de offerte, wat betaald is en, als je wilt, zijn **naam** en **telefoonnummer** (die komen in Mijn huis).
 - **Voor Mijn huis** (facultatief): de **referentie** van een aankoop (model, kleur, lotnummer) en **“Garanti jusqu’au”** (Garantie tot), met een snelkoppeling “+ 2 ans” (+ 2 jaar).
-- **Foto’s**: “📷 Ajouter une photo” (Foto toevoegen) bij een taak of aankoop (voor, tijdens, na; een factuur, een etiket). Ze worden verkleind voor het versturen en in een privéruimte bewaard.
+- **Foto’s**: “Ajouter une photo” (Foto toevoegen) bij een taak of aankoop (voor, tijdens, na; een factuur, een etiket). Ze worden verkleind voor het versturen en in een privéruimte bewaard.
 - **Plus d’options** (Meer opties): de fase, de werkelijk bestede tijd, een notitie. Voor een taak uit een sjabloon klapt “Comment s’y prendre ?” tips voor beginners open.
 - Voor een bestaande taak situeert een kader bovenaan haar: Project › Kamer, waarop ze wacht, wanneer ze gepland is en door wie. Een klik op een label opent wat het aanduidt.
 - Knoppen: **Enregistrer** (Opslaan), **Annuler** (Annuleren) en **Supprimer** (Verwijderen, met “Annuler” in de balk om het ongedaan te maken).
 
-Op het scherm spreken we alleen over **fasen** (*étapes*): voor een nieuwe taak wordt de fase geraden terwijl je de titel typt, en de zin onder de velden zegt waar ze valt, met een link “changer” (wijzigen).
+Op het scherm spreken we alleen over **fasen** (*étapes*): voor een nieuwe taak wordt de fase geraden terwijl je de titel typt, en de regel “Quand” (Wanneer) toont ze; “autre étape” (andere fase) wijzigt ze.
 
 **Materialen**: typ een naam en dan Enter; als er in het project al een aankoop met die naam bestaat, wordt ze gekoppeld, anders wordt een nieuwe aankoop aangemaakt in dezelfde kamer. Een taak kan meerdere materialen hebben: ze begint als alles geleverd is. Eenvoudige regel: **de materialen van een taak noteer je in de taak**.
 
@@ -282,10 +308,19 @@ Het tabblad Budget beantwoordt “wat kost het, en wanneer betaal ik”.
 - **Kerncijfers**: plafond (facultatief), **verwacht budget**, al betaald, en nog te betalen. Verwacht budget = voor elke kamer het grootste van haar **envelop** en haar aankopen en vakmensen met een prijs, plus een **marge voor onvoorziene kosten** (standaard 10 %).
 - **De komende 30 dagen**: een zin geeft het bedrag dat binnenkort uitgegeven wordt; “Voir le détail” (Details bekijken) toont elke aankoop, de kamer, wanneer en hoeveel.
 - **Mois par mois** (Maand per maand): wanneer elke aankoop betaald wordt, volgens het geld dat opzij staat en wat je elke maand opzij zet. Als die twee cijfers ontbreken, vraagt SoonAi ernaar (“De côté aujourd’hui”: vandaag opzij, “Mis de côté chaque mois”: elke maand opzij, en dan “Étaler mes achats”: mijn aankopen spreiden) in plaats van alles op vandaag te zetten.
-- **Par pièce** (Per kamer): envelop, geschat, betaald, nog te betalen. Een klik op een kamer opent het prijzenvenster van haar aankopen; “N achats sans prix” (N aankopen zonder prijs) opent alleen die. Een aankoop zonder prijs telt niet mee in de berekening: HomeSoon wijst erop.
+- **Par pièce** (Per kamer): envelop, geschat, betaald, nog te betalen. Een klik op een kamer opent het prijzenvenster van haar aankopen; **“Mettre les prix”** (De prijzen invullen) doet hetzelfde. “Ajouter des prix” (Prijzen toevoegen) en “N lignes sans prix” (N regels zonder prijs) openen alleen de aankopen zonder prijs; in de lijst vraagt **“Mettre un prix”** (Een prijs invullen) die van één aankoop. Een aankoop zonder prijs telt niet mee in de berekening: HomeSoon wijst erop.
 - **Boodschappenlijst**, per kamer of per winkel, met filters (te kopen / besteld, alles, ontvangen): status met één klik aan te passen, geschatte of betaalde prijs, leverdatum.
 - **À commander avant le …** (Bestellen vóór …): voor een nog niet bestelde aankoop, de dag waarop de taak die ze nodig heeft zou kunnen beginnen, min de levertijd. In het rood als het dringend is.
 - **Betaald in één beweging**: als een aankoop op “Reçu” (Ontvangen) komt, of een taak van een vakman wordt afgevinkt, stelt de balk “Payé 380 € ?” (380 € betaald?) voor.
+
+## Aides et primes (Premies)
+
+Als een taak in aanmerking kan komen voor steun (isolatie, verwarming, elektriciteit…), toont haar fiche dat: het bedrag, de voorwaarden, de officiële pagina, en of je de aanvraag **vóór** de werken moet doen. HomeSoon vindt ze op basis van je gewest in België, zonder artificiële intelligentie; “Mon profil” (Mijn profiel) vraagt je postcode en, als je wilt, je situatie.
+
+- **“Je la demande”** (Ik vraag ze aan) volgt de premie op: aan te vragen, aangevraagd, toegekend, ontvangen. De opgevolgde premies staan in Budget.
+- Een premie die je vóór de werken moet aanvragen, houdt de taak uit de planning tot ze is toegekend.
+- **“Une aide pour ça ?”** (Een premie hiervoor?) vraagt het aan SoonAi. Bedragen en voorwaarden veranderen vaak: kijk altijd op de officiële pagina, en denk aan de premies van je gemeente.
+- “À vérifier avant de commencer” (Na te kijken voor je begint) herinnert aan gevoelige punten (vergunning, dragende muur, asbest, gas…). Het is een herinnering, geen juridisch advies.
 
 # Ma maison (Mijn huis)
 
@@ -305,8 +340,10 @@ Het vult zichzelf: elke afgevinkte taak en elke ontvangen aankoop komt erin tere
   - de **garanties**;
   - een vrije **notitie** voor de kamer.
 - **Garanties**: alle garanties, gerangschikt op einddatum. Een garantie die binnen 60 dagen afloopt, wordt amber.
+- **Entretiens** (Onderhoud): wat je regelmatig moet onderhouden (verwarmingsketel, ventilatie, rookmelders…), met de volgende datum. HomeSoon stelt onderhoud voor op basis van wat je geplaatst hebt, en “Ajouter un élément à entretenir” (Iets toevoegen om te onderhouden) maakt er een aan. **C’est fait** (Klaar) noteert de datum, **Planifier** (Inplannen) maakt er een taak van het project van.
+- **Exporter en PDF** (Exporteren als pdf): een overzicht van toestellen, garanties, prijzen en foto’s, bijvoorbeeld voor de verzekering.
 
-**C’est ma maison** (Dit is mijn huis): in Instellingen › Het project duidt dit vakje het project van je huis aan. Al zijn kamers staan dan in het logboek, ook die waar nog niets gebeurd is, in de volgorde van het project.
+**C’est ma maison** (Dit is mijn huis): in Instellingen › Het project duidt deze schakelaar het project van je huis aan. Al zijn kamers staan dan in het logboek, ook die waar nog niets gebeurd is, in de volgorde van het project.
 
 ![Ma maison op de computer](img/maison-ordi.jpg)
 
@@ -318,7 +355,7 @@ Op Mijn week, Kamers, Budget en Instellingen opent de mascotte **SoonAi** rechts
 ![SoonAi bekijkt een foto en stelt een taak voor](img/tel-soonai-photo.jpg)
 :::
 
-- **Foto**: 📷 stuurt een foto; SoonAi zegt wat hij ziet, stelt taken voor en raadt een vakman aan als het ernstig is. De foto dient alleen om te antwoorden: ze wordt niet bewaard.
+- **Foto**: de cameraknop stuurt een foto; SoonAi zegt wat hij ziet, stelt taken voor en raadt een vakman aan als het ernstig is. De foto dient alleen om te antwoorden: ze wordt niet bewaard.
 - **Microfoon**: je kunt ook tegen SoonAi praten in plaats van te typen; het antwoord wordt dan voorgelezen (zie “SoonAi iets vragen”).
 - **Het weekoverzicht**: wat klaar is, wat is uitgelopen, en de drie prioriteiten voor wat volgt.
 - **De ⓘ-tekens**: een kleine ⓘ naast een titel laat SoonAi komen met een uitlegballon. “Compris” (Begrepen) of een klik ernaast stuurt hem weg; “Une autre question ?” (Nog een vraag?) opent de chat.
@@ -346,24 +383,29 @@ De Homies gelden voor alle projecten: Instellingen toont een samenvatting, met �
 
 - Naam van het project.
 - **L’argent** (Geld): plafond om niet te overschrijden, marge voor onvoorziene kosten, **beschikbaar geld nu** en **maandelijkse inkomsten** (facultatief): als een van de twee ingevuld is, laat HomeSoon materialen pas bestellen en vakmensen pas komen als het geld er is.
-- **C’est ma maison** (Dit is mijn huis): alle kamers van dit project vormen het logboek “Ma maison”.
-- **Chantier terminé** (Project afgewerkt): het archiveren.
+- **C’est ma maison** (Dit is mijn huis, een schakelaar): alle kamers van dit project vormen het logboek “Ma maison”.
+- **Chantier terminé** (Project afgewerkt, een schakelaar): het archiveren.
 - “Supprimer le chantier” (Project verwijderen) kan alleen als het project geen taken meer bevat; anders archiveer je het.
 
 ## 3. Ton programme chaque matin (Elke ochtend je programma)
 
-Een melding om 7.30 uur met de werken die die dag gepland zijn, de aankopen om te bestellen en de verwachte leveringen.
+Een melding met de werken die die dag gepland zijn, de aankopen om te bestellen en de verwachte leveringen. Op maandag feliciteert SoonAi je ook met alles wat de week ervoor gedaan is; “Voir le bilan de la semaine passée” (Het overzicht van vorige week bekijken) opent het opnieuw wanneer je wilt.
 
 - Een instelling voor **dit toestel**: iedereen zet de zijne aan (“Activer les notifications”, meldingen inschakelen).
 - **Pour qui ?** (Voor wie?): één Homie, of iedereen.
+- **À quelle heure ?** (Om hoe laat?): van 6 uur tot 9.30 uur, standaard 7.30 uur.
 - “M’envoyer un essai” (Stuur me een test) om te controleren, “Désactiver” (Uitschakelen) om te stoppen.
 - Op een iPhone moet je HomeSoon eerst aan het beginscherm toevoegen: “Comment faire ?” (Hoe doe ik dat?) legt het uit.
 
-## 4. Ce que SoonAi peut te proposer (Wat SoonAi mag voorstellen)
+## 4. Corbeille (Prullenbak)
+
+Wat de laatste 30 dagen verwijderd is, door jou of een Homie: je zet het met één klik terug.
+
+## 5. Ce que SoonAi peut te proposer (Wat SoonAi mag voorstellen)
 
 De vijf schakelaars hierboven (taken, materialen, aankopen, uren van de Homies, geld). Een persoonlijke instelling: ze geldt voor jouw account, in al je projecten.
 
-## 5. Réglages avancés (Geavanceerde instellingen)
+## 6. Réglages avancés (Geavanceerde instellingen)
 
 Standaard dichtgeklapt, want de voorgestelde waarden passen in de meeste gevallen.
 
@@ -379,7 +421,7 @@ De planning wordt bij elke wijziging en elke opening herberekend: een taak die n
 3. **Daarna, ieders echte tempo**: voor elke persoon het afgevinkte werk ÷ opgegeven uren, over 14 en 28 dagen, naar 100 % getrokken zolang er weinig gegevens zijn, tussen 40 % en 130 %. Vink gewoon je taken af, minstens één keer per week.
 4. **Duur van elke taak**: het midden tussen “minstens” en “hoogstens”, bijgestuurd op basis van de werkelijk bestede tijd voor taken die al klaar zijn. Zonder duur: 2 u “te schatten”.
 5. **Wat vandaag al klaar is**, wordt van de uren van de dag afgetrokken.
-6. **Aankopen die nog niet ontvangen zijn**: een taak die op een aankoop wacht, begint niet vóór de levering. Zonder leverdatum gaat HomeSoon uit van een levering na de levertijd van de aankoop (standaard 7 dagen) vanaf vandaag; zolang er niets besteld is, schuift de taak elke dag op. Taken **toevertrouwd aan een vakman** komen op een rij “Artisan” en gebruiken jullie uren niet.
+6. **Aankopen die nog niet ontvangen zijn**: een taak die wacht op een aankoop die nog niet besteld is, wordt niet gepland, en wat erna komt in de kamer wacht mee; ze staat in “En attente” (Wacht). Zodra de aankoop besteld is, komt ze in de planning, na de levering. Zonder leverdatum gaat HomeSoon uit van een levering na de levertijd van de aankoop (standaard 7 dagen). Taken **toevertrouwd aan een vakman** komen op een rij “Artisan” en gebruiken jullie uren niet.
 7. **Beschikbaar geld** (indien ingesteld): wat al besteld, ontvangen of gedaan is en nog niet betaald, komt eerst; daarna worden materialen en vakmensen met een prijs gefinancierd in de volgorde waarin de planning ze nodig heeft. Wat het geld van het moment overschrijdt, wacht tot de maand waarin de inkomsten het dekken: de bestelling, de levering, de taken die ervan afhangen en de einddatum schuiven evenveel op.
 8. **Volgorde van plaatsing**: taken met een **vaste dag** op hun dag, dan taken met achterstand, taken “niet vóór”, en alle andere in de **volgorde van de kamers** en dan van de taken, met respect voor de **fasen**.
 9. **Verdeling**: een taak met een persoon gebruikt alleen diens uren. Zonder persoon werkt er elke dag maar één persoon aan, wie de meeste vrije tijd heeft. Nooit een stuk van minder dan een uur, tenzij er alleen dat nog overblijft.
@@ -409,7 +451,7 @@ In elke kamer volgen de fasen altijd deze volgorde:
 Alles wordt online opgeslagen en gedeeld met de leden van je huishouden; niets wordt vanzelf weggeschreven, alleen als iemand iets doet.
 
 - **Een account aanmaken**: e-mailadres en wachtwoord (minstens 8 tekens). Kijk in je spam voor de bevestigingsmail.
-- **Je huishouden**: “Mon compte › Inviter quelqu’un dans mon foyer” (Iemand uitnodigen in mijn huishouden). De persoon moet zijn HomeSoon-account aanmaken met het opgegeven adres; hij of zij ziet en wijzigt al je projecten, net als jij.
+- **Je huishouden**: “Mon compte › Mon foyer” (Mijn account › Mijn huishouden), of “Inviter” (Uitnodigen) naast Tes Homies. De persoon opent HomeSoon met het opgegeven adres en kiest “Rejoindre” (Meedoen), “Plus tard” (Later) of “Non merci” (Nee, bedankt); de uitnodiging blijft 14 dagen geldig. Wie aanvaardt, ziet en wijzigt al je projecten, net als jij.
 - **Live**: een wijziging van de een verschijnt bij de ander zonder herladen.
 - **Ongedaan maken**: na elke actie die gegevens wijzigt (afvinken, uitstellen, verplaatsen, verwijderen, de voorstellen van SoonAi bewaren…), stelt een balk enkele seconden “Annuler” (Ongedaan maken) voor.
 - **Bevestigingen**: acties die meerdere taken tegelijk raken (een kamer of Homie hernoemen, samenvoegen, een project verwijderen) gaan via een venster dat zegt hoeveel taken veranderen.
