@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HomeSoon — je verbouwing, eindelijk duidelijk</title>
-<meta name="description" content="HomeSoon helpt je bij je renovatie: wat je moet doen, in welke volgorde, met welk budget en wanneer het klaar is. De planning herberekent zichzelf, en het logboek Mijn huis bewaart alles wat er gedaan is.">
-<meta property="og:title" content="HomeSoon — je verbouwing, eindelijk duidelijk">
-<meta property="og:description" content="Wat je moet doen, in welke volgorde, met welk budget en wanneer het klaar is.">
+<title>HomeSoon: zeg hoeveel uren jullie hebben, en weet wanneer het klaar is</title>
+<meta name="description" content="Verbouw je 's avonds en in het weekend? Zeg HomeSoon hoeveel uren jullie hebben, en het zegt je wanneer het klaar is. De datum past zich vanzelf aan, met de taken in de juiste volgorde, de leveringen en het budget.">
+<meta property="og:title" content="HomeSoon: zeg hoeveel uren jullie hebben, en weet wanneer het klaar is">
+<meta property="og:description" content="De einddatum van je verbouwing, berekend op jullie echte uren. Hij past zich vanzelf aan.">
 <meta property="og:image" content="../img/logo.webp">
 <link rel="canonical" href="https://evripro.github.io/homesoon/nl/">
 <link rel="alternate" hreflang="fr" href="https://evripro.github.io/homesoon/">
@@ -27,7 +27,7 @@ img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .w{max-width:1120px;margin:0 auto;padding:0 24px}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;text-wrap:balance}
 h2{font-size:clamp(28px,4vw,40px);font-weight:800}
 h3{font-size:21px;font-weight:700}
 .soon{color:var(--terre)}
@@ -65,6 +65,14 @@ header.sc{border-bottom-color:var(--line)}
 .ph.b{right:0;top:60px;transform:rotate(4deg)}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.phones{height:520px;max-width:440px;margin:0 auto;width:100%}.ph{width:230px}.ph.a{left:0;right:auto}.ph.b{right:0}}
 @media(max-width:480px){.phones{height:440px}.ph{width:min(190px,48vw)}.hero>div{min-width:0}}
+/* la date qui se recale */
+.recale{padding-top:72px;padding-bottom:0}
+.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:40px 0 0;padding:0;list-style:none;align-items:start}
+.moments img{width:100%;border-radius:16px;box-shadow:0 0 0 1px var(--line),var(--sh)}
+.moments h3{margin:0 0 6px}
+.moments p{color:var(--mute);margin:0 0 18px;font-size:16px}
+@media(min-width:861px){.moments li{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:0}}
+@media(max-width:860px){.moments{grid-template-columns:1fr;gap:40px;max-width:400px}}
 /* bandeau douleur */
 .pain{background:var(--dark);color:#eee;border-radius:24px;padding:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .pain b{display:block;color:#fff;font-size:19px;margin-bottom:6px}
@@ -139,19 +147,30 @@ footer a{color:var(--mute)}
 <main>
 <div class="w hero">
   <div>
-    <span class="kick">Renoveren, zonder kopzorgen</span>
-    <h1>Je verbouwing,<br><span class="soon">eindelijk duidelijk.</span></h1>
-    <p class="lead">HomeSoon vertelt je wat je deze week moet doen, in welke volgorde, wat het gaat kosten en wanneer het klaar is. En als het leven tussenkomt, past de planning zich vanzelf aan.</p>
-    <div class="cta"><a class="btn" href="https://evripro.github.io/App-travaux-Maison/">Start mijn project</a><a class="btn ghost" href="#fonctions">Bekijk hoe</a></div>
+    <span class="kick">Voor wie 's avonds en in het weekend verbouwt</span>
+    <h1>Zeg HomeSoon hoeveel uren jullie hebben, <span class="soon">het zegt je wanneer het klaar is.</span></h1>
+    <p class="lead">Een uur 's avonds, vier of vijf uur per dag in het weekend: dat is genoeg voor een echte einddatum. HomeSoon zet de werken in de juiste volgorde, houdt rekening met de leveringen en het beschikbare geld, en rekent opnieuw bij elke verandering.</p>
+    <div class="cta"><a class="btn" href="https://evripro.github.io/App-travaux-Maison/">Bereken mijn einddatum</a><a class="btn ghost" href="#date">Bekijk hoe de datum meebeweegt</a></div>
     <p class="tiny">Op je telefoon en je computer · niets te installeren · de app is voorlopig in het Frans</p>
   </div>
   <div class="phones" aria-hidden="true">
-    <div class="ph a"><img src="../img/tel-soonai-accueil.webp" alt="" width="585" height="1266"></div>
-    <div class="ph b"><img src="../img/tel-soonai-ecran.webp" alt="" width="585" height="1266"></div>
+    <div class="ph a"><img src="../img/tel-heures.webp" alt="" width="585" height="1266"></div>
+    <div class="ph b"><img src="../img/tel-date.webp" alt="" width="585" height="1266"></div>
   </div>
 </div>
 
-<div class="w"><div class="pain rv">
+<section id="date" class="recale"><div class="w rv">
+  <span class="kick">De einddatum</span>
+  <h2>Loopt het anders, dan schuift de datum mee.</h2>
+  <p class="intro">Eén en hetzelfde project, op drie momenten. Niemand heeft iets herberekend: afvinken wat klaar was, volstond. (Schermen in het Frans, zoals de app voorlopig.)</p>
+  <ol class="moments">
+    <li><h3>5 december: de start</h3><p>Léa en Tom vullen hun uren in, samen 28 per week. HomeSoon zegt 20 februari.</p><img src="../img/date-depart.webp" alt="Het doel bij de start: 0 % klaar, einde van de werken op zaterdag 20 februari 2027" width="504" height="426" loading="lazy"></li>
+    <li><h3>9 januari: na de feestdagen</h3><p>Ze hebben minder uren gewerkt dan gepland. De datum schuift naar 10 maart, met de uitleg en een knop om in te halen. Zonder verwijt.</p><img src="../img/date-recul.webp" alt="Het doel in januari: 32 % klaar, einde van de werken op woensdag 10 maart, “De datum is 11 dagen opgeschoven”, met de knoppen “Waarom?” en “Ik haal het in”" width="504" height="579" loading="lazy"></li>
+    <li><h3>6 februari: het gaat goed vooruit</h3><p>De datum komt vanzelf terug op 21 februari.</p><img src="../img/date-avance.webp" alt="Het doel in februari: 78 % klaar, einde van de werken op zondag 21 februari, “Bravo! Jullie gaan sneller dan gepland”" width="504" height="503" loading="lazy"></li>
+  </ol>
+</div></section>
+
+<div class="w" style="margin-top:88px"><div class="pain rv">
   <div><div class="q">“</div><b>Waar begin ik?</b><span>HomeSoon zet alles per kamer in de juiste volgorde: je schildert niet voordat er geplamuurd is.</span></div>
   <div><div class="q">“</div><b>Hoeveel gaat het me kosten?</b><span>Richtprijzen vanaf het begin, daarna je echte offertes. Je ziet altijd wat er nog te betalen valt.</span></div>
   <div><div class="q">“</div><b>Wanneer zijn we klaar?</b><span>Een eerlijke datum, berekend op jullie echte uren, de leveringen en het geld dat beschikbaar is.</span></div>

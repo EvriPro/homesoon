@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HomeSoon — tes travaux, enfin clairs</title>
-<meta name="description" content="HomeSoon t'aide à mener tes travaux de rénovation : quoi faire, dans quel ordre, avec quel budget, et quand ce sera fini. Le planning se recalcule tout seul, et le carnet Ma maison garde la mémoire de tout ce qui a été fait.">
-<meta property="og:title" content="HomeSoon — tes travaux, enfin clairs">
-<meta property="og:description" content="Quoi faire, dans quel ordre, avec quel budget, et quand ce sera fini.">
+<title>HomeSoon : dis combien d'heures vous avez, il te dit quand ce sera fini</title>
+<meta name="description" content="Tu rénoves le soir et le week-end ? Dis à HomeSoon combien d'heures vous avez, il te dit quand ce sera fini. La date se recalcule toute seule, avec les tâches dans le bon ordre, les livraisons et le budget.">
+<meta property="og:title" content="HomeSoon : dis combien d'heures vous avez, il te dit quand ce sera fini">
+<meta property="og:description" content="La date de fin de tes travaux, calculée sur vos vraies heures. Elle se recale toute seule.">
 <meta property="og:image" content="img/logo.webp">
 <link rel="canonical" href="https://evripro.github.io/homesoon/">
 <link rel="alternate" hreflang="fr" href="https://evripro.github.io/homesoon/">
@@ -27,7 +27,7 @@ img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .w{max-width:1120px;margin:0 auto;padding:0 24px}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;text-wrap:balance}
 h2{font-size:clamp(28px,4vw,40px);font-weight:800}
 h3{font-size:21px;font-weight:700}
 .soon{color:var(--terre)}
@@ -65,6 +65,14 @@ header.sc{border-bottom-color:var(--line)}
 .ph.b{right:0;top:60px;transform:rotate(4deg)}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.phones{height:520px;max-width:440px;margin:0 auto;width:100%}.ph{width:230px}.ph.a{left:0;right:auto}.ph.b{right:0}}
 @media(max-width:480px){.phones{height:440px}.ph{width:min(190px,48vw)}.hero>div{min-width:0}}
+/* la date qui se recale */
+.recale{padding-top:72px;padding-bottom:0}
+.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:40px 0 0;padding:0;list-style:none;align-items:start}
+.moments img{width:100%;border-radius:16px;box-shadow:0 0 0 1px var(--line),var(--sh)}
+.moments h3{margin:0 0 6px}
+.moments p{color:var(--mute);margin:0 0 18px;font-size:16px}
+@media(min-width:861px){.moments li{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:0}}
+@media(max-width:860px){.moments{grid-template-columns:1fr;gap:40px;max-width:400px}}
 /* bandeau douleur */
 .pain{background:var(--dark);color:#eee;border-radius:24px;padding:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .pain b{display:block;color:#fff;font-size:19px;margin-bottom:6px}
@@ -139,19 +147,30 @@ footer a{color:var(--mute)}
 <main>
 <div class="w hero">
   <div>
-    <span class="kick">Rénovation, sans prise de tête</span>
-    <h1>Tes travaux,<br><span class="soon">enfin clairs.</span></h1>
-    <p class="lead">HomeSoon te dit quoi faire cette semaine, dans quel ordre, ce que ça va coûter et quand ce sera fini. Et quand la vie s'en mêle, le planning se recalcule tout seul.</p>
-    <div class="cta"><a class="btn" href="https://evripro.github.io/App-travaux-Maison/">Commencer mon chantier</a><a class="btn ghost" href="#fonctions">Voir comment</a></div>
+    <span class="kick">Pour ceux qui rénovent le soir et le week-end</span>
+    <h1>Dis à HomeSoon combien d'heures vous avez, <span class="soon">il te dit quand ce sera fini.</span></h1>
+    <p class="lead">Une heure le soir, quatre ou cinq par jour le week-end : ça suffit pour avoir une vraie date de fin. HomeSoon met les travaux dans le bon ordre, tient compte des livraisons et de l'argent disponible, et refait le calcul à chaque changement.</p>
+    <div class="cta"><a class="btn" href="https://evripro.github.io/App-travaux-Maison/">Calculer ma date de fin</a><a class="btn ghost" href="#date">Voir la date se recaler</a></div>
     <p class="tiny">Sur téléphone et sur ordinateur · rien à installer</p>
   </div>
   <div class="phones" aria-hidden="true">
-    <div class="ph a"><img src="img/tel-soonai-accueil.webp" alt="" width="585" height="1266"></div>
-    <div class="ph b"><img src="img/tel-soonai-ecran.webp" alt="" width="585" height="1266"></div>
+    <div class="ph a"><img src="img/tel-heures.webp" alt="" width="585" height="1266"></div>
+    <div class="ph b"><img src="img/tel-date.webp" alt="" width="585" height="1266"></div>
   </div>
 </div>
 
-<div class="w"><div class="pain rv">
+<section id="date" class="recale"><div class="w rv">
+  <span class="kick">La date de fin</span>
+  <h2>Quand la vie s'en mêle, la date suit.</h2>
+  <p class="intro">Un seul et même chantier, à trois moments. Personne n'a rien recalculé : il a suffi de cocher ce qui était fait.</p>
+  <ol class="moments">
+    <li><h3>5 décembre : le départ</h3><p>Léa et Tom notent leurs heures, 28 par semaine à deux. HomeSoon annonce le 20 février.</p><img src="img/date-depart.webp" alt="L'objectif au départ : 0 % fait, fin des travaux le samedi 20 février 2027" width="504" height="426" loading="lazy"></li>
+    <li><h3>9 janvier : après les fêtes</h3><p>Ils ont fait moins d'heures que prévu. La date passe au 10 mars, avec l'explication et un bouton pour rattraper. Sans reproche.</p><img src="img/date-recul.webp" alt="L'objectif en janvier : 32 % fait, fin des travaux le mercredi 10 mars, « La date a reculé de 11 jours », boutons « Pourquoi ? » et « Je rattrape »" width="504" height="579" loading="lazy"></li>
+    <li><h3>6 février : ça avance bien</h3><p>La date revient au 21 février, toute seule.</p><img src="img/date-avance.webp" alt="L'objectif en février : 78 % fait, fin des travaux le dimanche 21 février, « Bravo ! Vous avancez plus vite que prévu »" width="504" height="503" loading="lazy"></li>
+  </ol>
+</div></section>
+
+<div class="w" style="margin-top:88px"><div class="pain rv">
   <div><div class="q">«</div><b>Par où je commence ?</b><span>HomeSoon range tout pièce par pièce, dans le bon ordre : on ne peint pas avant d'avoir enduit.</span></div>
   <div><div class="q">«</div><b>Ça va me coûter combien ?</b><span>Des prix indicatifs dès le départ, puis tes vrais devis. Tu vois toujours ce qui reste à payer.</span></div>
   <div><div class="q">«</div><b>On aura fini quand ?</b><span>Une date honnête, calculée sur vos heures réelles, les livraisons et l'argent disponible.</span></div>
