@@ -69,6 +69,33 @@ PLAN_SDB = [
     {'op': 'ajouter_tache', 'piece': 'Salle de bain', 'titre': 'Carrelage', 'min': 16, 'max': 20, 'qui': 'Un artisan',
      'fournitures': [{'titre': 'Carrelage 12 m²', 'prix': 300}]},
 ]
+# Un seul chantier, à trois moments : la date de fin se recale d'après le travail vraiment fait.
+HEURES = {'collection': 'reglages', 'id': 'dispo', 'data': {'exc': [], 'personnes': [
+    {'nom': 'Léa', 'h': [1, 1, 1, 1, 1, 4, 4]}, {'nom': 'Tom', 'h': [1, 1, 1, 1, 1, 5, 5]}]}}
+TRAVAUX = [
+    ('Salon', 'Enlever l’ancien parquet', 'Démolition', 12), ('Salon', 'Enduire les murs', 'Plâtrerie', 24),
+    ('Salon', 'Poser le parquet', 'Sols', 22), ('Salon', 'Peindre les murs et le plafond', 'Peinture', 20),
+    ('Chambre', 'Arracher le papier peint', 'Démolition', 10), ('Chambre', 'Isoler et plaquer les murs', 'Isolation', 30),
+    ('Chambre', 'Poser le parquet', 'Sols', 16), ('Chambre', 'Peindre la chambre', 'Peinture', 16),
+    ('Cuisine', 'Démonter l’ancienne cuisine', 'Démolition', 12), ('Cuisine', 'Refaire l’enduit', 'Plâtrerie', 18),
+    ('Cuisine', 'Carreler le sol', 'Carrelage', 24), ('Cuisine', 'Monter les meubles', 'Menuiserie', 26),
+    ('Cuisine', 'Joints et finitions', 'Finitions', 10),
+]
+# (date de la capture, {numéro de la tâche: jour où elle a été faite})
+FAITS_LENT = {0: '2026-12-13', 4: '2026-12-20', 8: '2026-12-23', 1: '2026-12-30', 9: '2027-01-06'}
+FAITS_VITE = {**FAITS_LENT, 5: '2027-01-16', 10: '2027-01-23', 2: '2027-01-27', 3: '2027-01-31', 6: '2027-02-04'}
+MOMENTS = {'depart': ('2026-12-05', {}), 'recul': ('2027-01-09', FAITS_LENT), 'avance': ('2027-02-06', FAITS_VITE)}
+
+
+def chantier(faits):
+    pieces = list(dict.fromkeys(t[0] for t in TRAVAUX))
+    return [{'collection': 'projets', 'id': 'p1', 'data': {'nom': 'Maison', 'ordre': 1, 'archive': False}}, HEURES] + [
+        {'collection': 'tasks', 'id': f'd{i}', 'data': {
+            'projet': 'p1', 'piece': piece, 'pieceOrdre': pieces.index(piece) + 1, 'titre': titre, 'cat': cat, 'min': h,
+            'max': h, 'qui': '', 'ordre': i, 'fait': i in faits, **({'faitLe': faits[i]} if i in faits else {})}}
+        for i, (piece, titre, cat, h) in enumerate(TRAVAUX)]
+
+
 RENOMMER = {'Alex': 'Léa', 'Noa': 'Tom', 'alex@exemple.be': 'lea@exemple.be', 'Vieux 1': 'Ancien carrelage',
             'Vieux 2': 'Lessiver les murs', 'Vieux 3': 'Enduire les murs'}
 
@@ -95,18 +122,26 @@ class Captures:
     def __init__(self, nav, adresse):
         self.nav, self.adresse, self.erreurs, self.refaites = nav, adresse, [], 0
 
-    def ouvrir(self, ecran, w=390, h=844):
+    def ouvrir(self, ecran, w=390, h=844, jour=None):
         tel = w < 600
         ctx = self.nav.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1.5, locale='fr-BE',
                                    color_scheme='light', has_touch=tel, is_mobile=tel)
         pg = ctx.new_page()
         pg.set_default_timeout(5000)
-        pg.clock.install(time=MAINTENANT)
+        pg.clock.install(time=f'{jour}T10:00:00' if jour else MAINTENANT)
         pg.on('pageerror', lambda e: self.erreurs.append(f'{ecran} : {e}'))
         pg.add_init_script("window.FAKE_FOYER={foyer_id:'f-1',role:'proprio'};window.FAKE_EXTRA=" + json.dumps(CARNET))
         pg.goto(self.adresse + '#' + ecran)
         pg.wait_for_timeout(700)
         pg.evaluate('scrollTo(0,0)')
+        return pg
+
+    def ouvrir_chantier(self, moment):
+        """Ma semaine du chantier d'exemple TRAVAUX, à l'un des MOMENTS."""
+        jour, faits = MOMENTS[moment]
+        pg = self.ouvrir('bord', jour=jour)
+        pg.evaluate('d=>{DATA.splice(0,DATA.length,...d);return loadAll()}', chantier(faits))
+        pg.wait_for_timeout(500)
         return pg
 
     def garder(self, pg, *noms, clip=None, sel=None):
@@ -177,6 +212,23 @@ def tel_semaine(c):
     c.garder(pg, 'tel-semaine.webp', 'tel-semaine.jpg')
     pg.locator('#wAtt .avant [data-acmd]').first.click()
     c.garder(pg, 'tel-commande.webp')
+
+
+def tel_date(c):
+    """La promesse du haut du site : les heures de chacun, puis la date de fin qui se recale."""
+    for moment in MOMENTS:
+        pg = c.ouvrir_chantier(moment)
+        flottants = pg.add_style_tag(content='#tabs,#aiBtn,#addBtn{visibility:hidden!important}')
+        c.garder(pg, f'date-{moment}.webp', sel='#wFin')
+        flottants.evaluate('e=>e.remove()')
+        if moment == 'depart':
+            pg.evaluate('openHomies()')
+            pg.wait_for_timeout(300)
+            pg.evaluate('document.activeElement.blur()')
+            c.garder(pg, 'tel-heures.webp')
+        if moment == 'recul':
+            pg.evaluate("scrollTo(0,document.querySelector('#wFin').getBoundingClientRect().top+scrollY-24)")
+            c.garder(pg, 'tel-date.webp')
 
 
 def tel_pieces(c):
@@ -267,7 +319,7 @@ def pc_reglages(c):
     c.garder(pg, 'reglages.jpg', sel='.hmreg')
 
 
-TOUT = [tel_chantiers, tel_soonai, tel_soonai_ecran, tel_soonai_photo, tel_semaine, tel_pieces, tel_budget, tel_maison,
+TOUT = [tel_chantiers, tel_soonai, tel_soonai_ecran, tel_soonai_photo, tel_semaine, tel_date, tel_pieces, tel_budget, tel_maison,
         pc_accueil, pc_semaine, pc_pieces, pc_nouvelle_piece, pc_budget, pc_maison, pc_reglages]
 
 
