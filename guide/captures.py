@@ -69,6 +69,29 @@ PLAN_SDB = [
     {'op': 'ajouter_tache', 'piece': 'Salle de bain', 'titre': 'Carrelage', 'min': 16, 'max': 20, 'qui': 'Un artisan',
      'fournitures': [{'titre': 'Carrelage 12 m²', 'prix': 300}]},
 ]
+# Une façade à peindre un jour de pluie (prévisions inventées, jamais Open-Meteo)
+FOYER = {'collection': 'reglages', 'id': 'maison', 'data': {'chantier': 'p1', 'foyer': {
+    'cp': '5000', 'occ': 'proprio', 'an': 'a1960', 'rev': 2}}}
+JOURS_DE_PLUIE = ('2026-12-05', '2026-12-06')
+
+
+def travail(id, piece, ordre_piece, titre, cat, ordre, heures, **plus):
+    return {'collection': 'tasks', 'id': id, 'data': {
+        'projet': 'p1', 'piece': piece, 'pieceOrdre': ordre_piece, 'titre': titre, 'cat': cat, 'min': heures, 'max': heures,
+        'qui': '', 'ordre': ordre, 'fait': False, **plus}}
+
+
+DEHORS = [FOYER, travail('se1', 'Façade', 0, 'Peindre la façade', 'Peinture', 1, 4, qui='Léa')]
+ISOLATION = [FOYER, travail('is1', 'Grenier', 4, 'Isoler la toiture', 'Isolation', 1, 18, art=True, pe=8000)]
+DEVIS = [('Toitures Martin', 7900, '2026-12-03', '', 'Isolant 18 cm. Évacuation des déchets non comprise.'),
+         ('Toiture Lambert', 8400, '2026-12-01', '0470 00 00 00', 'Isolant 24 cm, évacuation et finition comprises.'),
+         ('Isol Plus', 9150, '2026-11-20', '', 'Isolant 24 cm, échafaudage compris.')]
+ENTRETIENS = [
+    travail('en1', 'Buanderie', 5, 'Installer la chaudière', 'Plomberie', 1, 0, art=True, artNom='Chauffage Lambert',
+            fait=True, faitLe='2025-09-15'),
+    travail('en2', 'Façade', 6, 'Poser les gouttières', 'Menuiserie', 1, 4, qui='Tom', fait=True, faitLe='2025-12-20'),
+    travail('en3', 'Buanderie', 5, 'Adoucisseur', 'Achat', 2, 0, sa='recu', fait=True, faitLe='2026-11-10', pe=600),
+    travail('en4', 'Buanderie', 5, 'Radiateurs', 'Achat', 3, 0, sa='recu', fait=True, faitLe='2026-10-10', pe=900)]
 # Un seul chantier, à trois moments : la date de fin se recale d'après le travail vraiment fait.
 HEURES = {'collection': 'reglages', 'id': 'dispo', 'data': {'exc': [], 'personnes': [
     {'nom': 'Léa', 'h': [1, 1, 1, 1, 1, 4, 4]}, {'nom': 'Tom', 'h': [1, 1, 1, 1, 1, 5, 5]}]}}
@@ -122,7 +145,7 @@ class Captures:
     def __init__(self, nav, adresse):
         self.nav, self.adresse, self.erreurs, self.refaites = nav, adresse, [], 0
 
-    def ouvrir(self, ecran, w=390, h=844, jour=None):
+    def ouvrir(self, ecran, w=390, h=844, jour=None, plus=()):
         tel = w < 600
         ctx = self.nav.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1.5, locale='fr-BE',
                                    color_scheme='light', has_touch=tel, is_mobile=tel)
@@ -130,7 +153,8 @@ class Captures:
         pg.set_default_timeout(5000)
         pg.clock.install(time=f'{jour}T10:00:00' if jour else MAINTENANT)
         pg.on('pageerror', lambda e: self.erreurs.append(f'{ecran} : {e}'))
-        pg.add_init_script("window.FAKE_FOYER={foyer_id:'f-1',role:'proprio'};window.FAKE_EXTRA=" + json.dumps(CARNET))
+        pg.add_init_script("window.FAKE_FOYER={foyer_id:'f-1',role:'proprio'};window.FAKE_EXTRA=" + json.dumps(CARNET + list(plus)))
+        pg.route('https://api.open-meteo.com/**', meteo)
         pg.goto(self.adresse + '#' + ecran)
         pg.wait_for_timeout(700)
         pg.evaluate('scrollTo(0,0)')
@@ -159,6 +183,19 @@ class Captures:
                 im.save(RACINE / 'guide' / 'img' / nom, quality=88)
             self.refaites += 1
             print(f'{nom} {im.width}×{im.height}')
+
+
+def meteo(route):
+    """Répond à la place d'Open-Meteo : rien ne part en ligne."""
+    jours = [f'2026-12-{5 + i:02d}' for i in range(10)]
+    pluie = [j in JOURS_DE_PLUIE for j in jours]
+    route.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps(
+        {'daily': {'time': jours, 'precipitation_sum': [6 if p else 0.2 for p in pluie],
+                   'precipitation_probability_max': [80 if p else 15 for p in pluie]}}))
+
+
+def cadrer(pg, sel, marge=70):
+    pg.evaluate("([s,m])=>scrollTo(0,document.querySelector(s).getBoundingClientRect().top+scrollY-m)", [sel, marge])
 
 
 def repondre(pg, texte, propositions=()):
@@ -229,6 +266,40 @@ def tel_date(c):
         if moment == 'recul':
             pg.evaluate("scrollTo(0,document.querySelector('#wFin').getBoundingClientRect().top+scrollY-24)")
             c.garder(pg, 'tel-date.webp')
+
+
+def tel_pluie(c):
+    pg = c.ouvrir('bord', plus=DEHORS)
+    pg.wait_for_selector('#wPluie h2')
+    cadrer(pg, '#wPluie')
+    c.garder(pg, 'tel-pluie.webp')
+
+
+def tel_devis_aides(c):
+    pg = c.ouvrir('taches', plus=ISOLATION)
+    pg.evaluate("openDlg('is1')")
+    for nom, prix, date, tel, note in DEVIS:
+        pg.click('#fDevis [data-dvnew]')
+        for champ, valeur in (('N', nom), ('P', str(prix)), ('D', date), ('Tel', tel), ('Note', note)):
+            pg.fill('#dv' + champ, valeur)
+        pg.click('#dvFrm .pri')
+        pg.wait_for_timeout(250)
+    pg.click('#fDevis .dvc:nth-child(2) [data-dvok]')
+    pg.evaluate("document.querySelector('#toast').style.display='none'")
+    for sel, nom in (('#fDevis', 'tel-devis.webp'), ('#fPrm', 'tel-aides.webp')):
+        pg.evaluate("s=>{document.activeElement.blur();const d=document.querySelector('#dlg');"
+                    "d.scrollTop+=document.querySelector(s).getBoundingClientRect().top-d.getBoundingClientRect().top-64}", sel)
+        c.garder(pg, nom)
+
+
+def tel_entretiens(c):
+    pg = c.ouvrir('maison', plus=ENTRETIENS)
+    pg.click('[data-mtab="ent"]')
+    for _ in range(3):
+        pg.locator('[data-entsuiv]').first.click()
+        pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('#toast').style.display='none';scrollTo(0,0)")
+    c.garder(pg, 'tel-entretiens.webp')
 
 
 def tel_pieces(c):
@@ -319,7 +390,8 @@ def pc_reglages(c):
     c.garder(pg, 'reglages.jpg', sel='.hmreg')
 
 
-TOUT = [tel_chantiers, tel_soonai, tel_soonai_ecran, tel_soonai_photo, tel_semaine, tel_date, tel_pieces, tel_budget, tel_maison,
+TOUT = [tel_chantiers, tel_soonai, tel_soonai_ecran, tel_soonai_photo, tel_semaine, tel_date, tel_pluie, tel_devis_aides,
+        tel_pieces, tel_budget, tel_maison, tel_entretiens,
         pc_accueil, pc_semaine, pc_pieces, pc_nouvelle_piece, pc_budget, pc_maison, pc_reglages]
 
 
