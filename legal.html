@@ -40,7 +40,7 @@ footer{padding:0 0 40px;font-size:14px;color:var(--mute)}footer a{color:var(--mu
 <header><a class="brand" href="./"><img src="img/icon-192.png" alt=""><span>Home<span class="soon">Soon</span></span></a><nav class="lang" aria-label="Langue"><a href="legal.html" lang="fr" aria-current="true">FR</a><a href="en/legal.html" lang="en">EN</a><a href="nl/legal.html" lang="nl">NL</a></nav></header>
 <main>
 <h1>Infos légales et confidentialité</h1>
-<p class="maj">Dernière mise à jour : 25 décembre 2026</p>
+<p class="maj">Dernière mise à jour : 27 décembre 2026</p>
 <nav class="toc"><a href="#mentions">1. Mentions légales</a><a href="#confidentialite">2. Tes données (confidentialité)</a><a href="#suppression">3. Supprimer ton compte</a><a href="#stockage">4. Stockage sur ton appareil</a><a href="#conditions">5. Conditions d'utilisation</a></nav>
 
 <h2 id="mentions">1. Mentions légales</h2>
@@ -69,7 +69,7 @@ HomeSoon est un projet en cours de création : il n'est pas encore exploité par
 <li>Si tu les actives, l'<b>abonnement aux notifications</b> de ton appareil, son fuseau horaire et l'heure que tu as choisie, et le programme du jour qui y est envoyé.</li>
 <li>Les <b>invitations</b> que tu envoies : l'adresse e-mail de la personne invitée, jusqu'à sa réponse et au plus 14 jours.</li>
 <li>Si tu <b>signales une réponse de SoonAi</b>, la question et la réponse signalées, pour qu'elles soient relues.</li>
-<li>Les <b>questions posées à SoonAi</b>, seulement quand tu l'utilises. Une photo envoyée à SoonAi sert uniquement à te répondre : elle n'est pas enregistrée par HomeSoon.</li>
+<li>Les <b>questions posées à SoonAi</b>, seulement quand tu l'utilises, et un court résumé de ton chantier pour son <b>conseil du jour</b> dans « Ma semaine ». Une photo envoyée à SoonAi sert uniquement à te répondre : elle n'est pas enregistrée par HomeSoon.</li>
 <li>Le <b>nombre de demandes faites à SoonAi</b> chaque jour, pour appliquer la limite de 60 demandes par jour et par compte.</li>
 <li>Un <b>journal technique des erreurs</b> de HomeSoon (message d'erreur, écran concerné, type de navigateur et d'appareil), lié à ton compte, pour corriger les problèmes.</li>
 </ul>
@@ -80,7 +80,7 @@ HomeSoon est un projet en cours de création : il n'est pas encore exploité par
 <ul>
 <li>Les membres de ton <b>foyer</b> : les personnes avec qui tu partages tes chantiers. Personne n'y entre sans avoir accepté une invitation.</li>
 <li><b>Supabase</b>, qui stocke les données pour le compte de HomeSoon.</li>
-<li><b>Anthropic</b> (Anthropic Ireland, Limited), qui fournit l'intelligence artificielle de SoonAi : quand tu poses une question, elle lui est transmise, avec la photo éventuelle et les informations du chantier utiles pour y répondre. Si tu as rempli ton profil pour les aides, ta région, le fait que tu sois propriétaire occupant, la période de construction et ta tranche de revenus en font partie, mais pas ton code postal. Pour une question sur une aide posée depuis une tâche, la date et le prix de tes devis sont aussi transmis, sans le nom ni le téléphone des artisans notés dans ces devis. Anthropic traite ces données selon son accord de traitement des données (DPA), ne s'en sert pas pour entraîner ses modèles et les efface en principe sous 30 jours, sauf obligation légale ou contrôle d'un usage abusif. Le traitement peut avoir lieu en dehors de l'Union européenne, notamment aux États-Unis, dans le cadre des garanties prévues par cet accord.</li>
+<li><b>Anthropic</b> (Anthropic Ireland, Limited), qui fournit l'intelligence artificielle de SoonAi : quand tu poses une question, elle lui est transmise, avec la photo éventuelle et les informations du chantier utiles pour y répondre. Pour le conseil du jour, HomeSoon lui envoie tout seul, au plus une fois par jour, par chantier et par appareil, un résumé : les tâches (nom, pièce, durée, prénom de la personne qui s'en charge), les achats à faire, ce qui sèche et vos heures du jour. Si tu as rempli ton profil pour les aides, ta région, le fait que tu sois propriétaire occupant, la période de construction et ta tranche de revenus en font partie, mais pas ton code postal. Pour une question sur une aide posée depuis une tâche, la date et le prix de tes devis sont aussi transmis, sans le nom ni le téléphone des artisans notés dans ces devis. Anthropic traite ces données selon son accord de traitement des données (DPA), ne s'en sert pas pour entraîner ses modèles et les efface en principe sous 30 jours, sauf obligation légale ou contrôle d'un usage abusif. Le traitement peut avoir lieu en dehors de l'Union européenne, notamment aux États-Unis, dans le cadre des garanties prévues par cet accord.</li>
 <li><b>La dictée de ton navigateur</b> (Google sur Android et Chrome, Apple sur iPhone), seulement si tu touches le micro de SoonAi : ta voix est envoyée à ce service par ton navigateur pour être transformée en texte, selon ses propres règles de confidentialité. HomeSoon ne reçoit et n'enregistre que le texte, comme une question écrite. La lecture des réponses à voix haute se fait sur ton appareil.</li>
 <li><b>Open-Meteo</b>, le service météo, seulement si une tâche dehors est prévue bientôt et que tu as noté ton code postal : ton appareil lui demande la pluie prévue pour la ville de référence de ta zone (par exemple Namur ou Dinant), jamais ton code postal ni ton adresse. Comme tout site visité, il voit l'adresse IP de ton appareil ; il efface ses journaux techniques après 90 jours.</li>
 </ul>
@@ -113,7 +113,7 @@ HomeSoon est un projet en cours de création : il n'est pas encore exploité par
 <p>Rien d'autre n'est conservé après la suppression, sauf ce que la loi obligerait à garder. Seules des copies de sécurité subsistent un temps, puis disparaissent d'elles-mêmes : la copie de chaque nuit au plus tard après 14 jours, le journal des erreurs après 30 jours, et les copies techniques de Supabase en quelques jours.</p>
 
 <h2 id="stockage">4. Stockage sur ton appareil</h2>
-<p>HomeSoon garde dans ton navigateur uniquement ce qui est nécessaire pour fonctionner : ta session de connexion, une copie pour l'usage hors connexion et quelques préférences d'affichage (par exemple les bulles de SoonAi déjà vues). Aucun cookie publicitaire ni de suivi : c'est pourquoi il n'y a pas de bandeau cookies.</p>
+<p>HomeSoon garde dans ton navigateur uniquement ce qui est nécessaire pour fonctionner : ta session de connexion, une copie pour l'usage hors connexion, le dernier conseil du jour de SoonAi et quelques préférences d'affichage (par exemple les bulles de SoonAi déjà vues). Aucun cookie publicitaire ni de suivi : c'est pourquoi il n'y a pas de bandeau cookies.</p>
 
 <h2 id="conditions">5. Conditions d'utilisation</h2>
 <ul>
