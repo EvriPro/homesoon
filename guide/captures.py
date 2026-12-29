@@ -148,7 +148,7 @@ class Captures:
     def ouvrir(self, ecran, w=390, h=844, jour=None, plus=()):
         tel = w < 600
         ctx = self.nav.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1.5, locale='fr-BE',
-                                   color_scheme='light', has_touch=tel, is_mobile=tel)
+                                   color_scheme='light', reduced_motion='reduce', has_touch=tel, is_mobile=tel)
         pg = ctx.new_page()
         pg.set_default_timeout(5000)
         pg.clock.install(time=f'{jour}T10:00:00' if jour else MAINTENANT)
@@ -247,7 +247,7 @@ def tel_soonai_photo(c):
 def tel_semaine(c):
     pg = c.ouvrir('bord')
     c.garder(pg, 'tel-semaine.webp', 'tel-semaine.jpg')
-    pg.locator('#wAtt .avant [data-acmd]').first.click()
+    pg.locator('#coOub [data-acmd]').first.click()  # Ma semaine, version coach : « N'oublie pas »
     c.garder(pg, 'tel-commande.webp')
 
 
@@ -256,7 +256,7 @@ def tel_date(c):
     for moment in MOMENTS:
         pg = c.ouvrir_chantier(moment)
         flottants = pg.add_style_tag(content='#tabs,#aiBtn,#addBtn{visibility:hidden!important}')
-        c.garder(pg, f'date-{moment}.webp', sel='#wFin')
+        c.garder(pg, f'date-{moment}.webp', sel='#coEnd')
         flottants.evaluate('e=>e.remove()')
         if moment == 'depart':
             pg.evaluate('openHomies()')
@@ -264,7 +264,7 @@ def tel_date(c):
             pg.evaluate('document.activeElement.blur()')
             c.garder(pg, 'tel-heures.webp')
         if moment == 'recul':
-            pg.evaluate("scrollTo(0,document.querySelector('#wFin').getBoundingClientRect().top+scrollY-24)")
+            pg.evaluate("scrollTo(0,document.querySelector('#coEnd').getBoundingClientRect().top+scrollY-24)")
             c.garder(pg, 'tel-date.webp')
 
 
@@ -318,7 +318,7 @@ def tel_pieces(c):
     c.garder(pg, 'tel-plan.webp')
     pg.click('#plSave')
     pg.wait_for_timeout(4500)
-    pg.click('#addBtn')
+    pg.evaluate("document.getElementById('addBtn').click()")
     pg.fill('#fTitre', 'Peindre les murs')
     pg.wait_for_timeout(500)
     pg.evaluate("document.activeElement.blur();document.querySelector('#dlg').scrollTop=0")
@@ -346,10 +346,13 @@ def pc_semaine(c):
     pg = c.ouvrir('bord', 1200, 1400)
     c.garder(pg, 'barre.jpg', clip={'x': 0, 'y': 0, 'width': 1200, 'height': 58})
     pg.evaluate("document.querySelectorAll('#vBord details').forEach(d=>d.open=true);document.querySelector('#aiBtn').style.visibility='hidden'")
-    c.garder(pg, 'achats-prevoir.jpg', sel='#zWait')
-    c.garder(pg, 'surveiller.jpg', sel='#surv')
-    pg.evaluate("document.querySelectorAll('#pCard details').forEach(d=>d.open=false)")
-    c.garder(pg, 'planning.jpg', 'pc-planning.webp', sel='#pCard')
+    # Ma semaine, version coach : « N'oublie pas » (achats) et « Bientôt » remplacent « Achats à prévoir » et « À surveiller »
+    c.garder(pg, 'achats-prevoir.jpg', sel='#coOub')
+    c.garder(pg, 'surveiller.jpg', sel='#coBie')
+    pg = c.ouvrir('planning', 1200, 1400)
+    pg.evaluate("document.querySelector('#aiBtn').style.visibility='hidden'")
+    r = pg.locator('#pCard').bounding_box()
+    c.garder(pg, 'planning.jpg', 'pc-planning.webp', clip={'x': r['x'], 'y': r['y'], 'width': r['width'], 'height': min(r['height'], 556)})
 
 
 def pc_pieces(c):
@@ -413,7 +416,7 @@ def main():
             try:
                 f(c)
             except Exception as e:
-                rates.append(f'{f.__name__} : {str(e).splitlines()[0]}')
+                rates.append(f"{f.__name__} : " + " | ".join(l for l in str(e).splitlines() if "waiting for" in l or "locator" in l.lower())[:400])
         nav.close()
     print(f'{c.refaites} captures')
     if rates or c.erreurs:
