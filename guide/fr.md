@@ -358,7 +358,7 @@ Sur Ma semaine, Pièces, Budget et Réglages, la mascotte **SoonAi** en bas à d
 - **Notes de SoonAi** : les messages importants (la date a reculé, les heures à vérifier, les dépenses à venir) s’affichent en petites notes grises avec la mascotte, en une phrase, avec des boutons courts.
 - **Ce que SoonAi peut te proposer** (Réglages) : cinq interrupteurs, pour ton compte seulement : Tâches, Fournitures, Achats, Heures des Homies, Argent. « Argent » est coupé au départ.
 
-La mascotte est un casque de chantier laiton dont la visière est un écran (yeux et bouche en vert). Il parle à la première personne, tutoie et encourage. Les animations se coupent si l’appareil demande moins de mouvement.
+La mascotte est un petit robot blanc tout rond, coiffé d’un casque de chantier jaune ; son visage est un écran (yeux et bouche en vert). Il parle à la première personne, tutoie et encourage. Les animations se coupent si l’appareil demande moins de mouvement.
 
 # Réglages
 
