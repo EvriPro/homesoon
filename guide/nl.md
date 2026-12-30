@@ -460,4 +460,4 @@ Alles wordt online opgeslagen en gedeeld met de leden van je huishouden; niets w
 - **Mijn account verwijderen**: in Mijn account; typ SUPPRIMER om te bevestigen. Als je alleen in je huishouden zit, worden al je projecten, foto’s en je logboek Mijn huis gewist; anders houden de anderen de gedeelde projecten. Exporteer eerst als je een kopie wilt.
 - **Fouten**: als opslaan mislukt, zegt een bericht het duidelijk (“Vérifie ta connexion”: controleer je verbinding) met een knop om het opnieuw te proberen.
 
-Juridische info en privacy: evripro.github.io/homesoon/nl/legal.html
+Juridische info en privacy: homesoon-app.github.io/nl/legal.html

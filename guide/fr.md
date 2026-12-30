@@ -456,4 +456,4 @@ Tout est enregistré en ligne et partagé avec les membres de ton foyer ; rien n
 - **Supprimer mon compte** : dans Mon compte ; écrire SUPPRIMER pour confirmer. Si tu es seul dans ton foyer, tous tes chantiers, photos et ton carnet Ma maison sont effacés ; sinon, les autres gardent les chantiers partagés. Pense à exporter avant.
 - **Erreurs** : si un enregistrement échoue, un message le dit en clair (« Vérifie ta connexion ») avec un bouton pour réessayer.
 
-Infos légales et confidentialité : evripro.github.io/homesoon/legal.html
+Infos légales et confidentialité : homesoon-app.github.io/legal.html

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refait les captures du site (img/) et du guide (guide/img/) à partir de données d'exemple.
 
-    python3 guide/captures.py /chemin/vers/App-travaux-Maison [nom de capture…]
+    python3 guide/captures.py /chemin/vers/app [nom de capture…]
 
 L'app est copiée dans un dossier temporaire et branchée sur sa fausse base (tests/fake.js) : rien n'est lu en ligne.
 Sans nom, toutes les captures sont refaites. Dépendances : Playwright, Pillow ; PW_CHROME=/chemin/vers/chromium si besoin.

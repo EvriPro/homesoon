@@ -1,7 +1,8 @@
 # HomeSoon — site vitrine
 
 Page de présentation de HomeSoon (`index.html`) et infos légales (`legal.html`).
-Site statique servi par GitHub Pages depuis la branche `main`. Les captures (`img/`) viennent de données d’exemple, jamais de vraies données.
+Site statique servi par GitHub Pages depuis la branche `main`, à `https://homesoon-app.github.io/` (l'app est dans le dépôt `app`, à `/app/` : ne pas créer de dossier `app/` ici).
+`.well-known/assetlinks.json` prouve à Google que l'app Android et le site vont ensemble (généré par `tools/android.py` dans le dépôt `app`) ; `.nojekyll` est indispensable pour qu'il soit publié. Les captures (`img/`) viennent de données d’exemple, jamais de vraies données.
 
 ## Langues
 - Français : `index.html`, `legal.html` (version de référence)
@@ -17,4 +18,4 @@ Les trois versions partagent `img/` et le guide PDF (en français). Quand un tex
 - Quand une fonction change dans l’app, mettre à jour les trois `.md`, puis reconstruire.
 
 ## Captures
-`python3 guide/captures.py /chemin/vers/App-travaux-Maison` refait toutes les captures du site et du guide avec des données d’exemple (ajouter un nom, par exemple `tel_semaine`, pour n’en refaire qu’une partie). Vérifier ensuite que les légendes et les textes `alt` disent toujours ce qu’on voit.
+`python3 guide/captures.py /chemin/vers/app` refait toutes les captures du site et du guide avec des données d’exemple (ajouter un nom, par exemple `tel_semaine`, pour n’en refaire qu’une partie). Vérifier ensuite que les légendes et les textes `alt` disent toujours ce qu’on voit.

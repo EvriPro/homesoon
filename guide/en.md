@@ -460,4 +460,4 @@ Everything is saved online and shared with the members of your household; nothin
 - **Delete my account**: in My account; type SUPPRIMER to confirm. If you are alone in your household, all your projects, photos and your My home logbook are erased; otherwise, the others keep the shared projects. Remember to export first.
 - **Errors**: if saving fails, a message says so in plain words (“Vérifie ta connexion”: check your connection) with a button to try again.
 
-Legal information and privacy: evripro.github.io/homesoon/en/legal.html
+Legal information and privacy: homesoon-app.github.io/en/legal.html
