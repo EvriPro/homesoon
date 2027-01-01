@@ -99,7 +99,7 @@ section{padding:88px 0}
 @keyframes flot{50%{transform:translateY(-8px)}}
 .masc .mface{animation:blink 5s infinite;transform-origin:60px 88px}
 @keyframes blink{0%,95%,100%{transform:none}97%{transform:scaleY(.15)}}
-.masc .ms{stroke:var(--vert);stroke-width:4.5;stroke-linecap:round;fill:none}
+.masc .ms{stroke:var(--vert);stroke-width:4.5;stroke-linecap:round;fill:none}.masc .mf{fill:var(--vert)}
 .bulle{background:var(--dark);color:#eee;border-radius:18px 18px 18px 4px;padding:18px 22px;font-size:16px;max-width:32em;margin-top:20px}
 .bulle b{display:block;font-size:13px;color:var(--vert);margin-bottom:4px}
 .soonai .ph{position:static;transform:none;width:230px}
@@ -164,9 +164,9 @@ footer a{color:var(--mute)}
   <h2>Loopt het anders, dan schuift de datum mee.</h2>
   <p class="intro">Eén en hetzelfde project, op drie momenten. Niemand heeft iets herberekend: afvinken wat klaar was, volstond. (Schermen in het Frans, zoals de app voorlopig.)</p>
   <ol class="moments">
-    <li><h3>5 december: de start</h3><p>Léa en Tom vullen hun uren in, samen 28 per week. HomeSoon zegt 26 februari, droogtijd van het pleisterwerk inbegrepen.</p><img src="../img/date-depart.webp" alt="Het doel bij de start: 0 % klaar, einde van de werken op vrijdag 26 februari 2027" width="504" height="426" loading="lazy"></li>
-    <li><h3>9 januari: na de feestdagen</h3><p>Ze hebben minder uren gewerkt dan gepland. De datum schuift naar 10 maart, met de uitleg en een knop om in te halen. Zonder verwijt.</p><img src="../img/date-recul.webp" alt="Het doel in januari: 32 % klaar, einde van de werken op woensdag 10 maart, “De datum is 11 dagen opgeschoven”, met de knoppen “Waarom?” en “Ik haal het in”" width="504" height="579" loading="lazy"></li>
-    <li><h3>6 februari: het gaat goed vooruit</h3><p>De datum schuift vanzelf naar 21 februari: beter dan bij de start.</p><img src="../img/date-avance.webp" alt="Het doel in februari: 78 % klaar, einde van de werken op zondag 21 februari, “Bravo! Jullie gaan sneller dan gepland”" width="504" height="503" loading="lazy"></li>
+    <li><h3>5 december: de start</h3><p>Léa en Tom vullen hun uren in, samen 28 per week. HomeSoon zegt 26 februari, droogtijd van het pleisterwerk inbegrepen.</p><img src="../img/date-depart.webp" alt="Bij de start: einde van de werken rond 26 februari, 0 % van het werk is klaar" width="537" height="248" loading="lazy"></li>
+    <li><h3>9 januari: na de feestdagen</h3><p>Ze hebben minder uren gewerkt dan gepland. De datum schuift naar 10 maart, zonder rood en zonder verwijt: HomeSoon zegt je gewoon wat je daarna kunt doen.</p><img src="../img/date-recul.webp" alt="In januari: einde van de werken rond 10 maart, 32 % van het werk is klaar" width="537" height="248" loading="lazy"></li>
+    <li><h3>6 februari: het gaat goed vooruit</h3><p>De datum schuift vanzelf naar 21 februari: beter dan bij de start.</p><img src="../img/date-avance.webp" alt="In februari: einde van de werken rond 21 februari, 78 % van het werk is klaar" width="537" height="248" loading="lazy"></li>
   </ol>
 </div></section>
 
@@ -198,28 +198,31 @@ footer a{color:var(--mute)}
       <h3>SoonAi, je startpagina: zeg wat je wilt doen</h3>
       <p style="color:var(--mute);margin:10px 0 0">Als je je project opent, kom je op SoonAi. Zittend op zijn gereedschapskist legt hij de kaarten van vandaag voor zich neer, en maakt van je vraag taken die je alleen nog moet aanvinken.</p>
       <ul>
-        <li><b>De kaarten van vandaag</b>: de volgende taak, wat je moet bestellen, een vertraging, de vakman van de week. Eén tik, en het is geregeld.</li>
+        <li><b>De kaarten van vandaag</b>: de volgende taak, wat je niet mag vergeten te bestellen, de vakman van de week. Eén tik, en het is geregeld.</li>
         <li><b>Zeg wat je wilt doen</b> (“De badkamer vernieuwen”) of stuur een foto: SoonAi stelt de taken voor, hun duur en wat je moet kopen, prijzen inbegrepen.</li>
         <li><b>Jij vinkt aan, jij bewaart</b>: vink uit wat je niet wilt, en dan “Bewaren”. Niets verandert zonder jou, en alles kan ongedaan worden gemaakt.</li>
-        <li><b>Drie kant-en-klare ideeën</b>, elk op een eigen knop: je weekoverzicht, wat te doen als je achterloopt, wat te bestellen.</li>
+        <li><b>Drie kant-en-klare ideeën</b>, elk op een eigen knop: je weekoverzicht, wat je vandaag kunt doen, wat te bestellen.</li>
         <li><b>Hij brengt je naar de juiste plek</b>: vraag “Hoe staat het met de keuken?” en SoonAi opent de kamer en omcirkelt de taak waarover hij het heeft. “← Terug” brengt je terug waar je was.</li>
       </ul>
     </div>
   </div>
 
   <div class="feat rv" id="semaine">
-    <div class="fx"><div class="ph"><img src="../img/tel-semaine.webp" alt="Mijn week in drie zones, korter: “Voor jou” bovenaan, met de aankoop om te bestellen en de knop “Besteld”, “In het oog houden” ingeklapt" width="585" height="1266"></div></div>
+    <div class="fx"><div class="ph"><img src="../img/tel-semaine.webp" alt="Mijn week: “Mijn tip van de dag” van SoonAi, daarna “Nu te doen” met de taak “Parket schuren” en de knop “Klaar”" width="585" height="1266"></div></div>
     <div>
-      <h3>Mijn week, in drie duidelijke zones</h3>
+      <span class="kick">Nieuw</span>
+      <h3>Mijn week, je coach op de werf</h3>
+      <p style="color:var(--mute);margin:10px 0 0">HomeSoon zegt wat je nu kunt doen, niet wat al klaar had moeten zijn. Een datum voorbij? De taak staat gewoon bij “Nu te doen”.</p>
       <ul>
-        <li><b>Voor jou</b>: wat een actie van jou vraagt, zoals een aankoop die vóór een bepaalde datum besteld moet worden of een levering die te laat is.</li>
-        <li><b>Gepland</b>: je volgende stap, met de werkwijze en de klassieke valkuil om te vermijden, en de einddatum van wat gepland is.</li>
-        <li><b>Wacht</b>: de taken die op een aankoop wachten, gegroepeerd per aankoop. Niets te doen, gewoon om het te weten.</li>
-        <li><b>“Klaar”, “Nu niet”, “Geblokkeerd”</b>: één klik, en de rest herschikt zich.</li>
+        <li><b>Nu te doen</b>: de taken die door niets geblokkeerd worden, en wat ze net heeft vrijgemaakt.</li>
+        <li><b>De tip van de dag</b>: als er iets veranderd is in je project, zegt SoonAi waarmee je best begint en wat je erbij wint.</li>
+        <li><b>Niet vergeten</b>: je aankopen, met wat je zonder die aankoop niet kunt doen. Elke aankoop ziet eruit als een ticket: amber te kopen, blauw besteld, groen ontvangen.</li>
+        <li><b>Binnenkort</b>: wat daarna komt, en waarop het wacht (een levering, droogtijd, een andere taak).</li>
+        <li><b>“Klaar”</b>: een bravo, de voortgang van de kamer en wat je net hebt vrijgemaakt. “Nu niet” of “Geblokkeerd”? De rest herschikt zich.</li>
+        <li><b>De planning, apart</b>: de einddatum, het programma dag per dag en de data om te onthouden, wanneer jij ze wilt zien.</li>
         <li><b>Elke ochtend je programma</b>, als melding op je telefoon, op het uur dat jij kiest (tussen 6 en 9.30 uur), voor elk van je Homies.</li>
         <li><b>Elke maandag een bravo</b>: SoonAi stuurt je een melding met alles wat jullie vorige week gedaan hebben. Niets gedaan? Dan zegt hij niets.</li>
         <li><b>Een foto per taak</b> om het werk vast te leggen, voor en na.</li>
-        <li><b>Korter</b>: “In het oog houden”, wat daarna komt en de details van uren en budget klappen in tot één regel, één tik opent ze.</li>
       </ul>
     </div>
   </div>
@@ -228,10 +231,10 @@ footer a{color:var(--mute)}
     <div class="fx"><div class="ph"><img src="../img/tel-commande.webp" alt="Het venster “Besteld”: de leverdatum en de twee taken die in de planning komen, met hun dag en hun Homie" width="585" height="1266"></div></div>
     <div>
       <h3>Een planning die niet gokt op je leveringen</h3>
-      <p style="color:var(--mute);margin:10px 0 0">Zolang een aankoop niet besteld is, doet HomeSoon niet alsof: de taken die ervan afhangen wachten, en je einddatum telt alleen wat echt klaar is.</p>
+      <p style="color:var(--mute);margin:10px 0 0">Zolang een aankoop niet besteld is, doet HomeSoon niet alsof: de taken die ervan afhangen wachten, en komen pas in de planning als de leverdatum bekend is. De einddatum telt het hele project, als de aankopen op tijd besteld worden.</p>
       <ul>
         <li><b>“Besteld”</b>: geef de verwachte levering in en zie meteen welke taken in de planning komen, met hun dag en hun Homie, voordat je bevestigt.</li>
-        <li><b>Een waarschuwing</b> als er de komende 30 dagen niets meer klaar is, met de aankoop om te bestellen en de uiterste datum.</li>
+        <li><b>“Niet vergeten”</b> herinnert je aan wat je moet bestellen, en wat je zonder die aankoop niet kunt doen.</li>
         <li><b>Van gedachten veranderd?</b> Alles kan ongedaan worden gemaakt.</li>
       </ul>
     </div>
@@ -240,7 +243,6 @@ footer a{color:var(--mute)}
   <div class="feat rv" id="meteo">
     <div class="fx"><div class="ph"><img src="../img/tel-pluie.webp" alt="Mijn week: “Regen verwacht” vandaag en morgen voor “De gevel schilderen”, met de knoppen “Naar ma 7 dec.” en “Ik laat het zo”" width="585" height="1266" loading="lazy"></div></div>
     <div>
-      <span class="kick">Nieuw</span>
       <h3>Een planning die regen en droogtijd kent</h3>
       <p style="color:var(--mute);margin:10px 0 0">Je betegelt geen vochtige chape en je schildert geen gevel in de regen. HomeSoon denkt eraan voor jou.</p>
       <ul>
@@ -297,7 +299,6 @@ footer a{color:var(--mute)}
   <div class="feat rv" id="devis">
     <div class="fx"><div class="ph"><img src="../img/tel-devis.webp" alt="Drie offertes om het dak te isoleren, van goedkoop naar duur: € 7.900, € 8.400 (gekozen) en € 9.150, met wat elke offerte omvat" width="585" height="1266" loading="lazy"></div></div>
     <div>
-      <span class="kick">Nieuw</span>
       <h3>Je offertes naast elkaar</h3>
       <p style="color:var(--mute);margin:10px 0 0">Vraag twee of drie offertes aan vakmensen en noteer ze bij de taak: HomeSoon vergelijkt ze.</p>
       <ul>
@@ -308,10 +309,24 @@ footer a{color:var(--mute)}
     </div>
   </div>
 
+  <div class="feat rv" id="devis-pdf">
+    <div class="fx"><div class="ph"><img src="../img/tel-devis-lu.webp" alt="SoonAi heeft de offerte van Toiture Lambert gelezen: prijs van € 8.400, data en twee punten om na te kijken voor je tekent" width="585" height="1266" loading="lazy"></div></div>
+    <div>
+      <span class="kick">Nieuw</span>
+      <h3>Een offerte per mail? SoonAi leest ze</h3>
+      <p style="color:var(--mute);margin:10px 0 0">Overtypen hoeft niet meer. Deel de pdf vanuit je mail met HomeSoon, geïnstalleerd op je Android-telefoon, of tik op “Een offerte lezen” bij de taak. Een foto werkt ook.</p>
+      <ul>
+        <li><b>De velden vullen zich in</b>: vakman, prijs inclusief btw, data, wat inbegrepen is. Jij kijkt na en voegt ze toe: vóór die tijd wordt niets opgeslagen.</li>
+        <li><b>Na te kijken voor je tekent</b>: een groot voorschot, geen termijn, wat niet inbegrepen is. SoonAi wijst je erop.</li>
+        <li><b>Een herinnering voor de vervaldag</b>: 3 dagen voor de offerte vervalt en op de laatste dag, als je meldingen hebt ingeschakeld.</li>
+        <li><b>Het document blijft bij de offerte</b>: de eerste 4 pagina’s, met één tik terug te zien.</li>
+      </ul>
+    </div>
+  </div>
+
   <div class="feat rv" id="aides">
     <div class="fx"><div class="ph"><img src="../img/tel-aides.webp" alt="Een taak: een herinnering over asbest, daarna twee mogelijke steunmaatregelen in Namen, 6 % btw en Rénopack, met hun voorwaarden en de knop “Ik vraag ze aan”" width="585" height="1266" loading="lazy"></div></div>
     <div>
-      <span class="kick">Nieuw</span>
       <h3>Premies en steun, op het juiste moment</h3>
       <p style="color:var(--mute);margin:10px 0 0">Leningen, premies, verlaagde btw: in België hangt alles af van het gewest. HomeSoon toont je de mogelijke steun meteen bij de taak waarover het gaat.</p>
       <ul>
@@ -342,7 +357,6 @@ footer a{color:var(--mute)}
   <div class="feat rv" id="entretiens">
     <div class="fx"><div class="ph"><img src="../img/tel-entretiens.webp" alt="Mijn huis, tabblad Onderhoud: de ketel 3 maanden te laat, de waterverzachter en de radiatoren in orde, met “Klaar” en “Inplannen”" width="585" height="1266" loading="lazy"></div></div>
     <div>
-      <span class="kick">Nieuw</span>
       <h3>Onderhoud, zonder eraan te moeten denken</h3>
       <p style="color:var(--mute);margin:10px 0 0">Ketel, dakgoten, voegen van de douche… HomeSoon herkent in je logboek wat onderhoud nodig heeft en stelt voor om het op te volgen.</p>
       <ul>
@@ -373,7 +387,7 @@ footer a{color:var(--mute)}
 </div></section>
 
 <section id="soonai" style="padding-top:0"><div class="w"><div class="soonai rv">
-  <svg class="masc" viewBox="0 0 120 120" aria-hidden="true"><path d="M91 36l9-20" stroke="#5b5f66" stroke-width="3.5" stroke-linecap="round"/><circle cx="101" cy="13" r="4.5" fill="#f59e0b"/><path d="M20 61C20 31 41 15 60 15s40 16 40 46z" fill="#a98144"/><path d="M55 15.4q5-.8 10 0V58H55z" fill="#c9a063"/><path d="M33 56q-2-18 9-30" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="10" y="56" width="100" height="12" rx="6" fill="#7d5f30"/><rect x="25" y="68" width="70" height="40" rx="15" fill="#23262d" stroke="#7d5f30" stroke-width="3"/><g class="mface"><path class="ms" d="M39 90q7-10 14 0M67 90q7-10 14 0M53 97q7 5 14 0"/></g></svg>
+  <svg class="masc" viewBox="0 0 120 120" aria-hidden="true"><path d="M90 34l8-17" stroke="#6d7f9e" stroke-width="3.5" stroke-linecap="round"/><circle class="mant" cx="99" cy="14" r="5" fill="#f08c1a"/><rect x="13" y="78" width="12" height="20" rx="6" fill="#f7c23c" stroke="#d99a12" stroke-width="2"/><rect x="95" y="78" width="12" height="20" rx="6" fill="#f7c23c" stroke="#d99a12" stroke-width="2"/><rect x="19" y="50" width="82" height="62" rx="29" fill="#f4f7fb" stroke="#c3cede" stroke-width="2.5"/><rect x="27" y="67" width="66" height="39" rx="19" fill="#1c2b4a"/><path d="M20 60C20 30 40 14 60 14s40 16 40 46z" fill="#f7c23c"/><path d="M53 14.6q7-1.2 14 0V58H53z" fill="#ffdc7d"/><path d="M33 54q-1-16 9-26" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="13" y="55" width="94" height="11" rx="5.5" fill="#d99a12"/><g class="mface"><ellipse class="mf" cx="45" cy="86" rx="4.6" ry="6"/><ellipse class="mf" cx="75" cy="86" rx="4.6" ry="6"/><path class="ms" d="M53 96q7 6 14 0"/></g></svg>
   <div>
     <span class="kick">Je assistent</span>
     <h2>SoonAi neemt je bij de hand.</h2>
@@ -381,7 +395,7 @@ footer a{color:var(--mute)}
     <ul class="ailist">
       <li><b>📷 Toon het hem op een foto.</b> Een barst, een vochtvlek, een twijfelachtige aansluiting: SoonAi zegt wat hij ziet, stelt taken voor om toe te voegen en raadt je een vakman aan als het ernstig is.</li>
       <li><b>📋 Het weekoverzicht</b> met één tik: wat klaar is, wat is uitgelopen, en je drie prioriteiten voor wat volgt.</li>
-      <li><b>🎤 Praat met hem.</b> Vuile handen? Tik op de microfoon en zeg “Zet 3 zakken lijm op de lijst” (voorlopig in het Frans). SoonAi antwoordt hardop.</li>
+      <li><b>🎤 Praat met hem.</b> Vuile handen? Tik op de microfoon en zeg “Zet 3 zakken lijm op de lijst” (voorlopig in het Frans). SoonAi antwoordt hardop, met de stem van Siwis of Pierre: jij kiest in Instellingen.</li>
       <li><b>🧭 Vraag hem waar iets staat.</b> “Waar vergelijk ik mijn offertes?”: SoonAi opent het juiste scherm en omcirkelt de plek.</li>
     </ul>
     <div class="bulle"><b>SoonAi</b>Ik zie een fijne barst die over de hele muur loopt. Laat ze eerst door een vakman bekijken voor je ze dichtmaakt. Zal ik “Barst laten nakijken” toevoegen aan de Woonkamer?</div>
@@ -393,7 +407,7 @@ footer a{color:var(--mute)}
   <span class="kick">Hoe het werkt</span>
   <h2>Klaar in vijf minuten.</h2>
   <div class="steps">
-    <div class="step rv"><h3>Maak je project aan</h3><p>Een naam, je Homies en hun uren. De gids begeleidt je stap voor stap.</p></div>
+    <div class="step rv"><h3>Maak je project aan</h3><p>Drie vragen: de naam, je Homies en hun uren, je kamers. Daarna toont SoonAi je waar je begint.</p></div>
     <div class="step rv"><h3>Voeg je kamers toe</h3><p>Kies het type, vink de werken aan: taken, duurtijden en richtprijzen verschijnen vanzelf.</p></div>
     <div class="step rv"><h3>Jij werkt, HomeSoon volgt</h3><p>Vink af wat klaar is. De planning, het budget en de einddatum worden bijgewerkt, en het logboek Mijn huis vult zich.</p></div>
   </div>

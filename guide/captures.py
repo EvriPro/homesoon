@@ -86,6 +86,13 @@ ISOLATION = [FOYER, travail('is1', 'Grenier', 4, 'Isoler la toiture', 'Isolation
 DEVIS = [('Toitures Martin', 7900, '2026-12-03', '', 'Isolant 18 cm. Évacuation des déchets non comprise.'),
          ('Toiture Lambert', 8400, '2026-12-01', '0470 00 00 00', 'Isolant 24 cm, évacuation et finition comprises.'),
          ('Isol Plus', 9150, '2026-11-20', '', 'Isolant 24 cm, échafaudage compris.')]
+# Le devis lu par SoonAi : une page blanche, et une réponse écrite d'avance (jamais le vrai SoonAi)
+DEVIS_LU = {'devis': True, 'artisan': 'Toiture Lambert', 'tel': '0470 00 00 00', 'prix_tvac': 8400, 'date': '2026-12-01',
+            'valable_jusqu_au': '2026-12-31', 'compris': 'Isolant 24 cm, évacuation et finition comprises.',
+            'travail': 'Isoler la toiture', 'attention': ['Acompte de 40 % à la commande', 'Aucun délai de chantier indiqué'],
+            'rappel': ''}
+CONSEIL = ('Commence par « Poncer le parquet » : c’est le plus salissant, et ça débloque les appuis de fenêtre et le mobilier '
+           'du salon.')
 ENTRETIENS = [
     travail('en1', 'Buanderie', 5, 'Installer la chaudière', 'Plomberie', 1, 0, art=True, artNom='Chauffage Lambert',
             fait=True, faitLe='2025-09-15'),
@@ -246,7 +253,12 @@ def tel_soonai_photo(c):
 
 def tel_semaine(c):
     pg = c.ouvrir('bord')
-    c.garder(pg, 'tel-semaine.webp', 'tel-semaine.jpg')
+    c.garder(pg, 'tel-semaine.jpg')
+    pg.evaluate("""t=>{window.FAKE_ASSIST=b=>({texte:JSON.stringify({conseil:t,
+        taches:[b.contexte.pret.find(x=>x.titre==='Poncer le parquet').id]}),propositions:[]});
+        localStorage.removeItem('hs_conseil_'+cur);coCsRate.clear();render()}""", CONSEIL)
+    pg.wait_for_selector('.cocs')
+    c.garder(pg, 'tel-semaine.webp')
     pg.locator('#coOub [data-acmd]').first.click()  # Ma semaine, version coach : « N'oublie pas »
     c.garder(pg, 'tel-commande.webp')
 
@@ -255,8 +267,10 @@ def tel_date(c):
     """La promesse du haut du site : les heures de chacun, puis la date de fin qui se recale."""
     for moment in MOMENTS:
         pg = c.ouvrir_chantier(moment)
+        pg.evaluate("location.hash='planning'")  # la date précise est dans le planning, Ma semaine la donne en gros
+        pg.wait_for_timeout(500)
         flottants = pg.add_style_tag(content='#tabs,#aiBtn,#addBtn{visibility:hidden!important}')
-        c.garder(pg, f'date-{moment}.webp', sel='#coEnd')
+        c.garder(pg, f'date-{moment}.webp', sel='#coPlanT .bcard')
         flottants.evaluate('e=>e.remove()')
         if moment == 'depart':
             pg.evaluate('openHomies()')
@@ -264,7 +278,7 @@ def tel_date(c):
             pg.evaluate('document.activeElement.blur()')
             c.garder(pg, 'tel-heures.webp')
         if moment == 'recul':
-            pg.evaluate("scrollTo(0,document.querySelector('#coEnd').getBoundingClientRect().top+scrollY-24)")
+            pg.evaluate('scrollTo(0,0)')
             c.garder(pg, 'tel-date.webp')
 
 
@@ -290,6 +304,19 @@ def tel_devis_aides(c):
         pg.evaluate("s=>{document.activeElement.blur();const d=document.querySelector('#dlg');"
                     "d.scrollTop+=document.querySelector(s).getBoundingClientRect().top-d.getBoundingClientRect().top-64}", sel)
         c.garder(pg, nom)
+
+
+def tel_devis_lu(c):
+    pg = c.ouvrir('taches', plus=ISOLATION)
+    repondre(pg, json.dumps(DEVIS_LU))
+    pg.evaluate("openDlg('is1')")
+    papier = io.BytesIO()
+    Image.new('RGB', (1240, 1754), 'white').save(papier, 'JPEG')
+    pg.evaluate("dpPour='is1'")  # comme le bouton « Lire un devis » de la fiche
+    pg.set_input_files('#dpIn', files=[{'name': 'devis.jpg', 'mimeType': 'image/jpeg', 'buffer': papier.getvalue()}])
+    pg.wait_for_selector('#dpAt li')
+    pg.evaluate("document.activeElement.blur();document.querySelector('#dpDlg').scrollTop=0")
+    c.garder(pg, 'tel-devis-lu.webp')
 
 
 def tel_entretiens(c):
@@ -393,7 +420,7 @@ def pc_reglages(c):
     c.garder(pg, 'reglages.jpg', sel='.hmreg')
 
 
-TOUT = [tel_chantiers, tel_soonai, tel_soonai_ecran, tel_soonai_photo, tel_semaine, tel_date, tel_pluie, tel_devis_aides,
+TOUT = [tel_chantiers, tel_soonai, tel_soonai_ecran, tel_soonai_photo, tel_semaine, tel_date, tel_pluie, tel_devis_aides, tel_devis_lu,
         tel_pieces, tel_budget, tel_maison, tel_entretiens,
         pc_accueil, pc_semaine, pc_pieces, pc_nouvelle_piece, pc_budget, pc_maison, pc_reglages]
 
