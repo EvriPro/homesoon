@@ -99,7 +99,7 @@ section{padding:88px 0}
 @keyframes flot{50%{transform:translateY(-8px)}}
 .masc .mface{animation:blink 5s infinite;transform-origin:60px 88px}
 @keyframes blink{0%,95%,100%{transform:none}97%{transform:scaleY(.15)}}
-.masc .ms{stroke:var(--vert);stroke-width:4.5;stroke-linecap:round;fill:none}
+.masc .ms{stroke:var(--vert);stroke-width:4.5;stroke-linecap:round;fill:none}.masc .mf{fill:var(--vert)}
 .bulle{background:var(--dark);color:#eee;border-radius:18px 18px 18px 4px;padding:18px 22px;font-size:16px;max-width:32em;margin-top:20px}
 .bulle b{display:block;font-size:13px;color:var(--vert);margin-bottom:4px}
 .soonai .ph{position:static;transform:none;width:230px}
@@ -164,9 +164,9 @@ footer a{color:var(--mute)}
   <h2>Quand la vie s'en mêle, la date suit.</h2>
   <p class="intro">Un seul et même chantier, à trois moments. Personne n'a rien recalculé : il a suffi de cocher ce qui était fait.</p>
   <ol class="moments">
-    <li><h3>5 décembre : le départ</h3><p>Léa et Tom notent leurs heures, 28 par semaine à deux. HomeSoon annonce le 26 février, séchage des enduits compris.</p><img src="img/date-depart.webp" alt="L'objectif au départ : 0 % fait, fin des travaux le vendredi 26 février 2027" width="504" height="426" loading="lazy"></li>
-    <li><h3>9 janvier : après les fêtes</h3><p>Ils ont fait moins d'heures que prévu. La date passe au 10 mars, avec l'explication et un bouton pour rattraper. Sans reproche.</p><img src="img/date-recul.webp" alt="L'objectif en janvier : 32 % fait, fin des travaux le mercredi 10 mars, « La date a reculé de 11 jours », boutons « Pourquoi ? » et « Je rattrape »" width="504" height="579" loading="lazy"></li>
-    <li><h3>6 février : ça avance bien</h3><p>La date passe au 21 février, toute seule : mieux qu'au départ.</p><img src="img/date-avance.webp" alt="L'objectif en février : 78 % fait, fin des travaux le dimanche 21 février, « Bravo ! Vous avancez plus vite que prévu »" width="504" height="503" loading="lazy"></li>
+    <li><h3>5 décembre : le départ</h3><p>Léa et Tom notent leurs heures, 28 par semaine à deux. HomeSoon annonce le 26 février, séchage des enduits compris.</p><img src="img/date-depart.webp" alt="Au départ : fin des travaux vers le 26 février, 0 % du travail est fait" width="537" height="248" loading="lazy"></li>
+    <li><h3>9 janvier : après les fêtes</h3><p>Ils ont fait moins d'heures que prévu. La date passe au 10 mars, sans rouge ni reproche : HomeSoon te dit juste quoi faire ensuite.</p><img src="img/date-recul.webp" alt="En janvier : fin des travaux vers le 10 mars, 32 % du travail est fait" width="537" height="248" loading="lazy"></li>
+    <li><h3>6 février : ça avance bien</h3><p>La date passe au 21 février, toute seule : mieux qu'au départ.</p><img src="img/date-avance.webp" alt="En février : fin des travaux vers le 21 février, 78 % du travail est fait" width="537" height="248" loading="lazy"></li>
   </ol>
 </div></section>
 
@@ -198,28 +198,31 @@ footer a{color:var(--mute)}
       <h3>SoonAi, ton accueil : dis ce que tu veux faire</h3>
       <p style="color:var(--mute);margin:10px 0 0">En ouvrant ton chantier, tu arrives sur SoonAi. Assis sur sa caisse à outils, il pose devant lui les cartes du jour, et transforme ta demande en tâches prêtes à cocher.</p>
       <ul>
-        <li><b>Les cartes du jour</b> : la prochaine tâche, ce qu'il faut commander, un retard, l'artisan de la semaine. Un toucher, et c'est réglé.</li>
+        <li><b>Les cartes du jour</b> : la prochaine tâche, ce qu'il ne faut pas oublier de commander, l'artisan de la semaine. Un toucher, et c'est réglé.</li>
         <li><b>Dis ce que tu veux faire</b> (« Refaire la salle de bain ») ou envoie une photo : SoonAi propose les tâches, les durées et ce qu'il faut acheter, prix compris.</li>
         <li><b>Tu coches, tu gardes</b> : décoche ce que tu ne veux pas, puis « Garder ». Rien ne change sans toi, et tout s'annule.</li>
-        <li><b>Trois idées toutes prêtes</b>, chacune sur son bouton : le bilan de ta semaine, que faire quand on a pris du retard, quoi commander.</li>
+        <li><b>Trois idées toutes prêtes</b>, chacune sur son bouton : le bilan de ta semaine, quoi faire aujourd'hui, quoi commander.</li>
         <li><b>Il t'emmène au bon endroit</b> : demande « Où en est la cuisine ? », SoonAi ouvre la pièce et entoure la tâche dont il parle. « ← Revenir » te ramène où tu étais.</li>
       </ul>
     </div>
   </div>
 
   <div class="feat rv" id="semaine">
-    <div class="fx"><div class="ph"><img src="img/tel-semaine.webp" alt="Ma semaine en trois zones, plus courte : « À ton attention » en haut, avec l’achat à commander et le bouton « C’est commandé », « À surveiller » replié" width="585" height="1266"></div></div>
+    <div class="fx"><div class="ph"><img src="img/tel-semaine.webp" alt="Ma semaine : « Mon conseil du jour » de SoonAi, puis « À faire maintenant » avec la tâche « Poncer le parquet » et le bouton « C’est fait »" width="585" height="1266"></div></div>
     <div>
-      <h3>Ma semaine, en trois zones claires</h3>
+      <span class="kick">Nouveau</span>
+      <h3>Ma semaine, ton coach de chantier</h3>
+      <p style="color:var(--mute);margin:10px 0 0">HomeSoon te dit quoi faire ensuite, pas ce que tu aurais dû finir. Une date dépassée ? La tâche est simplement « À faire maintenant ».</p>
       <ul>
-        <li><b>À ton attention</b> : ce qui demande une action de ta part, comme un achat à commander avant une date ou une livraison en retard.</li>
-        <li><b>C'est prévu</b> : ta prochaine étape, avec la méthode et le piège classique à éviter, et la date de fin de ce qui est prévu.</li>
-        <li><b>En attente</b> : les tâches qui attendent un achat, regroupées par achat. Rien à faire, juste pour savoir.</li>
-        <li><b>« C'est fait », « Pas maintenant », « C'est bloqué »</b> : un clic, et la suite se réorganise.</li>
+        <li><b>À faire maintenant</b> : les tâches que rien ne bloque, et ce qui vient de les débloquer.</li>
+        <li><b>Le conseil du jour</b> : quand ton chantier a changé, SoonAi te dit par quoi commencer et ce que tu y gagnes.</li>
+        <li><b>N'oublie pas</b> : les achats, avec ce que tu ne pourras pas faire sans eux. Chacun a la forme d'un ticket : ambre à acheter, bleu commandé, vert reçu.</li>
+        <li><b>Bientôt</b> : la suite, et ce qu'elle attend (une livraison, un séchage, une autre tâche).</li>
+        <li><b>« C'est fait »</b> : un bravo, l'avancement de la pièce et ce que tu viens de débloquer. « Pas maintenant » ou « C'est bloqué » ? La suite se réorganise.</li>
+        <li><b>Le planning, à part</b> : la date de fin, le programme jour par jour et les dates à retenir, quand tu veux les voir.</li>
         <li><b>Ton programme chaque matin</b>, en notification sur ton téléphone, à l'heure de ton choix (entre 6 h et 9 h 30), pour chacun de tes Homies.</li>
         <li><b>Bravo, chaque lundi</b> : SoonAi t'envoie une notification avec tout ce que vous avez fait la semaine passée. Rien de fait ? Il ne dit rien.</li>
         <li><b>Une photo par tâche</b> pour garder une trace du travail, avant et après.</li>
-        <li><b>Plus courte</b> : « À surveiller », la suite et le détail des heures et du budget se replient sur une ligne, un toucher les ouvre.</li>
       </ul>
     </div>
   </div>
@@ -228,10 +231,10 @@ footer a{color:var(--mute)}
     <div class="fx"><div class="ph"><img src="img/tel-commande.webp" alt="La fenêtre « C'est commandé » : la date de livraison et les deux tâches qui entrent dans le planning, avec leur jour et leur Homie" width="585" height="1266"></div></div>
     <div>
       <h3>Un planning qui ne parie pas sur tes livraisons</h3>
-      <p style="color:var(--mute);margin:10px 0 0">Tant qu'un achat n'est pas commandé, HomeSoon ne fait pas semblant : les tâches qui en ont besoin attendent, et ta date de fin ne compte que ce qui est vraiment prêt.</p>
+      <p style="color:var(--mute);margin:10px 0 0">Tant qu'un achat n'est pas commandé, HomeSoon ne fait pas semblant : les tâches qui en ont besoin attendent, et n'entrent dans le planning qu'une fois la livraison connue. La date de fin, elle, compte tout le chantier, si les achats sont commandés à temps.</p>
       <ul>
         <li><b>« C'est commandé »</b> : indique la livraison prévue et vois tout de suite les tâches qui entrent dans le planning, avec leur jour et leur Homie, avant de valider.</li>
-        <li><b>Une alerte</b> quand plus rien n'est prêt dans les 30 prochains jours, avec l'achat à commander et la date limite.</li>
+        <li><b>« N'oublie pas »</b> te rappelle l'achat à commander, et ce que tu ne pourras pas faire sans lui.</li>
         <li><b>Tu changes d'avis ?</b> Tout s'annule.</li>
       </ul>
     </div>
@@ -240,7 +243,6 @@ footer a{color:var(--mute)}
   <div class="feat rv" id="meteo">
     <div class="fx"><div class="ph"><img src="img/tel-pluie.webp" alt="Ma semaine : « Pluie prévue » aujourd’hui et demain pour « Peindre la façade », avec les boutons « Passer au lun. 7 déc. » et « Je garde »" width="585" height="1266" loading="lazy"></div></div>
     <div>
-      <span class="kick">Nouveau</span>
       <h3>Un planning qui connaît la pluie et le séchage</h3>
       <p style="color:var(--mute);margin:10px 0 0">On ne carrèle pas une chape humide, et on ne peint pas une façade sous l'eau. HomeSoon y pense pour toi.</p>
       <ul>
@@ -297,7 +299,6 @@ footer a{color:var(--mute)}
   <div class="feat rv" id="devis">
     <div class="fx"><div class="ph"><img src="img/tel-devis.webp" alt="Trois devis pour isoler la toiture, du moins cher au plus cher : 7 900 €, 8 400 € (choisi) et 9 150 €, avec ce que chacun comprend" width="585" height="1266" loading="lazy"></div></div>
     <div>
-      <span class="kick">Nouveau</span>
       <h3>Tes devis, côte à côte</h3>
       <p style="color:var(--mute);margin:10px 0 0">Demande deux ou trois devis à des artisans, note-les dans la tâche : HomeSoon les compare.</p>
       <ul>
@@ -308,10 +309,24 @@ footer a{color:var(--mute)}
     </div>
   </div>
 
+  <div class="feat rv" id="devis-pdf">
+    <div class="fx"><div class="ph"><img src="img/tel-devis-lu.webp" alt="SoonAi a lu le devis de Toiture Lambert : prix de 8 400 €, dates et deux points à vérifier avant de signer" width="585" height="1266" loading="lazy"></div></div>
+    <div>
+      <span class="kick">Nouveau</span>
+      <h3>Un devis par mail ? SoonAi le lit</h3>
+      <p style="color:var(--mute);margin:10px 0 0">Plus besoin de recopier. Partage le PDF depuis ton mail avec HomeSoon installé sur ton téléphone Android, ou touche « Lire un devis » dans la fiche de la tâche. Une photo marche aussi.</p>
+      <ul>
+        <li><b>Les cases se remplissent</b> : artisan, prix TVA comprise, dates, ce qui est compris. Tu vérifies, puis tu l'ajoutes : rien n'est enregistré avant.</li>
+        <li><b>À vérifier avant de signer</b> : un gros acompte, un délai absent, ce qui n'est pas compris. SoonAi te le signale.</li>
+        <li><b>Un rappel avant la fin</b> : 3 jours avant que le devis expire, puis le dernier jour, si tu as activé les notifications.</li>
+        <li><b>Le document reste avec le devis</b> : ses 4 premières pages, à revoir d'un toucher.</li>
+      </ul>
+    </div>
+  </div>
+
   <div class="feat rv" id="aides">
     <div class="fx"><div class="ph"><img src="img/tel-aides.webp" alt="La fiche d’une tâche : un rappel sur l’amiante, puis deux aides possibles à Namur, la TVA à 6 % et le Rénopack, avec leurs conditions et le bouton « Je la demande »" width="585" height="1266" loading="lazy"></div></div>
     <div>
-      <span class="kick">Nouveau</span>
       <h3>Les aides et primes, au bon moment</h3>
       <p style="color:var(--mute);margin:10px 0 0">Prêts, primes, TVA réduite : en Belgique, tout change selon la région. HomeSoon te montre les aides possibles directement dans la tâche concernée.</p>
       <ul>
@@ -342,7 +357,6 @@ footer a{color:var(--mute)}
   <div class="feat rv" id="entretiens">
     <div class="fx"><div class="ph"><img src="img/tel-entretiens.webp" alt="Ma maison, onglet Entretiens : la chaudière en retard de 3 mois, l’adoucisseur et les radiateurs à jour, avec « C’est fait » et « Planifier »" width="585" height="1266" loading="lazy"></div></div>
     <div>
-      <span class="kick">Nouveau</span>
       <h3>Les entretiens, sans y penser</h3>
       <p style="color:var(--mute);margin:10px 0 0">Chaudière, gouttières, joints de la douche… HomeSoon reconnaît dans ton carnet ce qui s'entretient et te propose de le suivre.</p>
       <ul>
@@ -373,7 +387,7 @@ footer a{color:var(--mute)}
 </div></section>
 
 <section id="soonai" style="padding-top:0"><div class="w"><div class="soonai rv">
-  <svg class="masc" viewBox="0 0 120 120" aria-hidden="true"><path d="M91 36l9-20" stroke="#5b5f66" stroke-width="3.5" stroke-linecap="round"/><circle cx="101" cy="13" r="4.5" fill="#f59e0b"/><path d="M20 61C20 31 41 15 60 15s40 16 40 46z" fill="#a98144"/><path d="M55 15.4q5-.8 10 0V58H55z" fill="#c9a063"/><path d="M33 56q-2-18 9-30" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="10" y="56" width="100" height="12" rx="6" fill="#7d5f30"/><rect x="25" y="68" width="70" height="40" rx="15" fill="#23262d" stroke="#7d5f30" stroke-width="3"/><g class="mface"><path class="ms" d="M39 90q7-10 14 0M67 90q7-10 14 0M53 97q7 5 14 0"/></g></svg>
+  <svg class="masc" viewBox="0 0 120 120" aria-hidden="true"><path d="M90 34l8-17" stroke="#6d7f9e" stroke-width="3.5" stroke-linecap="round"/><circle class="mant" cx="99" cy="14" r="5" fill="#f08c1a"/><rect x="13" y="78" width="12" height="20" rx="6" fill="#f7c23c" stroke="#d99a12" stroke-width="2"/><rect x="95" y="78" width="12" height="20" rx="6" fill="#f7c23c" stroke="#d99a12" stroke-width="2"/><rect x="19" y="50" width="82" height="62" rx="29" fill="#f4f7fb" stroke="#c3cede" stroke-width="2.5"/><rect x="27" y="67" width="66" height="39" rx="19" fill="#1c2b4a"/><path d="M20 60C20 30 40 14 60 14s40 16 40 46z" fill="#f7c23c"/><path d="M53 14.6q7-1.2 14 0V58H53z" fill="#ffdc7d"/><path d="M33 54q-1-16 9-26" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="13" y="55" width="94" height="11" rx="5.5" fill="#d99a12"/><g class="mface"><ellipse class="mf" cx="45" cy="86" rx="4.6" ry="6"/><ellipse class="mf" cx="75" cy="86" rx="4.6" ry="6"/><path class="ms" d="M53 96q7 6 14 0"/></g></svg>
   <div>
     <span class="kick">Ton assistant</span>
     <h2>SoonAi te prend par la main.</h2>
@@ -381,7 +395,7 @@ footer a{color:var(--mute)}
     <ul class="ailist">
       <li><b>📷 Montre-lui en photo.</b> Une fissure, une tache d'humidité, un raccord douteux : SoonAi te dit ce qu'il voit, propose les tâches à ajouter et te conseille un pro quand c'est sérieux.</li>
       <li><b>📋 Le bilan de la semaine</b> en un toucher : ce qui est fait, ce qui a glissé, et tes trois priorités pour la suite.</li>
-      <li><b>🎤 Parle-lui.</b> Mains sales ? Touche le micro et dis « Ajoute 3 sacs de colle à la liste ». SoonAi te répond à voix haute.</li>
+      <li><b>🎤 Parle-lui.</b> Mains sales ? Touche le micro et dis « Ajoute 3 sacs de colle à la liste ». SoonAi te répond à voix haute, avec la voix de Siwis ou de Pierre : à toi de choisir dans Réglages.</li>
       <li><b>🧭 Demande-lui où c'est.</b> « Où est-ce que je compare mes devis ? » : SoonAi ouvre le bon écran et entoure l'endroit.</li>
     </ul>
     <div class="bulle"><b>SoonAi</b>Je vois une fissure fine qui traverse tout le mur. Avant de reboucher, fais-la regarder par un pro. Je t'ajoute « Faire vérifier la fissure » dans le Salon ?</div>
@@ -393,7 +407,7 @@ footer a{color:var(--mute)}
   <span class="kick">Comment ça marche</span>
   <h2>Prêt en cinq minutes.</h2>
   <div class="steps">
-    <div class="step rv"><h3>Crée ton chantier</h3><p>Un nom, tes Homies et leurs heures. Le guide t'accompagne pas à pas.</p></div>
+    <div class="step rv"><h3>Crée ton chantier</h3><p>Trois questions : son nom, tes Homies et leurs heures, tes pièces. SoonAi te montre ensuite par où commencer.</p></div>
     <div class="step rv"><h3>Ajoute tes pièces</h3><p>Choisis le type, coche les travaux : tâches, durées et prix indicatifs arrivent tout seuls.</p></div>
     <div class="step rv"><h3>Avance, HomeSoon suit</h3><p>Coche ce qui est fait. Le planning, le budget et la date de fin se mettent à jour, et le carnet Ma maison se remplit.</p></div>
   </div>
